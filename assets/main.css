@@ -1,35 +1,274 @@
-/* Main CSS Customizations */
+/* ==========================================================================
+   Salman Mustapa, S.Kom. — Portfolio Stylesheet
+   Editorial Security & Systems Engineering Aesthetic (Zoom-Safe & Accessible)
+   ========================================================================== */
 
 :root {
-    --bg-main: #fafafa;
-    --text-primary: #18181b;
-    --border-color: rgba(0, 0, 0, 0.08);
-    --card-bg: #ffffff;
-    --card-bg-hover: #ffffff;
-    --scroll-track: #f4f4f5;
-    --scroll-thumb: #d4d4d8;
+    --bg-canvas: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --text-main: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --border-hairline: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.14);
+    --accent: #059669;
+    --accent-soft: rgba(5, 150, 105, 0.1);
+    --accent-border: rgba(5, 150, 105, 0.28);
+    --scroll-track: #f1f5f9;
+    --scroll-thumb: #cbd5e1;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+    --shadow-card-hover: 0 12px 32px -14px rgba(5, 150, 105, 0.18), 0 2px 6px rgba(15, 23, 42, 0.05);
 }
 
 .dark {
-    --bg-main: #09090b;
-    --text-primary: #f4f4f5;
-    --border-color: rgba(255, 255, 255, 0.08);
-    --card-bg: #18181b;
-    --card-bg-hover: #18181b;
+    --bg-canvas: #09090b;
+    --bg-surface: #111114;
+    --bg-subtle: #18181b;
+    --text-main: #f4f4f5;
+    --text-secondary: #d4d4d8;
+    --text-muted: #a1a1aa;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --accent: #10b981;
+    --accent-soft: rgba(16, 185, 129, 0.12);
+    --accent-border: rgba(16, 185, 129, 0.3);
     --scroll-track: #18181b;
     --scroll-thumb: #27272a;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-card-hover: 0 14px 36px -14px rgba(16, 185, 129, 0.2), 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
 }
 
 body {
-    background-color: var(--bg-main);
-    color: var(--text-primary);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Custom Scrollbar */
+/* Offset for fixed navbar on anchor jump */
+section[id] {
+    scroll-margin-top: 5.5rem;
+}
+
+/* Fluid Typography Helpers (zoom-in / zoom-out resilient) */
+.hero-display {
+    font-size: clamp(2.1rem, 4.6vw + 0.6rem, 4.15rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+.section-heading {
+    font-size: clamp(1.55rem, 2.2vw + 0.6rem, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+/* Editorial Justified Copy (clean hyphenation, comfortable line measure) */
+.prose-justify {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    line-height: 1.82;
+}
+
+@media (max-width: 640px) {
+    .prose-justify {
+        text-align: left;
+        hyphens: none;
+    }
+}
+
+/* Top Scroll Progress Indicator */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #059669, #10b981, #34d399);
+    z-index: 60;
+    pointer-events: none;
+    transition: width 0.08s linear;
+}
+
+/* Surfaces & Cards */
+.surface-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.surface-card-interactive:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-3px);
+}
+
+/* Navbar Pill & Active Links */
+.nav-glass {
+    background-color: rgba(248, 250, 252, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.dark .nav-glass {
+    background-color: rgba(9, 9, 11, 0.84);
+}
+
+.nav-link {
+    position: relative;
+    color: var(--text-muted);
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+    color: var(--text-main);
+}
+
+.nav-link.is-active {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+}
+
+.mobile-nav-item.is-active {
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    font-weight: 700;
+}
+
+/* Primary CTA Button */
+.btn-primary-cta {
+    background-color: #059669;
+    color: #ffffff;
+    font-weight: 600;
+    border: 1px solid rgba(5, 150, 105, 0.4);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-cta:hover {
+    background-color: #047857;
+    box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.45);
+    transform: translateY(-1px);
+}
+
+.btn-primary-cta:active {
+    transform: translateY(0);
+}
+
+.btn-secondary-cta {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-strong);
+    font-weight: 600;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-secondary-cta:hover {
+    border-color: var(--accent-border);
+    background-color: var(--bg-subtle);
+    transform: translateY(-1px);
+}
+
+/* Project Filter Tabs */
+.project-tab {
+    border: 1px solid var(--border-hairline);
+    background-color: var(--bg-surface);
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.project-tab:hover {
+    border-color: var(--accent-border);
+    color: var(--text-main);
+}
+
+.project-tab.is-active {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Scroll Reveal Animations (GPU composited, respects reduced-motion) */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+/* Project card transition on filter */
+.project-card-enter {
+    animation: cardFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Subtle Engineering Grid Pattern for Project Cover Art */
+.cover-grid-bg {
+    background-image:
+        linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+/* Form Input Consistency */
+.form-field {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    background-color: var(--bg-surface);
+}
+
+/* Floating WhatsApp Button */
+.wa-fab {
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wa-fab:hover {
+    transform: translateY(-3px);
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -42,182 +281,29 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #10b981;
+    background: var(--accent);
 }
 
-.custom-scrollbar::-webkit-scrollbar {
-    height: 4px;
+/* Accessible Focus Rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(16, 185, 129, 0.2);
-    border-radius: 4px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(16, 185, 129, 0.6);
-}
-
-/* Animations */
-@keyframes breathing {
-
-    0%,
-    100% {
-        transform: scale(1);
+/* Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
-
-    50% {
-        transform: scale(1.02);
-    }
-}
-
-.breathing-avatar {
-    animation: breathing 6s ease-in-out infinite;
-}
-
-/* Subtle Cards & Containers */
-.card-border {
-    border: 1px solid var(--border-color);
-    background-color: var(--card-bg);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-}
-
-.card-border:hover {
-    border-color: rgba(16, 185, 129, 0.4);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-}
-
-/* Request Proyek Button Override (Pure White Text & High Contrast) */
-.btn-request-proyek {
-    background-color: #10b981 !important;
-    color: #ffffff !important;
-    font-weight: 700 !important;
-    border: 1px solid rgba(16, 185, 129, 0.4) !important;
-}
-
-.btn-request-proyek * {
-    color: #ffffff !important;
-}
-
-.btn-request-proyek:hover {
-    background-color: #059669 !important;
-    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4) !important;
-    transform: translateY(-1px);
-}
-
-/* Responsive Floating FAB WhatsApp Styling */
-.wa-fab {
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.wa-fab:hover {
-    transform: translateY(-4px);
-}
-
-/* GitHub Heatmap Grid Styling */
-.contribution-grid {
-    display: grid;
-    grid-template-rows: repeat(7, 12px);
-    grid-auto-flow: column;
-    grid-auto-columns: 12px;
-    gap: 3px;
-}
-
-.contribution-day {
-    width: 12px;
-    height: 12px;
-    border-radius: 2px;
-    transition: transform 0.15s ease, filter 0.15s ease;
-}
-
-.contribution-day:hover {
-    transform: scale(1.3);
-    z-index: 10;
-}
-
-/* GitHub Dark & Light Mode Color Mapping */
-.contribution-day.level-0 {
-    background-color: #ebedf0;
-}
-
-.dark .contribution-day.level-0 {
-    background-color: #161b22;
-}
-
-.contribution-day.level-1 {
-    background-color: #9be9a8;
-}
-
-.dark .contribution-day.level-1 {
-    background-color: #0e4429;
-}
-
-.contribution-day.level-2 {
-    background-color: #40c463;
-}
-
-.dark .contribution-day.level-2 {
-    background-color: #006d32;
-}
-
-.contribution-day.level-3 {
-    background-color: #30a14e;
-}
-
-.dark .contribution-day.level-3 {
-    background-color: #26a641;
-}
-
-.contribution-day.level-4 {
-    background-color: #216e39;
-}
-
-.dark .contribution-day.level-4 {
-    background-color: #39d353;
-}
-
-.contribution-month-labels {
-    display: flex;
-    justify-content: space-between;
-    padding-left: 28px;
-    margin-bottom: 6px;
-    font-size: 10px;
-    font-weight: 600;
-    color: #71717a;
-    width: 760px;
-}
-
-.contribution-body {
-    display: flex;
-    gap: 8px;
-    align-items: flex-start;
-}
-
-.contribution-day-labels {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 102px;
-    font-size: 9px;
-    font-weight: 600;
-    color: #71717a;
-    padding-top: 2px;
-}
-
-/* Active Nav Link for App-style Mobile Bottom Bar */
-.mobile-nav-item.active-nav {
-    color: #10b981 !important;
-    font-weight: 700;
-    background-color: rgba(16, 185, 129, 0.08);
-}
-
-/* Responsive Media Queries */
-@media (max-width: 768px) {
-    .mobile-nav-item span {
-        font-size: 10px;
+    .reveal,
+    .project-card-enter {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
     }
 }

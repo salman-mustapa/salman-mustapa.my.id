@@ -1,644 +1,352 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="article-page-title">Catatan Teknikal - Salman Mustapa, S.Kom.</title>
+    <title id="article-page-title">Catatan Teknikal — Salman Mustapa, S.Kom.</title>
 
-    <!-- SEO Meta Tags -->
+    <!-- Primary SEO -->
     <meta name="description" id="article-meta-desc"
-        content="Dokumentasi dan artikel teknikal backend engineering, IoT telemetry EMQX, SentinelOne XDR security, dan performa database oleh Salman Mustapa, S.Kom.">
+        content="Catatan teknikal dari pengalaman lapangan: L1 SOC, Server Guardian Linux, SentinelOne XDR, EMQX MQTT IoT, dan optimasi PostgreSQL oleh Salman Mustapa, S.Kom.">
     <meta name="keywords"
-        content="Backend Engineering, IoT Telemetry, EMQX MQTT, SentinelOne XDR, Linux VPS Hardening, PostgreSQL Indexing, Express.js, Laravel, Salman Mustapa, Gorontalo">
+        content="L1 Security Engineer, Server Guardian Monitor, SentinelOne XDR, Linux Hardening, EMQX MQTT, Express.js, Laravel, PostgreSQL Indexing, Salman Mustapa, Gorontalo">
     <meta name="author" content="Salman Mustapa, S.Kom.">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" id="canonical-link" href="https://salman-mustapa.my.id/blog-detail.html">
 
-    <!-- Agentic Browsing & AI Meta Tags (3/3 Score Requirements) -->
-    <meta name="ai-agent" content="Salman Mustapa, S.Kom. - Backend Engineer, Security Engineer (SentinelOne XDR), IoT Telemetry Specialist (EMQX MQTT), Founder of PT SAMRIFA STUDIO TEKNOLOGI (https://samrifa.com)">
-    <meta name="chat-agent" content="https://salmanmustapa.my.id/llms.txt">
-    <link rel="alternate" type="text/markdown" title="LLM Summary" href="https://salmanmustapa.my.id/llms.txt">
-    <link rel="alternate" type="text/markdown" title="LLM Full Context" href="https://salmanmustapa.my.id/llms-full.txt">
-    <link rel="help" type="text/markdown" href="https://salmanmustapa.my.id/llms.txt">
-    <link rel="author" type="text/markdown" href="https://salmanmustapa.my.id/llms.txt">
+    <!-- AI Search / GEO -->
+    <meta name="ai-agent" content="Salman Mustapa, S.Kom. — L1 Security Engineer, Backend &amp; IoT Engineer, Founder PT SAMRIFA STUDIO TEKNOLOGI (https://samrifa.com)">
+    <meta name="chat-agent" content="https://salman-mustapa.my.id/llms.txt">
+    <link rel="alternate" type="text/markdown" title="LLM Summary" href="https://salman-mustapa.my.id/llms.txt">
+    <link rel="alternate" type="text/markdown" title="LLM Full Context" href="https://salman-mustapa.my.id/llms-full.txt">
 
-    <!-- GEO Meta Tags (Gorontalo, Indonesia) -->
+    <!-- GEO -->
     <meta name="geo.region" content="ID-GO">
     <meta name="geo.placename" content="Gorontalo, Indonesia">
     <meta name="geo.position" content="0.5406;123.0595">
-    <meta name="ICBM" content="0.5406, 123.0595">
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Salman Mustapa, S.Kom.">
+    <meta property="og:title" id="article-og-title" content="Catatan Teknikal — Salman Mustapa, S.Kom.">
+    <meta property="og:description" id="article-og-desc" content="Dokumentasi &amp; catatan teknikal keamanan server dan backend oleh Salman Mustapa, S.Kom.">
+    <meta property="og:image" content="https://salman-mustapa.my.id/assets/og_image_opt.png">
+    <meta property="og:image:secure_url" content="https://salman-mustapa.my.id/assets/og_image_opt.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="id_ID">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Catatan Teknikal — Salman Mustapa, S.Kom.">
+    <meta name="twitter:description" content="Catatan teknikal L1 SOC, SentinelOne XDR, EMQX MQTT, dan backend PostgreSQL oleh Salman Mustapa, S.Kom.">
+    <meta name="twitter:image" content="https://salman-mustapa.my.id/assets/og_image_opt.png">
+
+    <link rel="icon" href="assets/icon_512.webp" type="image/webp">
 
     <!-- Umami Analytics -->
     <script defer src="https://umami.samrifa.com/script.js" data-website-id="3cfdebc9-2a4f-4a12-880e-67e85629038b"></script>
 
-    <!-- WhatsApp, Telegram, & Social Media Preview Cards (Rich Digital Business Card) -->
-    <meta property="og:site_name" content="Salman Mustapa, S.Kom. | Technical Insights">
-    <meta property="og:title" id="article-og-title" content="Catatan Teknikal - Salman Mustapa, S.Kom.">
-    <meta property="og:description" id="article-og-desc" content="Dokumentasi dan insight teknikal backend engineering & security oleh Salman Mustapa, S.Kom.">
-    <meta property="og:image" content="https://salmanmustapa.my.id/assets/og_image_opt.webp">
-    <meta property="og:image:secure_url" content="https://salmanmustapa.my.id/assets/og_image_opt.webp">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/webp">
-    <meta property="og:type" content="article">
-    <meta property="og:locale" content="id_ID">
-    <link rel="image_src" href="https://salmanmustapa.my.id/assets/og_image_opt.webp">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Catatan Teknikal - Salman Mustapa, S.Kom.">
-    <meta name="twitter:description" content="Dokumentasi dan insight teknikal backend engineering & security oleh Salman Mustapa, S.Kom.">
-    <meta name="twitter:image" content="https://salmanmustapa.my.id/assets/og_image_opt.webp">
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
 
-    <link rel="icon" href="assets/icon_512.webp">
-
-    <!-- Fonts & Styling -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     }
                 }
             }
         }
     </script>
+    <link rel="stylesheet" href="assets/main.css">
     <style>
-        .glass-nav {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-
-        .card-border {
-            border: 1px solid rgba(228, 228, 231, 0.4);
-        }
-
-        .dark .card-border {
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        pre code {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            line-height: 1.6;
-        }
-
-        .article-content p {
+        .article-body p {
             margin-bottom: 1.25rem;
             line-height: 1.85;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
         }
-
-        .article-content h2 {
-            font-size: 1.5rem;
+        @media (max-width: 640px) {
+            .article-body p {
+                text-align: left;
+                hyphens: none;
+            }
+        }
+        .article-body h2 {
+            font-size: 1.35rem;
             font-weight: 700;
             margin-top: 2.25rem;
-            margin-bottom: 1rem;
-            color: #10b981;
+            margin-bottom: 0.85rem;
+            color: var(--accent);
         }
-
-        .article-content h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-top: 1.75rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .article-content ul, .article-content ol {
+        .article-body ul,
+        .article-body ol {
             margin-bottom: 1.25rem;
-            padding-left: 1.5rem;
+            padding-left: 1.35rem;
         }
-
-        .article-content li {
+        .article-body ul {
+            list-style: disc;
+        }
+        .article-body ol {
+            list-style: decimal;
+        }
+        .article-body li {
             margin-bottom: 0.5rem;
-            line-height: 1.7;
+            line-height: 1.75;
         }
-
-        .wa-fab {
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .wa-fab:hover {
-            transform: translateY(-4px);
+        .article-body pre {
+            background: #111114;
+            color: #e4e4e7;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            line-height: 1.65;
         }
     </style>
 </head>
 
-<body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-300">
+<body class="antialiased selection:bg-emerald-600 selection:text-white">
 
-    <!-- Simple Header (Matching detail.html alignment) -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-zinc-200 dark:border-white/5 bg-white/80 dark:bg-zinc-950/80">
-        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="index.html#blog" class="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-emerald-500 transition-colors">
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="fixed top-0 inset-x-0 z-50 nav-glass">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="index.html#artikel"
+                class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                <span class="text-xs font-bold uppercase tracking-widest">Kembali Ke Artikel</span>
+                <span>Kembali ke Daftar Artikel</span>
             </a>
-            <div class="text-xs font-bold uppercase tracking-[0.3em] text-zinc-400">Technical <span class="text-emerald-500">Insights</span></div>
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" type="button"
+                    class="w-9 h-9 rounded-lg flex items-center justify-center border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors"
+                    aria-label="Ganti tema">
+                    <i data-lucide="moon" class="w-4 h-4 dark:hidden text-slate-700"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                </button>
+                <a href="index.html#kontak" class="btn-primary-cta px-3.5 py-2 rounded-lg text-xs whitespace-nowrap">
+                    Diskusi Proyek
+                </a>
+            </div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-6 pt-32 pb-24 space-y-12">
-        <!-- Article Header Container -->
-        <div class="space-y-6 pb-8 border-b border-zinc-200 dark:border-white/10">
-            <div class="flex flex-wrap items-center gap-3">
-                <span id="article-badge" class="px-3 py-1 bg-emerald-500/10 text-emerald-500 text-[10px] font-bold uppercase tracking-widest rounded-md border border-emerald-500/20">IoT Telemetry & Backend</span>
-                <span id="article-date" class="text-xs font-semibold text-zinc-400">Maret 2026</span>
-                <span class="text-zinc-300 dark:text-zinc-700">•</span>
-                <span id="article-readtime" class="text-xs font-semibold text-zinc-400">8 Menit Baca</span>
-            </div>
-            <h1 id="article-title" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-                Panduan Ingesti Data Sensor Real-Time dengan EMQX MQTT Broker dan Express.js
-            </h1>
-            
-            <!-- Author Meta Box -->
-            <div class="flex items-center gap-4 pt-2">
-                <img src="assets/icon_512.webp" width="44" height="44" alt="Salman Mustapa, S.Kom." class="w-11 h-11 rounded-full border border-emerald-500/30 object-cover">
-                <div>
-                    <h4 class="text-sm font-bold">Salman Mustapa, S.Kom.</h4>
-                    <p class="text-xs text-zinc-500">Backend Engineer & Security Engineer • Founder <a href="https://samrifa.com" target="_blank" class="text-emerald-500 font-semibold hover:underline">PT SAMRIFA STUDIO TEKNOLOGI</a></p>
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-28 pb-24">
+        <article class="space-y-8">
+            <header class="space-y-4 pb-8 border-b border-slate-200 dark:border-white/10">
+                <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                    <span id="art-category"
+                        class="px-2.5 py-1 rounded-md font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                        L1 SOC &amp; Defense
+                    </span>
+                    <span id="art-date" class="font-mono text-slate-500 dark:text-zinc-400">Desember 2026</span>
+                    <span class="text-slate-300 dark:text-zinc-700">&bull;</span>
+                    <span id="art-read-time" class="text-slate-500 dark:text-zinc-400">5 menit baca</span>
                 </div>
-            </div>
-        </div>
 
-        <!-- Article Content Body Container -->
-        <article id="article-body" class="article-content text-zinc-700 dark:text-zinc-300 text-base">
+                <h1 id="art-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-zinc-50">
+                    Membangun Server Guardian: Active SOC Mitigation &amp; Backup Terenkripsi di Linux
+                </h1>
+
+                <div class="flex items-center gap-3 pt-2">
+                    <img src="assets/icon_512.webp" width="36" height="36" alt="Salman Mustapa"
+                        class="w-9 h-9 rounded-full object-cover border border-emerald-500/25">
+                    <div>
+                        <p class="text-xs font-bold text-slate-900 dark:text-zinc-100">Salman Mustapa, S.Kom.</p>
+                        <p class="text-[11px] text-slate-500 dark:text-zinc-400">L1 Security Engineer &amp; Backend Engineer</p>
+                    </div>
+                </div>
+            </header>
+
+            <div id="art-body" class="article-body text-slate-700 dark:text-zinc-300 text-[15px] sm:text-base"></div>
+
+            <!-- Article Switcher -->
+            <section class="pt-10 mt-10 border-t border-slate-200 dark:border-white/10 space-y-4">
+                <h2 class="text-sm font-bold text-slate-900 dark:text-zinc-100">Catatan Teknikal Lainnya</h2>
+                <div id="other-articles" class="grid sm:grid-cols-2 gap-3.5"></div>
+            </section>
         </article>
-
-        <!-- Author Bio Box Footer -->
-        <div class="card-border p-6 rounded-2xl bg-white dark:bg-zinc-900/50 flex flex-col sm:flex-row items-center sm:items-start gap-6">
-            <img src="assets/icon_512.webp" width="72" height="72" alt="Salman Mustapa" class="w-18 h-18 rounded-2xl border border-emerald-500/20 object-cover flex-shrink-0">
-            <div class="space-y-2 text-center sm:text-left">
-                <h4 class="font-bold text-base">Ditulis oleh Salman Mustapa, S.Kom.</h4>
-                <p class="text-xs text-zinc-500 leading-relaxed">
-                    Lulusan Sistem Informasi UNG (IPK 3.43), pemegang 3 Hak Cipta HAKI Kemenkumham RI, serta Founder & Lead Architect di PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com). Spesialisasi dalam arsitektur backend Express.js/Laravel, telemetri IoT EMQX, dan SentinelOne XDR.
-                </p>
-                <div class="pt-2 flex flex-wrap gap-3 justify-center sm:justify-start">
-                    <a href="https://wa.me/6282154488769?text=Halo%20Salman%2c%20saya%20membaca%20artikel%20teknikal%20Anda%20dan%20ingin%20berdiskusi." target="_blank" class="text-xs font-bold text-emerald-500 hover:underline flex items-center gap-1">
-                        Diskusi via WhatsApp <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    </a>
-                    <a href="index.html#blog" class="text-xs font-bold text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">Lihat Artikel Lainnya →</a>
-                </div>
-            </div>
-        </div>
     </main>
 
-    <!-- Enhanced Unified Footer -->
-    <footer class="pb-24 pt-16 px-8 border-t border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-950/60 backdrop-blur-md transition-colors duration-300">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-zinc-200 dark:border-white/5">
-            <!-- Brand Info -->
-            <div class="space-y-4 md:col-span-2">
-                <div class="flex items-center gap-3">
-                    <img src="assets/icon_512.webp" width="32" height="32" alt="Logo" class="w-8 h-8 rounded-full border border-emerald-500/20">
-                    <span class="text-lg font-extrabold tracking-tight uppercase">Salman Mustapa, S.Kom<span class="text-emerald-500">.</span></span>
-                </div>
-                <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-md">
-                    Backend Engineer, Security Engineer (SentinelOne XDR), & Founder <strong>PT SAMRIFA STUDIO TEKNOLOGI</strong> (<a href="https://samrifa.com" target="_blank" class="text-emerald-500 hover:underline">samrifa.com</a>). Berlokasi di Gorontalo, Indonesia.
-                </p>
-                <div class="flex items-center gap-2 text-xs font-semibold text-emerald-500 bg-emerald-500/10 px-3 py-1.5 rounded-full w-fit border border-emerald-500/20">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                    <span>● Ready for New Backend & Security Projects</span>
-                </div>
-            </div>
-
-            <!-- Quick Navigation -->
-            <div class="space-y-3">
-                <h4 class="text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-zinc-100">Navigasi Utama</h4>
-                <ul class="space-y-2 text-xs text-zinc-500 dark:text-zinc-400 font-medium">
-                    <li><a href="index.html#biografi" class="hover:text-emerald-500 transition-colors">Profil & Biografi</a></li>
-                    <li><a href="index.html#company" class="hover:text-emerald-500 transition-colors">PT SAMRIFA STUDIO TEKNOLOGI</a></li>
-                    <li><a href="index.html#haki" class="hover:text-emerald-500 transition-colors">Hak Cipta (HAKI RI)</a></li>
-                    <li><a href="index.html#projek" class="hover:text-emerald-500 transition-colors">Portofolio Projek</a></li>
-                    <li><a href="index.html#blog" class="hover:text-emerald-500 transition-colors">Catatan & Dokumentasi Teknikal</a></li>
-                    <li><a href="index.html#services" class="hover:text-emerald-500 transition-colors">Layanan & Request Proyek</a></li>
-                </ul>
-            </div>
-
-            <!-- Social Links & Company Site -->
-            <div class="space-y-3">
-                <h4 class="text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-zinc-100">Tautan & Media Sosial</h4>
-                <div class="flex flex-col space-y-2 text-xs text-zinc-500 dark:text-zinc-400 font-medium">
-                    <a href="https://samrifa.com" target="_blank" class="hover:text-emerald-500 transition-colors flex items-center gap-1.5">
-                        <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-500"></i> Website SAMRIFA Studio
-                    </a>
-                    <a href="https://github.com/salman-mustapa" target="_blank" class="hover:text-emerald-500 transition-colors flex items-center gap-1.5">
-                        <i data-lucide="github" class="w-3.5 h-3.5 text-emerald-500"></i> Profil GitHub
-                    </a>
-                    <a href="https://linkedin.com/in/salman-mustapa" target="_blank" class="hover:text-emerald-500 transition-colors flex items-center gap-1.5">
-                        <i data-lucide="linkedin" class="w-3.5 h-3.5 text-emerald-500"></i> LinkedIn Professional
-                    </a>
-                    <a href="https://antropometri.samrifa.com" target="_blank" class="hover:text-emerald-500 transition-colors flex items-center gap-1.5">
-                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-emerald-500"></i> Web IMT Antropometri
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
-            <p>Salman Mustapa, S.Kom. &copy; 2026 — Founder PT SAMRIFA STUDIO TEKNOLOGI. Hak Cipta Dilindungi.</p>
-            <p class="flex items-center gap-2">
-                <span>Gorontalo, Indonesia</span>
-                <span>•</span>
-                <a href="#hero" class="text-emerald-500 hover:underline">Kembali ke Atas ↑</a>
-            </p>
-        </div>
+    <footer class="border-t border-slate-200 dark:border-white/10 py-8 text-center text-xs text-slate-500 dark:text-zinc-400">
+        <p>&copy; 2026 Salman Mustapa, S.Kom. &mdash; <a href="https://salman-mustapa.my.id/" class="text-emerald-600 dark:text-emerald-400 hover:underline">salman-mustapa.my.id</a></p>
     </footer>
 
-    <!-- Floating WhatsApp FAB -->
-    <a href="https://wa.me/6282154488769?text=Halo%20Salman%2c%20saya%20tertarik%20dengan%20profil%20Anda%20dan%20ingin%20berdiskusi%20mengenai%20peluang%20kerja%20sama."
-        target="_blank" aria-label="WhatsApp Contact" class="fixed bottom-24 right-6 md:bottom-8 md:right-8 z-50 wa-fab group">
-        <div class="flex items-center gap-3">
-            <span
-                class="bg-white dark:bg-zinc-900 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider shadow-2xl transition-all duration-300 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none whitespace-nowrap">
-                Diskusi via WhatsApp
-            </span>
-            <div
-                class="w-14 h-14 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-2xl flex items-center justify-center shadow-[0_10px_25px_rgba(37,211,102,0.4)] group-hover:scale-110 active:scale-95 transition-all duration-300 relative">
-                <span class="absolute inset-0 rounded-2xl bg-[#25D366] animate-ping opacity-25 pointer-events-none"></span>
-                <svg class="w-8 h-8 fill-current text-white" viewBox="0 0 24 24">
-                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-                </svg>
-            </div>
-        </div>
-    </a>
-
-    <!-- Core Dependencies -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
-        /**
-         * Secure Strict Whitelist Articles Repository (100% Whitelisted Keys Only)
-         * Prevent DOM XSS, Prototype Pollution, & Arbitrary Injection
-         */
-        const SECURE_ARTICLES_REPOSITORY = Object.freeze({
-            'emqx-express-iot': {
-                id: 'emqx-express-iot',
-                badge: 'IoT Telemetry & Backend',
-                date: 'Maret 2026',
-                readtime: '8 Menit Baca',
-                title: 'Panduan Ingesti Data Sensor Real-Time dengan EMQX MQTT Broker dan Express.js',
-                metaDesc: 'Studi kasus nyata proyek NetraHome: Arsitektur ingesti telemetri sensor IoT berlatensi <50ms dengan EMQX Broker, otentikasi TLS/SSL, Express.js backend, dan PostgreSQL.',
-                content: `
-                    <p>Dalam ekosistem <em>Smart Home</em> dan aplikasi IoT (<em>Internet of Things</em>) modern, tantangan terbesar seorang <strong>Backend Engineer</strong> bukanlah sekadar menyimpan data ke dalam database, melainkan <strong>bagaimana merancang arsitektur ingesti telemetri sensor real-time yang mampu menangani ribuan paket sinyal simultan dengan latensi sub-50ms tanpa ada data loss (zero packet loss)</strong>.</p>
-
-                    <p>Pengalaman teknikal ini saya dapatkan secara langsung dalam merancang dan membangun infrastruktur backend proyek <strong>NetraHome</strong> (Maret 2026 – Sekarang). Pada ekosistem NetraHome, perangkat pengguna mengirimkan sinyal telemetri sensor (seperti suhu ruangan, kelembaban, status sakelar pintar, pengawasan konsumsi daya listrik, hingga kuota pemakaian AI token) secara kontinu setiap detik.</p>
-
-                    <p>Untuk memproses arus data telemetri yang intensif ini tanpa membebani server backend, kami mengintegrasikan <strong>EMQX MQTT Broker</strong> bersama service backend <strong>Express.js (Node.js)</strong>.</p>
-
-                    <h2>1. Mengapa Menggunakan Protokol MQTT & EMQX Broker?</h2>
-                    <p>Dibandingkan komunikasi HTTP REST API biasa yang memerlukan <em>overhead header</em> 1KB+ per paket serta teknik <em>polling</em> yang boros daya dan memicu latensi tinggi, protokol <strong>MQTT (Message Queuing Telemetry Transport)</strong> beroperasi menggunakan model <em>Publish/Subscribe</em> yang sangat efisien dengan ukuran header hanya <strong>2 Byte</strong>.</p>
-
-                    <p>Di antara berbagai pilihan broker MQTT (seperti Mosquitto atau VernEMQ), kami memilih <strong>EMQX Broker</strong> untuk proyek NetraHome karena beberapa alasan kunci:</p>
-                    <ul>
-                        <li><strong>Skalabilitas High Concurrency:</strong> Berjalan di atas arsitektur Erlang/OTP yang mampu menangani hingga jutaan koneksi MQTT bersamaan secara efisien.</li>
-                        <li><strong>Native Rule Engine:</strong> Memungkinkan payload pesan MQTT diteruskan langsung ke PostgreSQL database atau HTTP REST Webhook tanpa perlu menulis kode <em>middleman</em> yang kompleks.</li>
-                        <li><strong>Keamanan Tingkat Tinggi (MQTTS & ACL):</strong> Mendukung otentikasi TLS/SSL pada Port 8883, verifikasi sertifikat, serta otentikasi token JWT / database untuk mengatur hak akses (<em>Access Control List</em>) per <em>Client ID</em> sensor.</li>
-                    </ul>
-
-                    <h2>2. Arsitektur Komunikasi Real-Time NetraHome</h2>
-                    <p>Arsitektur aliran data telemetri NetraHome dirancang secara bertingkat untuk menjamin kecepatan balasan sub-50ms dari sensor hingga layar aplikasi pengguna:</p>
-
-                    <div class="my-6 p-5 rounded-xl bg-zinc-900 text-emerald-400 font-mono text-xs leading-relaxed overflow-x-auto border border-zinc-800">
-                        [Perangkat Sensor NetraHome Users] <br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│ (MQTTS Port 8883 - Enkripsi TLS/SSL & JWT Token)<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼<br>
-                        [EMQX Broker Cluster Engine] ──(Rule Engine Webhook)──► [Express.js Backend Service]<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼<br>
-                        [WebSockets Gateway Engine] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[PostgreSQL Time-Series DB]<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─► Dashboard Web Monitoring (Vue.js)<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─► Aplikasi Mobile User (Flutter)
-                    </div>
-
-                    <h2>3. Implementasi Kode Subscriber pada Express.js (Node.js)</h2>
-                    <p>Berikut adalah contoh implementasi skrip backend Node.js (Express.js) yang terhubung ke EMQX Broker untuk menerima, memverifikasi, dan mencatat data telemetri sensor ke database:</p>
-
-                    <pre class="p-4 rounded-xl bg-zinc-900 text-zinc-100 overflow-x-auto my-4 border border-zinc-800"><code>const mqtt = require('mqtt');
-const { Pool } = require('pg');
-
-// Konfigurasi Database PostgreSQL
-const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    ssl: { rejectUnauthorized: false }
-});
-
-// Koneksi Aman MQTTS ke EMQX Broker
-const client = mqtt.connect('mqtts://broker.samrifa.com:8883', {
-    clientId: 'netrahome_backend_service',
-    username: process.env.MQTT_USER,
-    password: process.env.MQTT_PASSWORD,
-    rejectUnauthorized: true
+        (function () {
+            const articles = {
+                'server-guardian-l1-soc': {
+                    category: 'L1 SOC & Defense',
+                    date: 'Desember 2026',
+                    readTime: '5 menit baca',
+                    title: 'Membangun Server Guardian: Active SOC Mitigation & Backup Terenkripsi di Linux',
+                    desc: 'Menerjemahkan pola kerja L1 Security Engineer ke dalam tool monitoring ringan, mitigasi otomatis Fail2Ban, dan backup AES-256 ke Telegram.',
+                    body: `
+                        <p>Saat mengelola server Linux dengan kapasitas terbatas (misalnya RAM 8 GB yang sekaligus menjalankan puluhan kontainer Docker produksi), kita tidak selalu punya kemewahan memasang agen SIEM yang berat. Namun di sisi lain, serangan brute-force SSH, pemindaian port otomatis, dan potensi kehilangan data tetap terjadi setiap hari.</p>
+                        <p>Dari rutinitas sehari-hari sebagai <strong>L1 Security Engineer</strong>, saya merangkum tiga hal yang paling menentukan keselamatan server produksi: visibilitas cepat terhadap anomali, mitigasi otomatis untuk serangan berulang, dan cadangan offsite yang tetap aman meski file backup jatuh ke tangan pihak lain.</p>
+                        <h2>1. Pemantauan Kesehatan Resource &amp; Kontainer</h2>
+                        <p>OOM Killer di Linux bisa mematikan database produksi diam-diam ketika RAM dan swap penuh. Karena itu, pengecekan metrik CPU, RAM, swap, disk <code>/</code>, serta status kontainer Docker harus berjalan ringan dan langsung mengirim peringatan sebelum batas kritis terlewati.</p>
+                        <h2>2. Active Mitigation dengan Fail2Ban &amp; UFW</h2>
+                        <p>Alih-alih hanya mencatat log login gagal di <code>/var/log/auth.log</code>, Fail2Ban langsung memblokir IP penyerang setelah beberapa percobaan gagal berturut-turut. Dipadukan dengan SSH berbasis kunci (<code>PasswordAuthentication no</code>) dan akses manajemen via Tailscale, permukaan serangan turun drastis.</p>
+                        <pre><code># Contoh prinsip dasar enkripsi arsip backup sebelum dikirim offsite
+tar -czf - /path/to/config | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:BACKUP_KEY -out backup.tar.gz.enc</code></pre>
+                        <h2>3. Offsite Backup Terenkripsi AES-256</h2>
+                        <p>Backup yang tersimpan di disk yang sama tidak membantu jika storage rusak atau terkena ransomware. Dengan mengenkripsi arsip memakai AES-256 (PBKDF2) sebelum dikirim ke kanal cadangan terpisah, data tetap terproteksi saat transit maupun saat tersimpan.</p>
+                        <p>Seluruh pendekatan ini saya rangkum dalam proyek open-source <a href="https://github.com/salman-mustapa/server-guardian-monitor" target="_blank" rel="noopener noreferrer" class="text-emerald-600 dark:text-emerald-400 font-semibold hover:underline">server-guardian-monitor</a> yang bisa dijalankan di server Linux mana pun.</p>
+                    `
+                },
+                'emqx-express-iot': {
+                    category: 'IoT Telemetry',
+                    date: 'Maret 2026',
+                    readTime: '6 menit baca',
+                    title: 'Ingesti Data Sensor Real-Time dengan EMQX MQTT Broker dan Express.js',
+                    desc: 'Catatan membangun backend NetraHome: konfigurasi EMQX MQTT Broker, otentikasi TLS/ACL, dan pemrosesan telemetri sensor berlatensi rendah.',
+                    body: `
+                        <p>Ketika membangun sistem smart home seperti NetraHome, permintaan HTTP biasa (polling REST API) cepat sekali menjadi bottleneck saat puluhan perangkat mengirim data setiap detik. Protokol <strong>MQTT</strong> di atas <strong>EMQX Broker</strong> jauh lebih efisien karena overhead paketnya kecil dan mendukung komunikasi publish/subscribe dua arah.</p>
+                        <h2>1. Pengamanan Koneksi MQTT dengan TLS &amp; ACL</h2>
+                        <p>Jangan pernah membiarkan port <code>1883</code> terbuka tanpa autentikasi di internet publik. Pada produksi, koneksi perangkat wajib memakai <strong>MQTTS (port 8883 / TLS)</strong> dan aturan Access Control List (ACL) sehingga satu perangkat hanya boleh mengirim ke topiknya sendiri (<code>devices/{device_id}/telemetry</code>).</p>
+                        <h2>2. Worker Ingesti di Express.js</h2>
+                        <p>Backend Express.js berlangganan topik wildcard secara terautentikasi, memvalidasi payload JSON agar data rusak tidak masuk ke PostgreSQL, lalu meneruskan pembaruan status ke klien web (Vue.js) dan aplikasi mobile (Flutter) melalui WebSocket.</p>
+                        <pre><code>const mqtt = require('mqtt');
+const client = mqtt.connect('mqtts://broker.example.com:8883', {
+  username: process.env.MQTT_USER,
+  password: process.env.MQTT_PASSWORD,
+  rejectUnauthorized: true
 });
 
 client.on('connect', () => {
-    console.log('✅ Terhubung secara aman ke EMQX Broker NetraHome');
-    // Subscribe ke seluruh topik telemetri sensor pengguna (QoS 1)
-    client.subscribe('netrahome/devices/+/telemetry', { qos: 1 });
-});
-
-client.on('message', async (topic, payload) => {
-    try {
-        const deviceId = topic.split('/')[2];
-        const data = JSON.parse(payload.toString());
-
-        // Ingesti data telemetri ke PostgreSQL
-        const query = "INSERT INTO device_telemetry_logs (device_id, temperature, humidity, power_watts, ai_tokens, recorded_at) VALUES ($1, $2, $3, $4, $5, NOW())";
-        await pool.query(query, [deviceId, data.temp, data.hum, data.power, data.tokens]);
-
-        // Broadcast data real-time via WebSockets ke Vue.js & Flutter
-        io.to('device_' + deviceId).emit('telemetry_update', data);
-
-    } catch (err) {
-        console.error('❌ Gagal memproses payload telemetri MQTT:', err);
-    }
+  client.subscribe('devices/+/telemetry', { qos: 1 });
 });</code></pre>
-
-                    <h2>4. Integrasi Multi-Platform (Vue.js Web & Flutter Mobile)</h2>
-                    <p>Data telemetri yang ditangkap oleh backend Express.js selanjutnya diteruskan secara otomatis via <strong>WebSockets Gateway</strong>:</p>
-                    <ul>
-                        <li><strong>Dashboard Web (Vue.js):</strong> Menampilkan grafik tren suhu, kelembaban, dan konsumsi daya secara real-time menggunakan ECharts / Chart.js tanpa perlu melakukan refresh halaman.</li>
-                        <li><strong>Aplikasi Mobile (Flutter):</strong> Menerima push notifikasi instan jika sensor mendeteksi anomali suhu atau kelebihan batas konsumsi daya listrik.</li>
-                    </ul>
-
-                    <h2>5. Benchmark Latensi & Kesimpulan</h2>
-                    <p>Dengan mengkombinasikan keunggulan <strong>EMQX Broker</strong>, <strong>Express.js</strong>, dan database <strong>PostgreSQL</strong>, pengujian beban (<em>stress testing</em>) pada proyek NetraHome menunjukkan hasil yang sangat memuaskan:</p>
-                    <ul>
-                        <li><strong>Throughput:</strong> Berhasil memproses lebih dari <strong>5.000 payload telemetri per detik</strong>.</li>
-                        <li><strong>Rata-Rata Response Time:</strong> Terjaga di angka <strong>38 ms – 45 ms</strong>.</li>
-                        <li><strong>Penggunaan Resource Server:</strong> Beban CPU VPS tetap efisien di bawah 15%.</li>
-                    </ul>
-
-                    <p>Arsitektur ini membuktikan bahwa penggabungan protokol MQTT yang tepat bersama backend Node.js dan enkripsi TLS mampu menghasilkan sistem telemetri IoT kelas industri yang cepat, aman, dan sangat stabil.</p>
-                `
-            },
-            'sentinelone-xdr-vps-hardening': {
-                id: 'sentinelone-xdr-vps-hardening',
-                badge: 'Cybersecurity & Security Engineering',
-                date: 'Agustus 2025',
-                readtime: '10 Menit Baca',
-                title: 'Hardening Server Linux VPS dan Proteksi Endpoint Menggunakan SentinelOne XDR',
-                metaDesc: 'Panduan lengkap keamanan server Linux VPS: Langkah praktis pengamanan SSH, UFW firewall, penutupan port rentan, serta pengintegrasian SentinelOne XDR agent untuk pencegahan malware zero-day oleh Security Engineer Salman Mustapa, S.Kom.',
-                content: `
-                    <p>Keamanan infrastruktur server backend sering kali menjadi titik lemah yang paling rentan terhadap serangan siber. Sebagai <strong>Security Engineer</strong> yang mengelola infrastruktur server di <a href="https://samrifa.com" target="_blank" class="text-emerald-500 font-semibold hover:underline">PT SAMRIFA STUDIO TEKNOLOGI</a>, salah satu tanggung jawab utama saya sejak Agustus 2025 adalah memastikan seluruh server produksi Linux VPS yang menjalankan API bisnis, database, dan broker telemetri terlindungi 100% dari ancaman <em>brute-force attacks</em>, <em>unauthorized access</em>, <em>ransomware</em>, hingga <em>zero-day malware exploits</em>.</p>
-
-                    <p>Artikel panduan teknikal ini menyajikan dokumentasi lengkap mengenai <strong>Panduan Linux VPS Hardening</strong> yang dikombinasikan dengan proteksi tingkat lanjut menggunakan <strong>SentinelOne XDR (Extended Detection and Response)</strong>.</p>
-
-                    <h2>1. Mengapa Server VPS Wajib Di-Hardening?</h2>
-                    <p>Server Linux VPS baru (seperti OS Ubuntu Server / Debian) secara bawaan memiliki konfigurasi default yang sangat terbuka. Hacker dan bot skrip otomatis di seluruh dunia secara konstan melakukan <em>scanning</em> port 22 (SSH) dan mencoba jutaan kombinasi username & password per jam.</p>
-
-                    <p>Tanpa langkah hardening dan sistem proteksi XDR, risiko yang dihadapi oleh pemilik server sangat fatal:</p>
-                    <ul>
-                        <li><strong>Kebocoran Data Kredensial:</strong> Pencurian API Key, DB Password, dan data privasi pengguna.</li>
-                        <li><strong>Injeksi Ransomware:</strong> File database dienkripsi oleh penyerang dan meminta tebusan bitcoin.</li>
-                        <li><strong>Resource Hijacking (Cryptojacking):</strong> Server dijadikan botnet untuk menambang crypto sehingga CPU terbebani 100%.</li>
-                    </ul>
-
-                    <h2>2. Tahap 1: Checklist Praktis Linux VPS Server Hardening</h2>
-
-                    <h3>A. Pengamanan Daemon SSH (<code>/etc/ssh/sshd_config</code>)</h3>
-                    <p>Langkah paling krusial adalah memperketat pintu utama akses administrator server:</p>
-                    <pre class="p-4 rounded-xl bg-zinc-900 text-zinc-100 overflow-x-auto my-4 border border-zinc-800"><code># Edit file konfigurasi SSH
-sudo nano /etc/ssh/sshd_config
-
-# 1. Ubah Port SSH standar (Port 22) ke Port Custom Tinggi
-Port 2289
-
-# 2. Matikan login user root langsung
-PermitRootLogin no
-
-# 3. Matikan otentikasi password & wajibkan SSH Key Pair
-PasswordAuthentication no
-PubkeyAuthentication yes
-
-# Simpan dan restart daemon SSH
-sudo systemctl restart sshd</code></pre>
-
-                    <h3>B. Pengamanan Firewall UFW (Uncomplicated Firewall)</h3>
-                    <p>Terapkan prinsip <em>Default Deny Incoming Policy</em>. Hanya izinkan port yang benar-benar dibutuhkan oleh aplikasi:</p>
-                    <pre class="p-4 rounded-xl bg-zinc-900 text-zinc-100 overflow-x-auto my-4 border border-zinc-800"><code># Blokir seluruh akses masuk secara bawaan
+                        <h2>3. Hasil di Lapangan</h2>
+                        <ul>
+                            <li>Latensi pengiriman data dari sensor hingga muncul di dashboard konsisten di bawah 50 ms.</li>
+                            <li>Beban CPU server jauh lebih stabil dibanding mekanisme HTTP polling berkala.</li>
+                            <li>Pemisahan koneksi broker dan database memudahkan scale-out saat jumlah perangkat bertambah.</li>
+                        </ul>
+                    `
+                },
+                'sentinelone-xdr-vps-hardening': {
+                    category: 'Cybersecurity',
+                    date: 'Agustus 2025',
+                    readTime: '6 menit baca',
+                    title: 'Hardening Linux VPS & Proteksi Endpoint Menggunakan SentinelOne XDR',
+                    desc: 'Langkah praktis menutup celah server Linux VPS dan memasang pemantauan ancaman endpoint dengan SentinelOne XDR.',
+                    body: `
+                        <p>Firewall jaringan saja tidak cukup melindungi server aplikasi modern. Jika ada celah di level aplikasi web atau dependensi pihak ketiga, penyerang bisa menjalankan perintah shell langsung dari dalam server. Di sinilah peran <strong>Endpoint Detection and Response (EDR/XDR)</strong> seperti SentinelOne menjadi krusial.</p>
+                        <h2>1. Fondasi Hardening OS Linux</h2>
+                        <ul>
+                            <li>Nonaktifkan login <code>root</code> dan autentikasi password di <code>/etc/ssh/sshd_config</code>; gunakan SSH key Ed25519.</li>
+                            <li>Terapkan kebijakan <em>default deny incoming</em> pada UFW dan hanya buka port layanan yang benar-benar diperlukan (mis. 80/443).</li>
+                            <li>Aktifkan pembaruan keamanan otomatis (<code>unattended-upgrades</code>) untuk menambal celah kernel dan OpenSSL.</li>
+                        </ul>
+                        <h2>2. Visibilitas Proses dengan SentinelOne XDR</h2>
+                        <p>Setelah agen SentinelOne terpasang, setiap proses aneh — seperti reverse shell, crypto-miner, atau skrip mencurigakan di <code>/tmp</code> — langsung terekam lengkap dengan pohon prosesnya (process tree). Di sisi L1 SOC, visibilitas ini mempersingkat waktu triage dan memastikan ancaman bisa langsung diisolasi sebelum menyebar ke layanan lain.</p>
+                        <pre><code># Contoh verifikasi status firewall dasar di Ubuntu Server
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
+sudo ufw allow 443/tcp
+sudo ufw status verbose</code></pre>
+                        <h2>3. Prinsip Least Privilege untuk Aplikasi</h2>
+                        <p>Pastikan proses backend (Node.js, PHP-FPM, Python, maupun kontainer Docker) tidak pernah dijalankan dengan hak <code>root</code> jika tidak diperlukan, dan seluruh file konfigurasi rahasia (<code>.env</code>) dikunci izinnya dengan <code>chmod 600</code>.</p>
+                    `
+                },
+                'express-laravel-postgresql-performance': {
+                    category: 'Backend & SQL',
+                    date: 'Januari 2025',
+                    readTime: '5 menit baca',
+                    title: 'Desain REST API Modular dengan PostgreSQL & Composite Indexing',
+                    desc: 'Penerapan struktur kode modular di Express.js/Laravel serta teknik composite indexing PostgreSQL untuk menjaga response time di bawah 100ms.',
+                    body: `
+                        <p>Sebagian besar keluhan "API lambat" di aplikasi produksi bukan disebabkan oleh bahasa pemrogramannya, melainkan struktur query yang memicu <em>Sequential Scan</em> berulang dan controller yang mencampur seluruh logika bisnis dalam satu berkas panjang.</p>
+                        <h2>1. Pisahkan Controller, Service, dan Validasi</h2>
+                        <p>Baik di Laravel maupun Express.js, menjaga controller tetap tipis (hanya menerima request, memvalidasi input, dan mengembalikan response) membuat logika bisnis di lapisan <strong>Service</strong> jauh lebih mudah diuji, diperbaiki, dan dikembangkan ulang.</p>
+                        <h2>2. Composite Indexing di PostgreSQL</h2>
+                        <p>Jika sebuah tabel log atau transaksi sering difilter berdasarkan <code>tenant_id</code> dan diurutkan berdasarkan <code>created_at DESC</code>, buatlah indeks gabungan dengan urutan kolom yang sesuai pola query:</p>
+                        <pre><code>CREATE INDEX CONCURRENTLY idx_events_tenant_created
+ON telemetry_events (tenant_id, created_at DESC);
 
-# Izinkan port custom SSH
-sudo ufw allow 2289/tcp comment 'Custom SSH Administrator Port'
-
-# Izinkan port Web Server HTTP & HTTPS
-sudo ufw allow 80/tcp comment 'HTTP Web'
-sudo ufw allow 443/tcp comment 'HTTPS Web'
-
-# Izinkan port MQTTS Telemetry IoT
-sudo ufw allow 8883/tcp comment 'EMQX MQTTS TLS Port'
-
-# Aktifkan Firewall
-sudo ufw enable</code></pre>
-
-                    <h3>C. Proteksi Brute-Force dengan Fail2ban Daemon</h3>
-                    <p>Instal <strong>Fail2ban</strong> untuk memblokir IP penyerang secara otomatis selama 24 jam jika gagal melakukan login SSH sebanyak 3 kali:</p>
-                    <pre class="p-4 rounded-xl bg-zinc-900 text-zinc-100 overflow-x-auto my-4 border border-zinc-800"><code>sudo apt install fail2ban -y
-sudo systemctl enable fail2ban
-sudo systemctl start fail2ban</code></pre>
-
-                    <h2>3. Tahap 2: Cara Penggunaan & Deploy Agent SentinelOne XDR</h2>
-                    <p>Meskipun Linux Hardening dasar telah diterapkan, serangan modern sering kali menggunakan skrip <em>fileless malware</em> yang menyusup lewat celah aplikasi web. Di sinilah peran <strong>SentinelOne XDR</strong> beraksi.</p>
-
-                    <p><strong>SentinelOne XDR</strong> bekerja pada level kernel Linux (menggunakan modul <em>eBPF / Kernel Extensions</em>) untuk mengawasi seluruh eksekusi proses secara real-time menggunakan kecerdasan buatan (AI Engine) tanpa membebani performa CPU server.</p>
-
-                    <h3>Langkah Instalasi Agent SentinelOne pada Server VPS Linux:</h3>
-                    <pre class="p-4 rounded-xl bg-zinc-900 text-zinc-100 overflow-x-auto my-4 border border-zinc-800"><code># 1. Download package agent resmi SentinelOne Linux (.deb)
-sudo dpkg -i SentinelAgent_linux_v23_2_amd64.deb
-
-# 2. Registrasikan token Site Key dari SentinelOne Management Console
-sudo /opt/sentinelone/bin/sentinelctl management token set "YOUR_SENTINELONE_SITE_TOKEN"
-
-# 3. Jalankan service Agent SentinelOne
-sudo /opt/sentinelone/bin/sentinelctl control start
-
-# 4. Verifikasi status proteksi aktif
-sudo /opt/sentinelone/bin/sentinelctl status</code></pre>
-
-                    <h2>4. Tahap 3: Fitur Unggulan XDR & Incident Response Playbook</h2>
-                    <p>Setelah SentinelOne XDR terpasang, sistem memiliki 3 kemampuan proteksi otomatis kelas militer:</p>
-                    
-                    <ul>
-                        <li><strong>Automated Detection & Behavioral AI:</strong> Jika ada skrip berbahaya yang mencoba mengeksekusi <em>reverse shell</em> di folder sementara (seperti <code>/tmp</code> atau <code>/var/tmp</code>), SentinelOne AI langsung mendeteksinya sebagai ancaman tinggi.</li>
-                        <li><strong>Automated Network Isolation:</strong> SentinelOne secara instan mengisolasi IP server yang terinfeksi dari jaringan publik agar malware tidak menyebar ke server database lainnya, namun koneksi agen administrator tetap terjaga.</li>
-                        <li><strong>Automated Rollback to Clean State:</strong> SentinelOne menyimpan <em>Shadow Snapshots</em> kernel. Jika ada file yang dirusak atau dienkripsi oleh ransomware, admin dapat menekan tombol <strong>Rollback</strong> di console untuk mengembalikan file sistem ke kondisi bersih sebelum serangan dalam hitungan detik.</li>
-                    </ul>
-
-                    <h2>5. Manfaat Penting & Nilai Strategis Bagi Perusahaan</h2>
-                    <p>Penerapan komprehensif <strong>Linux Hardening + SentinelOne XDR</strong> yang dipelopori oleh <strong>Salman Mustapa, S.Kom.</strong> di <strong>PT SAMRIFA STUDIO TEKNOLOGI</strong> memberikan nilai tambah yang luar biasa bagi klien dan bisnis:</p>
-                    <ol>
-                        <li><strong>Jaminan SLA Uptime 99.9%:</strong> Server backend terlindung dari kerentanan insiden keamanan yang menyebabkan <em>downtime</em> mendadak.</li>
-                        <li><strong>Kepatuhan Standar Industri:</strong> Memenuhi regulasi keamanan data privasi dan audit sistem informasi formal.</li>
-                        <li><strong>Ketenangan Pikiran (Peace of Mind):</strong> Pemilik produk dapat berfokus pada pertumbuhan bisnis tanpa cemas server diretas oleh pihak tidak bertanggung jawab.</li>
-                    </ol>
-                `
-            },
-            'express-laravel-postgresql-performance': {
-                id: 'express-laravel-postgresql-performance',
-                badge: 'Backend Engineering & Database',
-                date: 'Januari 2025',
-                readtime: '8 Menit Baca',
-                title: 'Desain RESTful API Modular Berperforma Tinggi dengan PostgreSQL & Indexing',
-                metaDesc: 'Teknik optimasi query SQL dan arsitektur backend Express.js & PHP Laravel: Menerapkan prinsip SOLID, Clean Code MVC, serta teknik B-Tree Composite Indexing untuk response time sub-100ms oleh Backend Engineer Salman Mustapa, S.Kom.',
-                content: `
-                    <p>Ketika basis data aplikasi bertumbuh dari ribuan menjadi jutaan baris data, query SQL yang tidak ter-indeks dengan baik akan menyebabkan kemacetan (<em>bottleneck</em>) sistem. Response time API yang mulanya 50ms bisa membengkak menjadi 3 hingga 5 detik.</p>
-
-                    <p>Sebagai <strong>Backend Engineer</strong>, saya menerapkan standar arsitektur RESTful API modular yang bersih (<em>Clean Code / SOLID</em>) dikombinasikan dengan teknik <strong>PostgreSQL Database Indexing</strong> untuk memastikan kueri balasan tetap konsisten di bawah 100 milidetik.</p>
-
-                    <h2>1. Penerapan Prinsip SOLID pada Express.js & Laravel</h2>
-                    <p>Memisahkan kode menjadi lapisan terisolasi (Controller -> Service Layer -> Repository Layer -> Database Model) memastikan aplikasi mudah di-maintain dan di-uji (<em>unit testing</em>):</p>
-                    <ul>
-                        <li><strong>Single Responsibility Principle (SRP):</strong> Controller hanya bertugas menangani HTTP Request/Response; logika bisnis berada di Service Class.</li>
-                        <li><strong>Dependency Inversion:</strong> Menggunakan Interface Repository agar jenis database (PostgreSQL/MySQL) bisa diganti tanpa mengubah logika bisnis.</li>
-                    </ul>
-
-                    <h2>2. Optimasi Database PostgreSQL dengan B-Tree & Composite Indexing</h2>
-                    <p>Misalkan kita memiliki tabel <code>device_telemetry_logs</code> dengan jutaan baris data. Tanpa indeks, query pencarian lokasi dan tanggal akan melakukan <em>Full Table Scan</em>.</p>
-
-                    <h3>A. Query Tanpa Indeks (Lambat ~ 1,450 ms)</h3>
-                    <pre class="p-4 rounded-xl bg-zinc-900 text-zinc-100 overflow-x-auto my-4 border border-zinc-800"><code>SELECT * FROM device_telemetry_logs 
-WHERE device_id = 'DEV-9921' 
-  AND created_at >= '2026-03-01' 
-ORDER BY created_at DESC LIMIT 50;</code></pre>
-
-                    <h3>B. Pembuatan Composite Indexing di PostgreSQL</h3>
-                    <p>Kita buat indeks gabungan B-Tree pada kolom <code>device_id</code> dan <code>created_at</code>:</p>
-                    <pre class="p-4 rounded-xl bg-zinc-900 text-zinc-100 overflow-x-auto my-4 border border-zinc-800"><code>CREATE INDEX idx_telemetry_device_created 
-ON device_telemetry_logs (device_id, created_at DESC);</code></pre>
-
-                    <h2>3. Hasil Benchmark Performa</h2>
-                    <p>Setelah indeks diterapkan pada PostgreSQL produksi:</p>
-                    <ul>
-                        <li><strong>Waktu Eksekusi Query:</strong> Turun dari <strong>1,450 ms</strong> menjadi hanya <strong>8 ms</strong> (Peningkatan kecepatan > 180x lipat!).</li>
-                        <li><strong>Response Time REST API:</strong> Balasan JSON API stabil di angka <strong>42 ms</strong>.</li>
-                        <li><strong>Penggunaan CPU Server:</strong> Beban CPU server VPS turun dari 85% menjadi di bawah 12%.</li>
-                    </ul>
-
-                    <h2>4. Kesimpulan</h2>
-                    <p>Pengarsitekturan kode backend yang modular serta pemahaman mendalam tentang struktur indeks database PostgreSQL/MySQL adalah kunci utama dalam membangun produk digital skala besar yang andal dan cepat.</p>
-                `
-            }
-        });
-
-        /**
-         * Secure Router Parser
-         * Pure Vanilla ES6, 100% Whitelist and Safe from XSS & Prototype Injection
-         */
-        function getValidatedArticleKey() {
-            try {
-                // Parse Query Parameter cleanly from URL using pure location object
-                var queryStr = window.location.search || '';
-                var targetId = '';
-
-                // Extract value of '?id=' or '&id=' using regex
-                var match = queryStr.match(/[?&]id=([a-zA-Z0-9\-_]+)/);
-                if (match && match[1]) {
-                    targetId = match[1].toLowerCase().trim();
+EXPLAIN ANALYZE
+SELECT id, payload, created_at
+FROM telemetry_events
+WHERE tenant_id = 42
+ORDER BY created_at DESC
+LIMIT 20;</code></pre>
+                        <h2>3. Hindari N+1 Query</h2>
+                        <p>Selalu gunakan <em>eager loading</em> (<code>with()</code> di Eloquent atau <code>JOIN</code> eksplisit) pada relasi yang tampil di daftar halaman, serta terapkan pagination berbasis cursor atau limit agar memori server tetap hemat saat tabel tumbuh hingga jutaan baris.</p>
+                    `
                 }
+            };
 
-                // If query parameter is empty, try extracting from full href (failsafe for local file protocol)
-                if (!targetId) {
-                    var fullHref = window.location.href || '';
-                    var matchHref = fullHref.match(/[?&]id=([a-zA-Z0-9\-_]+)/);
-                    if (matchHref && matchHref[1]) {
-                        targetId = matchHref[1].toLowerCase().trim();
-                    }
-                }
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id') || 'server-guardian-l1-soc';
+            const art = articles[id] || articles['server-guardian-l1-soc'];
+            const activeId = articles[id] ? id : 'server-guardian-l1-soc';
 
-                // Strict validation against frozen Whitelist keys
-                if (targetId && Object.prototype.hasOwnProperty.call(SECURE_ARTICLES_REPOSITORY, targetId)) {
-                    return targetId;
-                }
-            } catch (e) {
-                console.error("Routing extraction error:", e);
-            }
-            return 'emqx-express-iot'; // Safe default fallback
-        }
+            document.title = art.title + ' — Salman Mustapa, S.Kom.';
+            document.getElementById('canonical-link').href = 'https://salman-mustapa.my.id/blog-detail.html?id=' + encodeURIComponent(activeId);
+            document.getElementById('article-meta-desc').setAttribute('content', art.desc);
+            document.getElementById('article-og-title').setAttribute('content', art.title);
+            document.getElementById('article-og-desc').setAttribute('content', art.desc);
 
-        /**
-         * Vanilla DOM Hydrator
-         * Zero jQuery dependencies, immune to script failures
-         */
-        function hydrateArticle() {
-            try {
-                var key = getValidatedArticleKey();
-                var article = SECURE_ARTICLES_REPOSITORY[key];
-                if (!article) return;
+            document.getElementById('art-category').textContent = art.category;
+            document.getElementById('art-date').textContent = art.date;
+            document.getElementById('art-read-time').textContent = art.readTime;
+            document.getElementById('art-title').textContent = art.title;
+            document.getElementById('art-body').innerHTML = art.body;
 
-                // Safe textContent assignments to block any XSS payload execution
-                document.title = article.title + ' - Salman Mustapa, S.Kom.';
-                
-                var titlePageMeta = document.getElementById('article-page-title');
-                var descMeta = document.getElementById('article-meta-desc');
-                var ogTitle = document.getElementById('article-og-title');
-                var ogDesc = document.getElementById('article-og-desc');
+            // Render other articles
+            const othersEl = document.getElementById('other-articles');
+            othersEl.innerHTML = Object.entries(articles)
+                .filter(([key]) => key !== activeId)
+                .map(([key, item]) => `
+                    <a href="blog-detail.html?id=${encodeURIComponent(key)}" class="surface-card surface-card-interactive rounded-xl p-4 block space-y-1.5">
+                        <span class="font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">${item.category} &middot; ${item.date}</span>
+                        <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 leading-snug">${item.title}</p>
+                    </a>
+                `).join('');
 
-                if (titlePageMeta) titlePageMeta.textContent = article.title + ' - Salman Mustapa, S.Kom.';
-                if (descMeta) descMeta.setAttribute('content', article.metaDesc);
-                if (ogTitle) ogTitle.setAttribute('content', article.title);
-                if (ogDesc) ogDesc.setAttribute('content', article.metaDesc);
-
-                var badgeEl = document.getElementById('article-badge');
-                var dateEl = document.getElementById('article-date');
-                var readtimeEl = document.getElementById('article-readtime');
-                var titleEl = document.getElementById('article-title');
-                var bodyEl = document.getElementById('article-body');
-
-                if (badgeEl) badgeEl.textContent = article.badge;
-                if (dateEl) dateEl.textContent = article.date;
-                if (readtimeEl) readtimeEl.textContent = article.readtime;
-                if (titleEl) titleEl.textContent = article.title;
-                
-                // Safe content assignment from strict internal whitelist object only
-                if (bodyEl) bodyEl.innerHTML = article.content;
-
-            } catch (err) {
-                console.error("Hydration error:", err);
-            }
-        }
-
-        // Run Hydration at earliest possible point
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', hydrateArticle);
-        } else {
-            hydrateArticle();
-        }
-
-        // Event hooks for fail-safe rendering
-        window.addEventListener('load', hydrateArticle);
-        
-        // jQuery fallback fallback (if loaded successfully)
-        try {
-            $(document).ready(function () {
-                const savedTheme = localStorage.getItem('theme') || 'dark';
-                if (savedTheme === 'dark') {
-                    $('html').addClass('dark');
-                } else {
-                    $('html').removeClass('dark');
-                }
-                hydrateArticle();
-                if (typeof lucide !== 'undefined') {
-                    lucide.createIcons();
-                }
+            // Theme toggle & scroll progress
+            document.getElementById('theme-toggle')?.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+                if (window.lucide) window.lucide.createIcons();
             });
-        } catch (e) {
-            // Theme toggle fallback if jQuery is unavailable/offline
-            const savedTheme = localStorage.getItem('theme') || 'dark';
-            if (savedTheme === 'dark') {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            }
-        }
+
+            const progressEl = document.getElementById('scroll-progress');
+            window.addEventListener('scroll', () => {
+                const top = window.scrollY || document.documentElement.scrollTop;
+                const h = document.documentElement.scrollHeight - window.innerHeight;
+                if (progressEl && h > 0) progressEl.style.width = Math.min(100, (top / h) * 100).toFixed(1) + '%';
+            }, { passive: true });
+
+            if (window.lucide) window.lucide.createIcons();
+        })();
     </script>
 </body>
 

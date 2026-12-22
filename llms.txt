@@ -1,36 +1,34 @@
 # Salman Mustapa, S.Kom.
-> Backend Engineer, Security Engineer (SentinelOne XDR), & Founder of PT SAMRIFA STUDIO TEKNOLOGI
+> L1 Security Engineer, Backend & IoT Engineer, & Founder PT SAMRIFA STUDIO TEKNOLOGI (Gorontalo, Indonesia)
 
-## About
-Salman Mustapa is a professional Backend Engineer & Security Engineer based in Gorontalo, Indonesia. He holds a Bachelor's degree in Information Systems (S.Kom) from Universitas Negeri Gorontalo (GPA 3.43) and owns 3 registered Intellectual Property Copyright Patents (HAKI Kemenkumham RI, 50 years validity):
-1. HAKI 2021: SILET Diskominfo Bone Bolango (No. 000269388)
-2. HAKI 2023: Sistem Pengelolaan Sarana Prasarana Laboratorium FT UNG (No. 000480059)
-3. HAKI 2026: Calculators IMT / Antropometri Android & Web App (No. 001297659, https://antropometri.samrifa.com)
+## Ringkasan Profil
+Salman Mustapa, S.Kom. adalah L1 Security Engineer dan Backend Engineer asal Gorontalo, Indonesia. Lulusan S1 Sistem Informasi Universitas Negeri Gorontalo (IPK 3.43) dan pendiri **PT SAMRIFA STUDIO TEKNOLOGI** (PT Perorangan, https://samrifa.com).
 
-He is the Founder & Lead Architect at **PT SAMRIFA STUDIO TEKNOLOGI** (Software Studio - PT Perorangan, website: https://samrifa.com).
+Ia memegang 3 Surat Pencatatan Ciptaan Hak Kekayaan Intelektual (HAKI Kemenkumham RI, perlindungan 50 tahun):
+1. HAKI 2021 — SILET Diskominfo Bone Bolango (No. 000269388)
+2. HAKI 2023 — Sistem Pengelolaan Sarana Lab FT UNG (No. 000480059)
+3. HAKI 2026 — Calculators IMT / Antropometri Android & Web (No. 001297659, https://antropometri.samrifa.com)
 
-## Core Capabilities
-- **Backend Architecture**: Express.js (Node.js), PHP (Laravel Framework), RESTful API Design, Microservices, WebSockets, SOLID principles.
-- **IoT & Telemetry**: EMQX MQTT Broker deployment & scaling, Mosquitto, real-time sensor data ingestion pipelines, MQTT Auth & ACL, TLS/SSL encryption.
-- **Cybersecurity & XDR**: SentinelOne XDR deployment, Linux VPS server hardening, threat detection & incident response, network security.
-- **Database Systems**: PostgreSQL, MySQL, query optimization, time-series data logging, indexing.
-- **Integrations**: Supplying backend APIs & WebSocket endpoints for Vue.js Web Dashboards and Flutter Mobile Applications.
+## Keahlian Utama
+- **L1 Security Operations & Hardening**: Pemantauan SOC & alert triage, SentinelOne XDR, Linux VPS hardening, Fail2Ban, UFW firewall, active defense, dan backup offsite terenkripsi AES-256.
+- **Backend & API Engineering**: Express.js (Node.js), PHP Laravel, Python, PostgreSQL, MySQL, REST API, WebSockets, prinsip SOLID.
+- **IoT Telemetry & Self-Hosted Infrastructure**: EMQX MQTT Broker (TLS/ACL), Docker multi-arch CI/CD, Nginx SSL, Tailscale VPN, MikroTik & Cisco networking.
 
-## Work Experience & Key Projects
-- **PT SAMRIFA STUDIO TEKNOLOGI** (2024 – Present): Founder & Lead Architect (PT Perorangan). Digital solutions & web development studio (https://samrifa.com).
-- **NetraHome (Smart Home IoT Project)** (Mar 2026 – Present): Backend Engineer (IoT Specialist). Express.js backend, EMQX MQTT Broker, PostgreSQL, EMQX Dashboard, APIs for Vue.js Web & Flutter Mobile + AI Token Monitoring.
-- **SentinelOne XDR Security Implementation** (Aug 2025 – Present): Security Engineer. SentinelOne XDR deployment, threat detection, Linux VPS hardening.
-- **Alps Studio** (Jan 2024 – May 2024): Backend Web Developer (Laravel & Express.js REST APIs).
-- **Diskominfo Bone Bolango** (2022 – 2024): Network Technical Support & Server Admin (SILET HAKI 2021).
-- **Dinas Kesehatan Kota Gorontalo** (2022 – 2024): Computer Operator & Internal App Developer.
-- **Universitas Negeri Gorontalo** (2019 – 2023): Computer Lab Assistant (HAKI Patent 2023).
+## Projek & Karya Pilihan (2021–2026)
+- **Server Guardian Monitor** (2026): Tool monitoring & active SOC mitigation ringan untuk Linux server + backup AES-256 Telegram (https://github.com/salman-mustapa/server-guardian-monitor).
+- **RumahHub** (2026): Portal homelab PWA satu pintu dengan Python 3 stdlib (~25 MB RAM) (https://github.com/salman-mustapa/rumahhub).
+- **RumahCam** (2026): VMS CCTV self-hosted WebRTC/MSE multi-kamera & rekaman lokal 24/7 + Tailscale + alert Telegram (https://github.com/salman-mustapa/rumahcam).
+- **RumahTV** (2026): Portal Live TV & Video self-hosted dengan proxy HLS berproteksi HMAC anti-SSRF (https://github.com/salman-mustapa/rumahtv).
+- **NetraHome IoT Telemetry** (2026): Backend ingesti sensor smart home real-time (Express.js, EMQX MQTT, PostgreSQL) untuk Vue.js & Flutter.
+- **PT SAMRIFA STUDIO TEKNOLOGI** (2024–Sekarang): Platform studio software & produk SaaS (https://samrifa.com).
+- **Calculators IMT / Antropometri** (2026): Aplikasi kalkulator gizi standar WHO, HAKI RI No. 001297659 (https://antropometri.samrifa.com).
 
-## Contact & Links
-- Website: https://salmanmustapa.my.id
-- Company Website: https://samrifa.com
-- IMT Calculator App: https://antropometri.samrifa.com
+## Kontak & Tautan Resmi
+- Portofolio Resmi: https://salman-mustapa.my.id/
+- Perusahaan / Studio: https://samrifa.com
+- Aplikasi IMT Antropometri: https://antropometri.samrifa.com
 - GitHub: https://github.com/salman-mustapa
 - LinkedIn: https://linkedin.com/in/salman-mustapa
 - Email: id.salmanmustapa@gmail.com
-- Phone/WhatsApp: +62 821-5448-8769
-- Location: Gorontalo, Indonesia
+- WhatsApp Personal: +62 821-5448-8769
+- Lokasi: Gorontalo, Indonesia

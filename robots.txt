@@ -19,7 +19,7 @@ Allow: /
 User-agent: Anthropic-AI
 Allow: /
 
-User-agent: CoPilot
+User-agent: OAI-SearchBot
 Allow: /
 
-Sitemap: https://salmanmustapa.my.id/sitemap.xml
+Sitemap: https://salman-mustapa.my.id/sitemap.xml

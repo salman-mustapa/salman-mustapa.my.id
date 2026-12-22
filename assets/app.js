@@ -1,450 +1,756 @@
-$(document).ready(function () {
-    console.log("Portfolio Salman Mustapa Loaded Ready.");
+(function () {
+    'use strict';
 
-    // Theme Toggle Logic
-    const html = $('html');
-    const themeBtn = $('#theme-toggle');
-    const themeBtnMobile = $('#theme-toggle-mobile');
+    const PORTFOLIO_API_ENDPOINT = 'https://samrifa.com/api/public/portfolio-inquiry';
+    const PERSONAL_WA_NUMBER = '6282154488769';
+    const GITHUB_USERNAME = 'salman-mustapa';
 
-    // Check for saved theme or default to dark
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    if (savedTheme === 'dark') {
-        html.addClass('dark');
-    } else {
-        html.removeClass('dark');
-    }
-
-    function toggleTheme() {
-        html.toggleClass('dark');
-        const currentTheme = html.hasClass('dark') ? 'dark' : 'light';
-        localStorage.setItem('theme', currentTheme);
-        lucide.createIcons();
-    }
-
-    themeBtn.on('click', toggleTheme);
-    themeBtnMobile.on('click', toggleTheme);
-
-    // Lucide Icons Initial
-    lucide.createIcons();
-
-    // Smooth scroll for nav links
-    $('a[href^="#"]').on('click', function (event) {
-        var target = $(this.getAttribute('href'));
-        if (target.length) {
-            event.preventDefault();
-            $('html, body').stop().animate({
-                scrollTop: target.offset().top - 80
-            }, 800);
+    // =========================================================================
+    // Structured Portfolio Data (shared cleanly with detail.html)
+    // =========================================================================
+    const skillGroups = [
+        {
+            title: 'Keamanan & SOC L1',
+            icon: 'shield-alert',
+            items: ['L1 SOC Monitoring & Alert Triage', 'SentinelOne XDR', 'Linux VPS Hardening', 'Fail2Ban & UFW Firewall', 'Active Defense & Incident Isolation']
+        },
+        {
+            title: 'Backend & Database',
+            icon: 'server',
+            items: ['Express.js (Node.js)', 'PHP Laravel Framework', 'Python (Stdlib & Automation)', 'PostgreSQL & MySQL Indexing', 'REST API & WebSockets']
+        },
+        {
+            title: 'IoT & Infrastruktur Self-Hosted',
+            icon: 'cpu',
+            items: ['EMQX MQTT Broker (TLS/ACL)', 'Docker & Multi-Arch CI/CD', 'Nginx Reverse Proxy & SSL', 'Tailscale VPN', 'MikroTik & Cisco Networking']
+        },
+        {
+            title: 'Integrasi & Kolaborasi',
+            icon: 'git-branch',
+            items: ['API untuk Vue.js & Flutter', 'WhatsApp Gateway Integration', 'Git & Feature-Branch Workflow', 'Dokumentasi & Technical Writing']
         }
-    });
-
-    // Navigation Active State Tracking (Desktop & App-style Mobile Bottom Bar)
-    const sections = ['hero', 'biografi', 'company', 'keterampilan', 'haki', 'perjalanan', 'projek', 'services', 'blog', 'github', 'sosmed', 'contact'];
-    const desktopLinks = $('nav.hidden.md\\:flex a[href^="#"]');
-    const mobileLinks = $('nav.md\\:hidden a.mobile-nav-item[href^="#"]');
-
-    $(window).scroll(function () {
-        let currentSection = "";
-        const scrollPos = $(document).scrollTop() + 200;
-
-        sections.forEach(id => {
-            const section = $(`#${id}`);
-            if (section.length && section.offset().top <= scrollPos) {
-                currentSection = id;
-            }
-        });
-
-        desktopLinks.removeClass('bg-emerald-500/10 text-emerald-500 shadow-sm').addClass('text-zinc-500');
-        mobileLinks.removeClass('active-nav text-emerald-500 font-bold dark:text-emerald-400').addClass('text-zinc-500 dark:text-zinc-400');
-
-        if (currentSection) {
-            $(`nav.hidden.md\\:flex a[href="#${currentSection}"]`).addClass('bg-emerald-500/10 text-emerald-500 shadow-sm').removeClass('text-zinc-500');
-            $(`nav.md\\:hidden a.mobile-nav-item[href="#${currentSection}"]`).addClass('active-nav text-emerald-500 font-bold dark:text-emerald-400').removeClass('text-zinc-500 dark:text-zinc-400');
-        }
-    });
-
-    // Data for dynamic rendering
-    const skills = [
-        { name: 'Express.js (Node.js)', category: 'Backend' },
-        { name: 'PHP (Laravel Framework)', category: 'Backend' },
-        { name: 'EMQX MQTT Broker (IoT Telemetry)', category: 'IoT' },
-        { name: 'SentinelOne XDR (Cybersecurity)', category: 'Security' },
-        { name: 'PostgreSQL & MySQL', category: 'Data' },
-        { name: 'Linux Server Hardening & VPS', category: 'DevOps' },
-        { name: 'RESTful API & WebSockets', category: 'Backend' },
-        { name: 'Mikrotik & Cisco Networking', category: 'Networking' },
-        { name: 'Vue.js (API Integration)', category: 'Frontend' },
-        { name: 'Flutter (API Integration)', category: 'Mobile' },
-        { name: 'GIT Version Control', category: 'Tools' },
-        { name: 'Docker Containers', category: 'DevOps' }
     ];
 
     const certifications = [
-        { year: '2025', items: ['Prinsip Pemrograman SOLID (Dicoding)', 'Memulai Pemrograman Java (Dicoding)'] },
-        { year: '2024', items: ['Operator Komputer Madya (BNSP)', 'Microsoft Office 365 (Pijar Mahir)'] },
-        { year: '2023', items: ['Junior Network Administrator (BNSP)', 'Fundamental Mikrotik/Cisco/Linux (ID-Networkers)'] }
-    ];
-
-    const socialPosts = [
-        { platform: 'linkedin', content: 'PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com) siap menghadirkan solusi software studio, IoT telemetry, dan backend engineering terbaik. #samrifa #softwarestudio', date: 'Maret 2026' },
-        { platform: 'linkedin', content: 'Mengoptimalkan EMQX MQTT Broker untuk pemrosesan telemetri sensor real-time pada proyek NetraHome. latency < 50ms! #iot #mqtt #nodejs', date: 'Maret 2026' },
-        { platform: 'linkedin', content: 'Implementasi SentinelOne XDR untuk perlindungan server & endpoint dari malware dan ancaman zero-day. #cybersecurity #xdr #sysadmin', date: 'Agustus 2025' },
-        { platform: 'threads', content: 'Aplikasi Calculator IMT / Antropometri resmi dipublikasi di Playstore & terdaftar HAKI RI (https://antropometri.samrifa.com).', date: 'Juni 2026' }
-    ];
-
-    const experience = [
-        { year: '2024 - Sekarang', title: 'Founder & Lead Architect', company: 'PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com)', desc: 'Mendirikan dan memimpin PT SAMRIFA STUDIO TEKNOLOGI (https://samrifa.com), menghadirkan solusi backend performa tinggi, IoT telemetry, dan keamanan infrastruktur digital.' },
-        { year: 'Maret 2026 - Sekarang', title: 'Backend Engineer (IoT Specialist)', company: 'NetraHome (Smart Home Project)', desc: 'Merancang backend Express.js, memproses telemetri sensor via EMQX MQTT Broker, mengelola EMQX Dashboard, serta menyediakan RESTful API & WebSockets untuk Web Dashboard (Vue.js) dan Mobile App (Flutter).' },
-        { year: 'Agustus 2025 - Sekarang', title: 'Security Engineer & Endpoint Specialist', company: 'SentinelOne XDR Security Implementation', desc: 'Deploy & konfigurasi SentinelOne XDR pada server backend, analisis telemetry ancaman real-time, incident response, dan hardening Linux VPS.' },
-        { year: 'Jan - Mei 2024', title: 'Web Developer (Backend)', company: 'Alps Studio', desc: 'Pengembangan RESTful API menggunakan Laravel Framework & Express.js, desain skema database MySQL/PostgreSQL, serta deployment ke VPS Linux.' },
-        { year: '2022 - 2024', title: 'Tenaga Teknis Jaringan & Server', company: 'Dinas Komunikasi & Informatika Bone Bolango', desc: 'Pengelolaan jaringan komputer lokal OPD, instalasi server Linux lokal, pemantauan bandwidth, dan troubleshooting Mikrotik/Cisco.' },
-        { year: '2022 - 2024', title: 'Operator Komputer & Internal Dev', company: 'Dinas Kesehatan Kota Gorontalo', desc: 'Pengembangan aplikasi internal pendataan pegawai dan pengelolaan basis data pelaporan kesehatan daerah.' },
-        { year: '2019 - 2023', title: 'Asisten Laboratorium Komputer', company: 'Teknik Informatika Univ. Negeri Gorontalo', desc: 'Pengelolaan server lokal laboratorium, pemeliharaan jaringan komputer, dan sistem monitoring CCTV.' }
+        { year: '2025', items: ['Prinsip Pemrograman SOLID — Dicoding', 'Memulai Pemrograman Java — Dicoding'] },
+        { year: '2024', items: ['Operator Komputer Madya — BNSP', 'Microsoft Office 365 — Pijar Mahir'] },
+        { year: '2023', items: ['Junior Network Administrator — BNSP', 'Fundamental MikroTik, Cisco & Linux — ID-Networkers'] }
     ];
 
     const education = [
-        { year: '2018 - 2023', title: 'Sarjana Sistem Informasi (S.Kom)', institution: 'Universitas Negeri Gorontalo', desc: 'IPK 3.43 - Pemegang Hak Cipta HAKI (2023) atas Sistem Pengelolaan Sarana Prasarana Laboratorium FT UNG.' },
-        { year: '2015 - 2018', title: 'Teknik Komputer & Jaringan (TKJ)', institution: 'SMK Negeri 4 Kota Gorontalo', desc: 'Peserta Lomba Kompetensi Siswa (LKS) IT Networking 2018. Penguasaan routing Mikrotik, Cisco, & Linux administration.' }
+        {
+            year: '2018 – 2023',
+            title: 'S1 Sistem Informasi (S.Kom.)',
+            institution: 'Universitas Negeri Gorontalo',
+            desc: 'IPK 3.43 — Pemegang Hak Cipta HAKI RI 2023 untuk Sistem Pengelolaan Sarana Laboratorium FT UNG.'
+        },
+        {
+            year: '2015 – 2018',
+            title: 'Teknik Komputer & Jaringan (TKJ)',
+            institution: 'SMK Negeri 4 Kota Gorontalo',
+            desc: 'Peserta LKS IT Networking 2018. Fokus pada routing MikroTik, Cisco, dan administrasi server Linux.'
+        }
     ];
 
-    const additionalProjects = [
+    const experience = [
         {
-            id: 'antropometri',
-            title: 'Calculators IMT / Antropometri (HAKI 2026)',
-            categories: ['backend', 'android'],
+            year: '2025 – Sekarang',
+            title: 'L1 Security Engineer',
+            company: 'SOC & Endpoint Security Operations (SentinelOne XDR)',
+            desc: 'Memantau alert keamanan secara berkala, melakukan triage awal insiden, mengelola kebijakan endpoint SentinelOne XDR, melakukan hardening server Linux VPS, serta menyusun automasi isolasi saat muncul aktivitas mencurigakan.'
+        },
+        {
+            year: '2024 – Sekarang',
+            title: 'Founder & Lead Architect',
+            company: 'PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com)',
+            desc: 'Membangun dan mengelola software studio berbadan hukum PT Perorangan. Menangani arsitektur produk SaaS internal, sistem web custom klien, otomasi WhatsApp, serta infrastruktur server produksi.'
+        },
+        {
+            year: 'Mar 2026 – Sekarang',
+            title: 'Backend & IoT Engineer',
+            company: 'NetraHome (Smart Home Telemetry)',
+            desc: 'Merancang backend Express.js untuk menerima data sensor real-time lewat EMQX MQTT Broker dengan enkripsi TLS/ACL, serta menyediakan REST API & WebSocket untuk aplikasi web Vue.js dan mobile Flutter.'
+        },
+        {
+            year: 'Jan – Mei 2024',
+            title: 'Backend Web Developer',
+            company: 'Alps Studio',
+            desc: 'Mengembangkan RESTful API menggunakan Laravel dan Express.js, merancang skema PostgreSQL/MySQL, serta menangani deployment ke server Linux VPS.'
+        },
+        {
+            year: '2022 – 2024',
+            title: 'Tenaga Teknis Jaringan & Server',
+            company: 'Dinas Komunikasi & Informatika Bone Bolango',
+            desc: 'Mengelola jaringan lokal OPD, instalasi server Linux, pemantauan bandwidth, dan troubleshooting perangkat MikroTik/Cisco.'
+        },
+        {
+            year: '2022 – 2024',
+            title: 'Operator Komputer & Internal Developer',
+            company: 'Dinas Kesehatan Kota Gorontalo',
+            desc: 'Membangun aplikasi internal pendataan pegawai dan membantu pengelolaan basis data pelaporan kesehatan daerah.'
+        },
+        {
+            year: '2019 – 2023',
+            title: 'Asisten Laboratorium Komputer',
+            company: 'Teknik Informatika — Universitas Negeri Gorontalo',
+            desc: 'Mengelola server lokal laboratorium, perawatan jaringan komputer praktikum, serta pemantauan sistem CCTV.'
+        }
+    ];
+
+    const projects = [
+        {
+            id: 'server-guardian',
+            title: 'Server Guardian Monitor',
+            badge: 'Open Source',
+            categories: ['security', 'selfhosted'],
             year: '2026',
-            desc: 'Aplikasi Android & Web kalkulator antropometri gizi untuk penelitian dosen. Dipublikasikan di Google Playstore & HAKI RI No. 001297659.',
-            overview: 'Proyek pengembangan aplikasi kalkulator antropometri dan kalkulator status gizi anak/dewasa berbasis Android & Web yang dibangun khusus untuk mendukung penelitian ilmiah dosen. Sistem ini mampu menghitung Z-score (TB/U, BB/U, BB/TB) berdasarkan standar WHO secara presisi.',
-            tech: 'Android SDK, Java/Kotlin, Express.js API, RESTful JSON, Tailwind CSS',
-            role: 'Full-Stack Developer & Android Specialist',
-            liveUrl: 'https://antropometri.samrifa.com',
+            icon: 'shield-check',
+            accent: 'emerald',
+            stackShort: ['Python', 'Linux', 'Fail2Ban', 'AES-256'],
+            desc: 'Tool monitoring & active-defense ringan untuk server Linux: pantau CPU/RAM/Disk/Docker, mitigasi serangan otomatis, Fail2Ban, dan backup offsite terenkripsi AES-256 ke Telegram.',
+            overview: 'Server Guardian Monitor lahir dari kebutuhan praktis menjaga server produksi Linux berkapasitas terbatas agar tetap aman tanpa memakan banyak RAM. Sistem menggabungkan pemantauan kesehatan resource & kontainer Docker dengan deteksi intrusi aktif, penutupan celah brute-force lewat Fail2Ban, serta backup terjadwal terenkripsi AES-256 langsung ke Telegram.',
+            tech: 'Python 3, Linux Systemd, Docker API, Fail2Ban, AES-256 Encryption, Telegram Bot API',
+            role: 'Creator & Security Engineer',
+            liveUrl: 'https://github.com/salman-mustapa/server-guardian-monitor',
+            liveLabel: 'Lihat Repo di GitHub',
             challenges: [
-                'Implementasi Algoritma Antropometri Standar WHO: Menghitung persentil dan Z-score secara presisi dari data input tinggi badan, berat badan, serta usia anak.',
-                'Penerbitan Google Playstore & Sertifikasi HAKI: Berhasil di-publish resmi di Google Playstore dan terdaftar sah di HAKI RI No. 001297659.',
-                'Penyediaan Akses Web Live: Menyediakan versi web di antropometri.samrifa.com yang terhubung langsung dengan backend API.'
-            ],
-            images: [
-                'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&q=80&w=1200'
+                'Active SOC Auto-Mitigation: Mendeteksi anomali autentikasi SSH dan layanan yang bermasalah lalu memicu mitigasi serta notifikasi real-time.',
+                'Jejak Memori Sangat Ringan: Didesain agar tidak membebani server 8 GB RAM yang menjalankan puluhan kontainer Docker produksi.',
+                'Offsite Backup Terenkripsi: Arsip konfigurasi penting dienkripsi dengan AES-256 sebelum dikirim otomatis sebagai cadangan offsite.'
             ]
         },
         {
-            id: 'samrifa',
-            title: 'PT SAMRIFA STUDIO TEKNOLOGI Platform',
-            categories: ['backend', 'security'],
+            id: 'rumahhub',
+            title: 'RumahHub Portal PWA',
+            badge: 'Open Source',
+            categories: ['selfhosted', 'backend'],
             year: '2026',
-            desc: 'Platform utama situs resmi PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com) untuk bisnis software studio, telemetri IoT, dan proteksi server.',
-            overview: 'Pengembangan platform bisnis resmi PT SAMRIFA STUDIO TEKNOLOGI (PT Perorangan). Website ini dirancang khusus untuk mempresentasikan portofolio perusahaan studio software, integrasi telemetri IoT, aplikasi web/mobile, serta layanan proteksi infrastruktur digital.',
-            tech: 'Node.js, Express.js, Nginx Reverse Proxy, SSL/TLS, Tailwind CSS',
-            role: 'Founder & Lead Software Architect',
-            liveUrl: 'https://samrifa.com',
+            icon: 'layout-grid',
+            accent: 'teal',
+            stackShort: ['Python 3 Stdlib', 'PWA', 'Docker', '~25MB RAM'],
+            desc: 'Portal homelab & layanan rumah satu pintu berbasis PWA yang dibangun murni dengan Python 3 stdlib (~25 MB RAM) untuk mengakses RumahCam, RumahTV, Immich, router, dan kesehatan server.',
+            overview: 'RumahHub menyatukan seluruh layanan lokal dan homelab ke dalam satu antarmuka PWA yang bersih dan cepat. Tanpa ketergantungan framework berat, aplikasi berjalan stabil dengan konsumsi memori sekitar 25 MB sambil menampilkan status layanan secara live.',
+            tech: 'Python 3 Standard Library, Progressive Web App (PWA), Docker Multi-Arch, HTML/CSS/JS',
+            role: 'Creator & Backend Engineer',
+            liveUrl: 'https://github.com/salman-mustapa/rumahhub',
+            liveLabel: 'Lihat Repo di GitHub',
             challenges: [
-                'Arsitektur Software Studio Modern: Merancang fondasi platform digital untuk PT Perorangan yang cepat, responsif, dan teroptimasi SEO.',
-                'Integrasi Subdomain Services: Menggabungkan subdomain portofolio, analitik Umami, dan produk aplikasi seperti antropometri.samrifa.com.',
-                'High Security Standards: Pengamanan server VPS Linux dengan Nginx SSL, firewall UFW, dan SentinelOne XDR monitoring.'
-            ],
-            images: [
-                'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=1200'
+                'Zero-Dependency Backend: Dibangun dengan Python stdlib agar startup instan, mudah diaudit keamanannya, dan hemat RAM.',
+                'Akses Satu Pintu Responsif: Menyatukan tautan layanan CCTV, TV lokal, galeri Immich, router, dan metrik kesehatan server dalam satu dashboard.'
+            ]
+        },
+        {
+            id: 'rumahcam',
+            title: 'RumahCam CCTV VMS & Recorder',
+            badge: 'Open Source',
+            categories: ['selfhosted', 'security'],
+            year: '2026',
+            icon: 'video',
+            accent: 'cyan',
+            stackShort: ['WebRTC/MSE', 'FFmpeg', 'Tailscale', 'Telegram'],
+            desc: 'Sistem VMS CCTV self-hosted untuk 1–64 kamera dengan streaming WebRTC/MSE latensi rendah, rekaman MP4 lokal 24/7, auto-discovery LAN, kontrol PTZ, dan klip alert Telegram.',
+            overview: 'RumahCam dirancang sebagai pengganti NVR proprietary yang mahal. Mendukung deteksi kamera otomatis di jaringan LAN, tampilan fullscreen dengan kontrol PTZ, akses jarak jauh yang aman via Tailscale tanpa buka port publik, serta pengiriman klip peringatan ke Telegram.',
+            tech: 'WebRTC / MSE Streaming, FFmpeg, RTSP/ONVIF, Tailscale, Docker, Telegram Alerts',
+            role: 'Creator & Systems Engineer',
+            liveUrl: 'https://github.com/salman-mustapa/rumahcam',
+            liveLabel: 'Lihat Repo di GitHub',
+            challenges: [
+                'Latensi Rendah WebRTC/MSE: Memastikan siaran langsung multi-kamera tetap mulus di browser desktop maupun ponsel.',
+                'Keamanan Akses Jarak Jauh: Menggunakan Tailscale private mesh sehingga kamera tidak perlu diekspos langsung ke internet publik.'
+            ]
+        },
+        {
+            id: 'rumahtv',
+            title: 'RumahTV Live TV & Video PWA',
+            badge: 'Open Source',
+            categories: ['selfhosted', 'backend'],
+            year: '2026',
+            icon: 'tv',
+            accent: 'emerald',
+            stackShort: ['PWA', 'HLS Proxy', 'HMAC Anti-SSRF', 'M3U'],
+            desc: 'Portal Live TV & Video self-hosted bergaya Android TV: 90+ kanal FTA HLS terverifikasi, pencarian YouTube Live 1080p, proxy HLS berproteksi HMAC anti-SSRF, dan ekspor playlist M3U.',
+            overview: 'RumahTV menghadirkan pengalaman menonton siaran TV lokal dan YouTube Live dari server rumah sendiri. Di balik layarnya, proxy streaming dilengkapi tanda tangan HMAC dan validasi host ketat untuk mencegah serangan SSRF.',
+            tech: 'Python, HLS Streaming Proxy, HMAC Anti-SSRF Verification, PWA, M3U Export, Docker',
+            role: 'Creator & Security-Focused Backend Dev',
+            liveUrl: 'https://github.com/salman-mustapa/rumahtv',
+            liveLabel: 'Lihat Repo di GitHub',
+            challenges: [
+                'Proteksi HMAC Anti-SSRF: Setiap permintaan proxy divalidasi kriptografis dan dibatasi agar tidak bisa disalahgunakan memindai jaringan internal.',
+                'Antarmuka Ramah TV & Mobile: Navigasi bersih yang enak dipakai di ponsel, browser, maupun diekspor ke STB lewat M3U.'
             ]
         },
         {
             id: 'netrahome',
             title: 'NetraHome IoT Telemetry Platform',
-            categories: ['backend', 'iot', 'security'],
+            badge: 'Production',
+            categories: ['selfhosted', 'backend'],
             year: '2026',
-            desc: 'Platform backend real-time ingest telemetri sensor berbasis Express.js, EMQX MQTT Broker, PostgreSQL, Web Dashboard (Vue.js) & Mobile (Flutter).',
-            overview: 'Proyek NetraHome difokuskan pada pengolahan data telemetri sensor smart home berlatensi rendah secara real-time. Layanan backend dibangun menggunakan Node.js (Express.js) dan terhubung ke EMQX MQTT Broker dengan enkripsi TLS/SSL serta otentikasi token ACL untuk menjamin integritas komunikasi antar node sensor.',
-            tech: 'Express.js, EMQX MQTT Broker, PostgreSQL, WebSockets, Vue.js API, Flutter API',
-            role: 'Backend Engineer & IoT Telemetry Specialist',
+            icon: 'cpu',
+            accent: 'teal',
+            stackShort: ['Express.js', 'EMQX MQTT', 'PostgreSQL', 'WebSocket'],
+            desc: 'Backend ingesti data sensor smart home real-time menggunakan Express.js dan EMQX MQTT Broker berenkripsi TLS/ACL, terhubung ke dashboard Vue.js dan aplikasi Flutter.',
+            overview: 'NetraHome berfokus pada penerimaan dan pengolahan data sensor rumah pintar secara real-time dengan latensi di bawah 50 ms. Komunikasi antar perangkat diamankan dengan TLS/SSL serta otentikasi ACL di EMQX MQTT Broker, lalu disimpan rapi ke PostgreSQL.',
+            tech: 'Node.js, Express.js, EMQX MQTT Broker, PostgreSQL, WebSockets, Vue.js & Flutter API',
+            role: 'Backend & IoT Telemetry Engineer',
             liveUrl: '',
             challenges: [
-                'High Throughput Ingestion: Mengkonfigurasi EMQX Broker untuk menangani ribuan paket pesan sensor per detik tanpa loss.',
-                'Cross-Platform API Integration: Membangun RESTful API dan WebSocket gateway untuk mensuplay data telemetri ke Web Dashboard (Vue.js) dan Aplikasi Mobile (Flutter).',
-                'AI Token & Security Monitoring: Membangun backend service pendukung analisis otomatis data sensor dan monitoring penggunaan token AI.'
-            ],
-            images: [
-                'https://images.unsplash.com/photo-1558494949-ef010cbdcc48?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1200'
+                'Ingesti Berkecepatan Tinggi: Menyetel EMQX Broker dan worker Express.js agar ribuan pesan sensor tetap tercatat tanpa kehilangan paket.',
+                'API Lintas Platform: Menyediakan endpoint REST dan WebSocket yang konsisten untuk web dashboard Vue.js maupun aplikasi mobile Flutter.'
             ]
         },
         {
             id: 'sentinelone',
-            title: 'SentinelOne XDR & Server Hardening',
-            categories: ['security', 'backend'],
-            year: '2025',
-            desc: 'Implementasi Endpoint Detection and Response SentinelOne XDR untuk keamanan server Linux VPS & deteksi malware zero-day.',
-            overview: 'Implementasi SentinelOne XDR (Extended Detection and Response) pada infrastruktur server backend dan VPS Linux. Proyek ini bertujuan memberikan visibilitas penuh terhadap lalu lintas proses, deteksi ancaman malware zero-day, dan mitigasi risiko ransomware.',
-            tech: 'SentinelOne XDR Agent, Linux VPS Hardening, Syslog, UFW Firewall, Bash Scripts',
-            role: 'Security Engineer & Endpoint Specialist',
+            title: 'SentinelOne XDR & VPS Hardening',
+            badge: 'Security Ops',
+            categories: ['security'],
+            year: '2025 – 2026',
+            icon: 'shield-alert',
+            accent: 'emerald',
+            stackShort: ['SentinelOne XDR', 'L1 SOC', 'UFW', 'Linux'],
+            desc: 'Implementasi SentinelOne XDR dan prosedur hardening pada server produksi Linux VPS untuk visibilitas proses real-time, triage alert L1, serta mitigasi ancaman malware.',
+            overview: 'Penerapan perlindungan endpoint berstandar enterprise di atas infrastruktur Linux VPS. Mencakup penataan policy SentinelOne agent, pemantauan telemetri konsol SOC, pengetatan SSH & firewall UFW, serta skrip isolasi cepat ketika terdeteksi anomali.',
+            tech: 'SentinelOne XDR Agent, Linux Hardening (Ubuntu/Debian), UFW Firewall, Syslog, Bash',
+            role: 'L1 Security Engineer',
             liveUrl: '',
             challenges: [
-                'Endpoint Hardening: Mengkonfigurasi kebijakan SentinelOne agent pada Linux VPS tanpa mengganggu kinerja service backend.',
-                'Real-Time Threat Telemetry: Memantau log insiden dan telemetry ancaman di SentinelOne Management Console.',
-                'Incident Response Automation: Membuat skrip otomasi tindakan isolasi jaringan saat terdeteksi aktivitas mencurigakan.'
-            ],
-            images: [
-                'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=1200'
+                'Keseimbangan Keamanan & Performa: Menyetel pengecualian dan policy agent agar proteksi berjalan penuh tanpa mengganggu throughput backend.',
+                'Triage & Respon Cepat: Menyusun alur pemeriksaan log dan isolasi jaringan agar insiden bisa ditahan sedini mungkin.'
             ]
         },
         {
-            id: 'silet',
-            title: 'SILET Diskominfo Bone Bolango (HAKI 2021)',
-            categories: ['backend', 'network'],
-            year: '2021',
-            desc: 'Sistem Informasi Layanan Internet Masyarakat (SILET) Dinas Komunikasi Dan Informatika Kabupaten Bone Bolango. HAKI RI No. 000269388.',
-            overview: 'Sistem Informasi Layanan Internet Masyarakat (SILET) dikembangkan untuk Dinas Komunikasi dan Informatika Kabupaten Bone Bolango sebagai sarana pengaduan, pengawasan titik lokasi Wi-Fi publik, dan laporan jaringan daerah. Terdaftar resmi di HAKI RI No. 000269388.',
-            tech: 'PHP Laravel Framework, MySQL Database, Mikrotik API, Bootstrap CSS',
-            role: 'Backend & Web Developer (Kerja Praktek)',
-            liveUrl: '',
+            id: 'samrifa',
+            title: 'PT SAMRIFA STUDIO TEKNOLOGI',
+            badge: 'Company',
+            categories: ['backend', 'security'],
+            year: '2024 – 2026',
+            icon: 'building-2',
+            accent: 'emerald',
+            stackShort: ['Laravel', 'Multi-Device WA', 'SEO/GEO', 'Nginx'],
+            desc: 'Platform resmi dan ekosistem layanan PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com): portal produk SaaS, sistem CRM leads, 1-pintu WhatsApp gateway, dan blog teknikal.',
+            overview: 'Platform utama PT SAMRIFA STUDIO TEKNOLOGI yang menjadi pusat informasi layanan studio, katalog produk siap pakai (NetMon, Catet Aja, Lapak, SakuBio), serta tulang punggung integrasi konsultasi otomatis yang tersambung ke CRM dan WhatsApp Gateway.',
+            tech: 'PHP Laravel, Tailwind CSS, MySQL, Nginx SSL, GoWA Multi-Device, SEO & GEO Optimization',
+            role: 'Founder & Lead Architect',
+            liveUrl: 'https://samrifa.com',
+            liveLabel: 'Kunjungi samrifa.com',
             challenges: [
-                'Integrasi API Jaringan Mikrotik: Mengkoneksikan backend web ke router Mikrotik untuk cek status bandwidth lokasi publik.',
-                'Manajemen Pengaduan Masyarakat: Menyediakan alur pelaporan gangguan internet warga secara transparan.',
-                'Sertifikasi HAKI Kemenkumham: Berhasil didaftarkan sebagai Ciptaan Program Komputer resmi di HAKI RI.'
-            ],
-            images: [
-                'https://images.unsplash.com/photo-1551808834-f7246ec41f4c?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=1200'
+                'Integrasi Ekosistem Multi-Aplikasi: Menghubungkan situs utama, sistem CRM Leads, analitik Umami, dan gateway WhatsApp dalam satu arsitektur rapi.',
+                'Keamanan & Optimasi Pencarian: Dilengkapi security headers, proteksi bot, serta struktur SEO dan GEO untuk mesin pencari maupun AI.'
+            ]
+        },
+        {
+            id: 'antropometri',
+            title: 'Calculators IMT / Antropometri',
+            badge: 'HAKI 2026',
+            categories: ['backend', 'haki'],
+            year: '2026',
+            icon: 'calculator',
+            accent: 'teal',
+            stackShort: ['Android', 'WHO Z-Score', 'Web Live', 'HAKI RI'],
+            desc: 'Aplikasi Android & Web kalkulator antropometri dan status gizi berbasis standar WHO untuk penelitian dosen. Rilis di Play Store dan tercatat resmi di HAKI RI No. 001297659.',
+            overview: 'Dibangun untuk membantu pengukuran status gizi (TB/U, BB/U, BB/TB, IMT) secara akurat mengikuti kurva standar WHO. Aplikasi tersedia di Google Play Store dan versi web publik di antropometri.samrifa.com.',
+            tech: 'Android SDK, Web App, REST API, Algoritma Z-Score WHO',
+            role: 'Full-Stack & Android Developer',
+            liveUrl: 'https://antropometri.samrifa.com',
+            liveLabel: 'Buka Web Live',
+            challenges: [
+                'Presisi Perhitungan WHO: Menerjemahkan tabel referensi LMS WHO ke dalam kalkulasi Z-Score yang akurat di berbagai kelompok usia.',
+                'Publikasi & Legalitas Karya: Rilis resmi di Google Play Store dan memperoleh Surat Pencatatan Ciptaan HAKI Kemenkumham RI No. 001297659.'
             ]
         },
         {
             id: 'lab-ft-ung',
-            title: 'Sistem Pengelolaan Sarana Lab FT UNG (HAKI 2023)',
-            categories: ['backend', 'security'],
+            title: 'Sistem Sarana Lab FT UNG',
+            badge: 'HAKI 2023',
+            categories: ['backend', 'haki'],
             year: '2023',
-            desc: 'Aplikasi inventarisasi & manajemen sarana laboratorium Fakultas Teknik UNG berbasis Android & Web. HAKI RI No. 000480059.',
-            overview: 'Pengembangan Sistem Informasi Pengelolaan Sarana dan Prasarana Laboratorium Berbasis Android & Web di Fakultas Teknik Universitas Negeri Gorontalo. Aplikasi ini memudahkan pencatatan inventaris alat lab, peminjaman sarana, dan maintenance berkala.',
-            tech: 'Android SDK, PHP Laravel Backend, MySQL, QR Code Scanner',
-            role: 'Full-Stack Developer (Skripsi S.Kom UNG)',
+            icon: 'qr-code',
+            accent: 'cyan',
+            stackShort: ['Android', 'Laravel', 'QR-Code', 'HAKI RI'],
+            desc: 'Aplikasi manajemen inventaris, peminjaman, dan perawatan alat laboratorium Fakultas Teknik UNG berbasis Android QR-Code & Web. Tercatat di HAKI RI No. 000480059.',
+            overview: 'Mempermudah asisten laboratorium, dosen, dan mahasiswa dalam melacak ketersediaan serta kondisi perangkat praktikum menggunakan pemindaian QR-Code yang terhubung ke backend Laravel.',
+            tech: 'Android SDK, PHP Laravel, MySQL, QR-Code Scanner',
+            role: 'Full-Stack Developer (Skripsi S.Kom.)',
             liveUrl: '',
             challenges: [
-                'Pencatatan Inventaris QR-Code: Mengintegrasikan scanner QR-Code pada aplikasi Android untuk verifikasi kondisi alat laboratorium.',
-                'Aksesibilitas Multi-User: Pengaturan hak akses untuk Asisten Lab, Dosen, dan Mahasiswa.',
-                'Perlindungan HAKI 50 Tahun: Didaftarkan secara sah di Kemenkumham RI dengan nomor pencatatan 000480059.'
-            ],
-            images: [
-                'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=1200'
+                'Audit Aset via QR-Code: Memangkas pencatatan manual sehingga riwayat kondisi alat laboratorium selalu tercatat akurat.',
+                'Hak Akses Multi-Peran: Memisahkan kewenangan Asisten Lab, Dosen, dan Mahasiswa dengan rapi.'
+            ]
+        },
+        {
+            id: 'silet',
+            title: 'SILET Diskominfo Bone Bolango',
+            badge: 'HAKI 2021',
+            categories: ['backend', 'haki'],
+            year: '2021',
+            icon: 'wifi',
+            accent: 'emerald',
+            stackShort: ['Laravel', 'MikroTik API', 'MySQL', 'HAKI RI'],
+            desc: 'Sistem Informasi Layanan Internet Masyarakat (SILET) untuk pengawasan titik Wi-Fi publik dan pelaporan gangguan jaringan Diskominfo Bone Bolango. HAKI RI No. 000269388.',
+            overview: 'Dikembangkan untuk membantu tim teknis Diskominfo Kabupaten Bone Bolango memantau status layanan internet publik dan menindaklanjuti pengaduan masyarakat secara terstruktur.',
+            tech: 'PHP Laravel, MySQL, MikroTik API, Web Dashboard',
+            role: 'Backend & Web Developer',
+            liveUrl: '',
+            challenges: [
+                'Integrasi Router MikroTik: Mengambil status titik layanan jaringan secara langsung agar tim lapangan cepat mengetahui lokasi gangguan.',
+                'Transparansi Pengaduan: Menyusun alur laporan warga dari masuk hingga selesai ditangani.'
             ]
         }
     ];
 
-    window.additionalProjectsData = additionalProjects;
+    // Expose projects for detail.html
+    window.additionalProjectsData = projects;
 
-    function renderSocialFeed() {
-        $('#social-feed').empty();
-        socialPosts.forEach(post => {
-            const icon = post.platform === 'twitter' ? 'twitter' : (post.platform === 'instagram' ? 'instagram' : (post.platform === 'linkedin' ? 'linkedin' : (post.platform === 'threads' ? 'at-sign' : 'message-circle')));
-            const card = `
-                <div class="card-border p-5 rounded-[10px] space-y-4 animate-in">
-                    <div class="flex justify-between items-center">
-                        <i data-lucide="${icon}" class="w-4 h-4 text-emerald-500"></i>
-                        <span class="text-[10px] text-zinc-500 font-medium uppercase tracking-widest">${post.date}</span>
-                    </div>
-                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-light">${post.content}</p>
-                </div>
-            `;
-            $('#social-feed').append(card);
-        });
-        lucide.createIcons();
+    // =========================================================================
+    // Helper: Escape HTML safely
+    // =========================================================================
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
-    function renderSkills() {
-        const $container = $('#skills-container');
-        $container.empty();
-        skills.slice(0, 8).forEach(skill => {
-            $container.append(`<span class="px-4 py-2 border border-zinc-200 dark:border-white/5 bg-white dark:bg-zinc-900/30 rounded-[8px] text-sm text-zinc-700 dark:text-zinc-300 transition-all hover:border-emerald-500/30 font-medium">${skill.name}</span>`);
-        });
-        if (skills.length > 8) {
-            $container.after('<div class="pt-4"><button id="load-more-skills" class="text-xs font-bold text-zinc-500 hover:text-emerald-500 transition-colors uppercase tracking-widest">Lihat Semua Keterampilan +</button></div>');
-            $(document).on('click', '#load-more-skills', function () {
-                $(this).parent().remove();
-                skills.slice(8).forEach(skill => {
-                    $container.append(`<span class="px-4 py-2 border border-zinc-200 dark:border-white/5 bg-white dark:bg-zinc-900/30 rounded-[8px] text-sm text-zinc-700 dark:text-zinc-300 border-dashed font-medium">${skill.name}</span>`);
-                });
+    // =========================================================================
+    // Theme Toggle
+    // =========================================================================
+    function initThemeToggle() {
+        const html = document.documentElement;
+        const buttons = document.querySelectorAll('#theme-toggle, #theme-toggle-mobile');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                html.classList.toggle('dark');
+                localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+                if (window.lucide) window.lucide.createIcons();
             });
-        }
-    }
-
-    function renderCertifications() {
-        const $container = $('#certifications-container');
-        $container.empty();
-
-        certifications.forEach(cert => {
-            const list = cert.items.map(item => `<li class="border-l-2 border-emerald-500 pl-3">${item}</li>`).join('');
-            $container.append(`
-                <div class="animate-in mb-6">
-                    <p class="text-[10px] text-emerald-500 uppercase tracking-widest font-bold mb-2">${cert.year}</p>
-                    <ul class="space-y-2 text-sm text-zinc-600 dark:text-zinc-400 font-medium">${list}</ul>
-                </div>
-            `);
         });
     }
 
-    function renderTimeline(type, data, containerId) {
-        const $container = $(`#${containerId}`);
-        $container.empty();
+    // =========================================================================
+    // Scroll Progress + Active Navbar Section Tracking
+    // =========================================================================
+    function initScrollFeatures() {
+        const progressEl = document.getElementById('scroll-progress');
+        const sectionIds = ['hero', 'profil', 'keahlian', 'projek', 'artikel', 'kontak'];
+        const desktopLinks = document.querySelectorAll('header nav a[href^="#"]');
+        const mobileLinks = document.querySelectorAll('nav.md\\:hidden a[href^="#"]');
 
-        const visible = data.slice(0, 4);
-        visible.forEach(item => {
-            const html = `
-                <div class="relative animate-in">
-                    <span class="absolute -left-[40.4px] top-1.5 w-4 h-4 rounded-[4px] border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-950 z-10 shadow-sm"></span>
-                    <div class="space-y-2">
-                        <span class="text-xs font-semibold text-emerald-500">${item.year}</span>
-                        <h4 class="font-bold uppercase tracking-tight">${item.title}</h4>
-                        <p class="text-sm font-semibold text-zinc-700 dark:text-zinc-300">${item.company || item.institution}</p>
-                        ${item.desc ? `<p class="text-xs text-zinc-500 leading-relaxed">${item.desc}</p>` : ''}
-                    </div>
-                </div>
-            `;
-            $container.append(html);
-        });
-
-        if (data.length > 4) {
-            const btnId = `load-more-${type}`;
-            $container.after(`
-                <div class="pt-8 pl-8 flex">
-                    <button id="${btnId}" class="text-[10px] font-bold text-zinc-500 hover:text-emerald-500 transition-colors uppercase tracking-[0.2em] border-b border-dotted border-zinc-300 dark:border-zinc-700">Lihat Lebih Banyak +</button>
-                </div>
-            `);
-
-            $(document).on('click', `#${btnId}`, function () {
-                const btn = $(this);
-                btn.hide();
-                data.slice(4).forEach(item => {
-                    const html = `
-                        <div class="relative animate-in">
-                            <span class="absolute -left-[40.4px] top-1.5 w-4 h-4 rounded-[4px] border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-zinc-950 z-10 transition-all hover:scale-125 shadow-sm"></span>
-                            <div class="space-y-2">
-                                <span class="text-xs font-semibold text-emerald-500">${item.year}</span>
-                                <h4 class="font-bold uppercase tracking-tight">${item.title}</h4>
-                                <p class="text-sm font-semibold text-zinc-700 dark:text-zinc-300">${item.company || item.institution}</p>
-                                ${item.desc ? `<p class="text-xs text-zinc-500 leading-relaxed">${item.desc}</p>` : ''}
-                            </div>
-                        </div>
-                    `;
-                    $container.append(html);
-                });
-                lucide.createIcons();
-            });
-        }
-    }
-
-    function renderProjects(category = 'all') {
-        const $grid = $('#project-grid');
-        if (!$grid.length) return;
-        $grid.empty();
-
-        const filtered = category === 'all'
-            ? additionalProjects
-            : additionalProjects.filter(p => p.categories.includes(category));
-
-        filtered.forEach(project => {
-            const card = `
-                <div class="card-border rounded-[12px] overflow-hidden group flex flex-col justify-between animate-in">
-                    <div class="space-y-4 p-5">
-                        <div class="aspect-video rounded-[8px] overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 relative">
-                            <img src="${project.images ? project.images[0] : project.image}" alt="${project.title}" loading="lazy" decoding="async" onerror="this.src='assets/not-found-image.svg'" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
-                            <span class="absolute top-3 right-3 bg-zinc-950/80 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-md">${project.year}</span>
-                        </div>
-                        <h4 class="text-base font-bold group-hover:text-emerald-500 transition-colors uppercase tracking-tight">${project.title}</h4>
-                        <p class="text-xs text-zinc-500 leading-relaxed line-clamp-3">${project.desc}</p>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 flex justify-between items-center border-t border-zinc-100 dark:border-white/5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500">${project.categories.join(' • ')}</span>
-                        <a href="detail.html?id=${project.id}" class="text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:text-emerald-500 transition-colors flex items-center gap-1">Detail <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
-                    </div>
-                </div>
-            `;
-            $grid.append(card);
-        });
-
-        lucide.createIcons();
-    }
-
-    // Project Category Filter Handler
-    $('.project-tab').on('click', function () {
-        $('.project-tab').removeClass('active bg-emerald-500/10 text-emerald-500 border-emerald-500/20').addClass('text-zinc-500 border-zinc-200 dark:border-white/5');
-        $(this).addClass('active bg-emerald-500/10 text-emerald-500 border-emerald-500/20').removeClass('text-zinc-500');
-        renderProjects($(this).data('category'));
-    });
-
-    // GitHub 100% Dynamic API Sync (User: salman-mustapa)
-    const githubConfig = {
-        username: 'salman-mustapa'
-    };
-
-    async function fetchGitHubStats() {
-        try {
-            const response = await fetch(`https://api.github.com/users/${githubConfig.username}`);
-            if (!response.ok) throw new Error('Gagal mengambil data GitHub');
-            const data = await response.json();
-
-            $('#github-repos').text(data.public_repos || 24);
-            $('#github-followers').text(data.followers || 0);
-
-            // Fetch repos to sum stargazers count
-            const reposResponse = await fetch(`https://api.github.com/users/${githubConfig.username}/repos?per_page=100`);
-            if (reposResponse.ok) {
-                const repos = await reposResponse.json();
-                const totalStars = repos.reduce((acc, curr) => acc + (curr.stargazers_count || 0), 0);
-                $('#github-stars').text(totalStars);
+        function onScroll() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (progressEl && docHeight > 0) {
+                const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+                progressEl.style.width = pct.toFixed(1) + '%';
             }
-        } catch (error) {
-            console.error('GitHub Stats API Error:', error);
-            $('#github-repos').text(24);
-        }
-    }
 
-    async function fetchLiveContributionCount() {
-        try {
-            const response = await fetch(`https://github-contributions-api.deno.dev/${githubConfig.username}.json`);
-            if (response.ok) {
-                const data = await response.json();
-                if (data.totalContributions) {
-                    $('#github-total-contributions').text((data.totalContributions).toLocaleString());
+            let current = 'hero';
+            const offset = scrollTop + 140;
+            for (const id of sectionIds) {
+                const el = document.getElementById(id);
+                if (el && el.offsetTop <= offset) {
+                    current = id;
                 }
             }
-        } catch (error) {
-            console.error('Contribution count API error:', error);
+
+            desktopLinks.forEach(link => {
+                const target = link.getAttribute('href').slice(1);
+                link.classList.toggle('is-active', target === current);
+            });
+            mobileLinks.forEach(link => {
+                const target = link.getAttribute('href').slice(1);
+                link.classList.toggle('is-active', target === current);
+            });
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
+
+    // =========================================================================
+    // Smooth Reveal Observer
+    // =========================================================================
+    function initRevealObserver() {
+        const targets = document.querySelectorAll('.reveal');
+        if (!targets.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+            targets.forEach(el => el.classList.add('is-visible'));
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        targets.forEach(el => observer.observe(el));
+    }
+
+    // =========================================================================
+    // Render Skills, Certifications, Education & Career
+    // =========================================================================
+    function renderSkills() {
+        const container = document.getElementById('skills-container');
+        if (!container) return;
+
+        container.innerHTML = skillGroups.map(group => `
+            <div class="surface-card rounded-2xl p-5 space-y-3.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="${group.icon}" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-900 dark:text-zinc-100">${escapeHtml(group.title)}</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    ${group.items.map(item => `
+                        <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200/70 dark:border-white/5">
+                            ${escapeHtml(item)}
+                        </span>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderCertificationsAndEducation() {
+        const certEl = document.getElementById('certifications-container');
+        if (certEl) {
+            certEl.innerHTML = certifications.map(group => `
+                <div class="surface-card rounded-xl p-4 space-y-2">
+                    <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">${escapeHtml(group.year)}</span>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-zinc-300">
+                        ${group.items.map(item => `<li class="flex items-start gap-2"><span class="text-emerald-500 mt-1">&bull;</span><span>${escapeHtml(item)}</span></li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        const eduEl = document.getElementById('education-container');
+        if (eduEl) {
+            eduEl.innerHTML = education.map(item => `
+                <div class="surface-card rounded-xl p-4 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="font-bold text-sm text-slate-900 dark:text-zinc-100">${escapeHtml(item.title)}</h4>
+                        <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 shrink-0">${escapeHtml(item.year)}</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-600 dark:text-zinc-400">${escapeHtml(item.institution)}</p>
+                    <p class="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed pt-0.5">${escapeHtml(item.desc)}</p>
+                </div>
+            `).join('');
         }
     }
 
-    // Project Request Form Handler (WhatsApp & Email Direct Triggers)
-    $('#btn-send-wa').on('click', function () {
-        const name = $('#req-name').val() || 'Calon Klien';
-        const category = $('#req-category').val();
-        const desc = $('#req-desc').val() || 'Saya bermaksud berkonsultasi mengenai proyek.';
+    function renderExperience(showAll) {
+        const container = document.getElementById('experience-container');
+        const moreWrap = document.getElementById('experience-more-wrap');
+        if (!container) return;
 
-        const text = `Halo Salman Mustapa,%0ANama: ${encodeURIComponent(name)}%0AKategori Proyek: ${encodeURIComponent(category)}%0ADetail Kebutuhan: ${encodeURIComponent(desc)}`;
-        window.open(`https://wa.me/6282154488769?text=${text}`, '_blank');
+        const visible = showAll ? experience : experience.slice(0, 4);
+        container.innerHTML = visible.map((item, idx) => `
+            <div class="surface-card rounded-2xl p-5 space-y-2 ${idx === 0 ? 'border-emerald-500/30' : ''}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">${escapeHtml(item.year)}</span>
+                    ${idx === 0 ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold">Peran Aktif</span>' : ''}
+                </div>
+                <h4 class="font-bold text-base text-slate-900 dark:text-zinc-100">${escapeHtml(item.title)}</h4>
+                <p class="text-xs font-semibold text-slate-600 dark:text-zinc-400">${escapeHtml(item.company)}</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed pt-1 prose-justify">${escapeHtml(item.desc)}</p>
+            </div>
+        `).join('');
+
+        if (moreWrap) {
+            if (!showAll && experience.length > 4) {
+                moreWrap.classList.remove('hidden');
+            } else {
+                moreWrap.classList.add('hidden');
+            }
+        }
+    }
+
+    // =========================================================================
+    // Render Projects with Engineered Cover Visuals (Zero Broken External Stock)
+    // =========================================================================
+    function renderProjects(category) {
+        const grid = document.getElementById('project-grid');
+        if (!grid) return;
+
+        const list = category === 'all'
+            ? projects
+            : projects.filter(p => p.categories.includes(category));
+
+        grid.innerHTML = list.map((p, index) => `
+            <article class="surface-card surface-card-interactive project-card-enter rounded-2xl overflow-hidden flex flex-col justify-between" style="animation-delay: ${Math.min(index * 45, 240)}ms">
+                <div>
+                    <!-- Engineered Technical Header Banner -->
+                    <div class="cover-grid-bg relative px-5 pt-5 pb-4 bg-slate-50 dark:bg-zinc-900/90 border-b border-slate-200/70 dark:border-white/5">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                                ${escapeHtml(p.badge)}
+                            </span>
+                            <span class="font-mono text-[11px] text-slate-500 dark:text-zinc-400">${escapeHtml(p.year)}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-base leading-snug text-slate-900 dark:text-zinc-100">
+                                ${escapeHtml(p.title)}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <p class="text-xs sm:text-[13px] text-slate-600 dark:text-zinc-400 leading-relaxed">
+                            ${escapeHtml(p.desc)}
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${p.stackShort.map(s => `
+                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 border border-slate-200/70 dark:border-white/5">
+                                    ${escapeHtml(s)}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 py-3.5 border-t border-slate-100 dark:border-white/5 flex items-center justify-between gap-3">
+                    <a href="detail.html?id=${encodeURIComponent(p.id)}"
+                        class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
+                        <span>Lihat detail</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                    ${p.liveUrl ? `
+                        <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer"
+                            class="text-xs font-medium text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 inline-flex items-center gap-1 transition-colors">
+                            <span>${p.liveUrl.includes('github.com') ? 'GitHub' : 'Live'}</span>
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    ` : ''}
+                </div>
+            </article>
+        `).join('');
+
+        if (window.lucide) window.lucide.createIcons();
+    }
+
+    function initProjectTabs() {
+        const tabs = document.querySelectorAll('.project-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('is-active'));
+                tab.classList.add('is-active');
+                renderProjects(tab.dataset.category || 'all');
+            });
+        });
+    }
+
+    // =========================================================================
+    // Live GitHub Stats Sync
+    // =========================================================================
+    async function fetchGitHubStats() {
+        try {
+            const userRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`);
+            if (userRes.ok) {
+                const user = await userRes.json();
+                const repoCount = user.public_repos || 30;
+                const elRepos = document.getElementById('github-repos');
+                const elHeroRepos = document.getElementById('hero-github-repos');
+                if (elRepos) elRepos.textContent = repoCount;
+                if (elHeroRepos) elHeroRepos.textContent = repoCount;
+            }
+
+            const reposRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`);
+            if (reposRes.ok) {
+                const repos = await reposRes.json();
+                const stars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+                const elStars = document.getElementById('github-stars');
+                if (elStars) elStars.textContent = stars;
+            }
+        } catch (_) {
+            // Keep graceful fallback values
+        }
+
+        try {
+            const contribRes = await fetch(`https://github-contributions-api.deno.dev/${GITHUB_USERNAME}.json`);
+            if (contribRes.ok) {
+                const data = await contribRes.json();
+                const elContrib = document.getElementById('github-total-contributions');
+                if (data.totalContributions && elContrib) {
+                    elContrib.textContent = Number(data.totalContributions).toLocaleString('id-ID');
+                }
+            }
+        } catch (_) {
+            // Keep graceful fallback values
+        }
+    }
+
+    // =========================================================================
+    // Smart Project Inquiry Form (Database + Personal GoWA + AI + Leads CRM)
+    // =========================================================================
+    function initInquiryForm() {
+        const form = document.getElementById('portfolio-inquiry-form');
+        const feedback = document.getElementById('form-feedback');
+        const submitBtn = document.getElementById('btn-submit-inquiry');
+        const submitLabel = document.getElementById('btn-submit-label');
+        const emailBtn = document.getElementById('btn-send-email');
+
+        if (!form) return;
+
+        function showFeedback(type, html) {
+            if (!feedback) return;
+            feedback.classList.remove('hidden',
+                'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-800', 'dark:text-emerald-300',
+                'bg-red-500/10', 'border-red-500/30', 'text-red-700', 'dark:text-red-300',
+                'bg-amber-500/10', 'border-amber-500/30', 'text-amber-800', 'dark:text-amber-300'
+            );
+            feedback.classList.add('border');
+            if (type === 'success') {
+                feedback.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-800', 'dark:text-emerald-300');
+            } else if (type === 'warning') {
+                feedback.classList.add('bg-amber-500/10', 'border-amber-500/30', 'text-amber-800', 'dark:text-amber-300');
+            } else {
+                feedback.classList.add('bg-red-500/10', 'border-red-500/30', 'text-red-700', 'dark:text-red-300');
+            }
+            feedback.innerHTML = html;
+        }
+
+        function buildManualWaUrl(payload) {
+            const companyText = payload.company ? ` (${payload.company})` : '';
+            const text = `Halo Mas Salman, saya ${payload.name}${companyText}.\n`
+                + `Topik: ${payload.category}\n`
+                + `No. WA: ${payload.phone}\n\n`
+                + `Kebutuhan saya:\n${payload.message}`;
+            return `https://wa.me/${PERSONAL_WA_NUMBER}?text=${encodeURIComponent(text)}`;
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const payload = {
+                name: (document.getElementById('req-name')?.value || '').trim(),
+                phone: (document.getElementById('req-phone')?.value || '').trim(),
+                company: (document.getElementById('req-company')?.value || '').trim(),
+                email: (document.getElementById('req-email')?.value || '').trim(),
+                category: (document.getElementById('req-category')?.value || '').trim(),
+                message: (document.getElementById('req-desc')?.value || '').trim(),
+                website_hp: (document.getElementById('req-website-hp')?.value || '').trim(),
+            };
+
+            if (payload.name.length < 2) {
+                showFeedback('error', 'Mohon isi nama lengkap Anda terlebih dahulu.');
+                document.getElementById('req-name')?.focus();
+                return;
+            }
+            if (payload.phone.replace(/[^0-9]/g, '').length < 9) {
+                showFeedback('error', 'Mohon masukkan nomor WhatsApp aktif (contoh: 0821xxxxxxxx).');
+                document.getElementById('req-phone')?.focus();
+                return;
+            }
+            if (payload.message.length < 8) {
+                showFeedback('error', 'Ceritakan sedikit lebih detail kebutuhan Anda (minimal 8 karakter).');
+                document.getElementById('req-desc')?.focus();
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (submitLabel) submitLabel.textContent = 'Menyimpan & mengirim WA...';
+
+            try {
+                const res = await fetch(PORTFOLIO_API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok || !data.ok) {
+                    const msg = data.message || 'Gagal memproses permintaan. Silakan periksa data Anda.';
+                    showFeedback('error', escapeHtml(msg));
+                    return;
+                }
+
+                const waUrl = data.fallback_wa_url || buildManualWaUrl(payload);
+
+                if (data.whatsapp_sent) {
+                    showFeedback('success', `
+                        <p class="font-semibold">Tersimpan! Pesan otomatis sudah terkirim ke WhatsApp Anda.</p>
+                        <p class="text-xs mt-1 opacity-90">Silakan cek pesan masuk dari nomor personal Salman dan balas langsung di sana untuk melanjutkan diskusi.</p>
+                        <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 mt-2.5 text-xs font-bold underline">
+                           Buka WhatsApp sekarang &rarr;
+                        </a>
+                    `);
+                } else {
+                    showFeedback('warning', `
+                        <p class="font-semibold">Permintaan Anda sudah tersimpan di sistem kami.</p>
+                        <p class="text-xs mt-1 opacity-90">Klik tombol di bawah untuk langsung membuka obrolan WhatsApp dengan pesan yang sudah terisi rapi:</p>
+                        <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-2 rounded-lg bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb857]">
+                           Lanjut Chat di WhatsApp &rarr;
+                        </a>
+                    `);
+                }
+
+                form.reset();
+            } catch (_) {
+                const waUrl = buildManualWaUrl(payload);
+                showFeedback('warning', `
+                    <p class="font-semibold">Koneksi server sedang sibuk, tapi Anda tetap bisa langsung chat via WhatsApp.</p>
+                    <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-2 rounded-lg bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb857]">
+                       Kirim Pesan via WhatsApp &rarr;
+                    </a>
+                `);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+                if (submitLabel) submitLabel.textContent = 'Kirim & Terima Balasan WA';
+            }
+        });
+
+        if (emailBtn) {
+            emailBtn.addEventListener('click', () => {
+                const name = (document.getElementById('req-name')?.value || 'Calon Klien').trim();
+                const category = (document.getElementById('req-category')?.value || 'Diskusi Proyek').trim();
+                const desc = (document.getElementById('req-desc')?.value || 'Halo Mas Salman, saya ingin berdiskusi mengenai proyek.').trim();
+                const subject = encodeURIComponent(`[salman-mustapa.my.id] ${category} - ${name}`);
+                const body = encodeURIComponent(`Halo Mas Salman,\n\nNama: ${name}\nTopik: ${category}\n\nKebutuhan:\n${desc}\n\nTerima kasih.`);
+                window.location.href = `mailto:id.salmanmustapa@gmail.com?subject=${subject}&body=${body}`;
+            });
+        }
+    }
+
+    // =========================================================================
+    // Initialize on DOM Ready
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        initThemeToggle();
+        initScrollFeatures();
+        initRevealObserver();
+        renderSkills();
+        renderCertificationsAndEducation();
+        renderExperience(false);
+
+        const moreBtn = document.getElementById('btn-more-experience');
+        if (moreBtn) {
+            moreBtn.addEventListener('click', () => renderExperience(true));
+        }
+
+        renderProjects('all');
+        initProjectTabs();
+        initInquiryForm();
+        fetchGitHubStats();
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
     });
-
-    $('#btn-send-email').on('click', function () {
-        const name = $('#req-name').val() || 'Calon Klien';
-        const category = $('#req-category').val();
-        const desc = $('#req-desc').val() || 'Saya bermaksud berkonsultasi mengenai proyek.';
-
-        const subject = encodeURIComponent(`Request Proyek: ${category} - ${name}`);
-        const body = encodeURIComponent(`Halo Salman Mustapa,\n\nNama/Perusahaan: ${name}\nKategori Proyek: ${category}\n\nDetail Kebutuhan:\n${desc}\n\nTerima kasih.`);
-        window.location.href = `mailto:id.salmanmustapa@gmail.com?subject=${subject}&body=${body}`;
-    });
-
-    // Initializations
-    renderSkills();
-    renderCertifications();
-    renderTimeline('career', experience, 'experience-container');
-    renderTimeline('education', education, 'education-container');
-    renderProjects('all');
-    renderSocialFeed();
-    fetchGitHubStats();
-    fetchLiveContributionCount();
-});
+})();

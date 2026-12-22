@@ -1,65 +1,37 @@
-# Salman Mustapa - Professional Portfolio
+# Salman Mustapa, S.Kom. — Portfolio
 
-[![GitHub Profile](https://img.shields.io/badge/GitHub-abangucup-emerald?style=flat&logo=github)](https://github.com/abangucup)
-[![Website](https://img.shields.io/badge/Website-salmanmustapa.my.id-blue?style=flat)](https://salmanmustapa.my.id)
+[![GitHub Profile](https://img.shields.io/badge/GitHub-salman--mustapa-10b981?style=flat&logo=github)](https://github.com/salman-mustapa)
+[![Website](https://img.shields.io/badge/Website-salman--mustapa.my.id-059669?style=flat)](https://salman-mustapa.my.id)
 
-A modern, minimalist, and high-performance portfolio website built for **Networking & Web Development** professionals. This portfolio showcases projects, clinical experience, technical skills, and live GitHub activity with a focus on clean 2D aesthetics and smooth user experience.
+Situs portofolio resmi **Salman Mustapa, S.Kom.** — **L1 Security Engineer**, **Backend & IoT Engineer**, serta Founder **PT SAMRIFA STUDIO TEKNOLOGI** ([samrifa.com](https://samrifa.com)) di Gorontalo, Indonesia.
 
-## ✨ Features
+## Ringkasan Fitur
 
--   **Dynamic Project Showcasing**: 3-column grid layout for projects with filtering and "Load More" pagination.
--   **Live GitHub Integration**: 
-    -   Real-time repository fetching with star counts and language indicators.
-    -   Granular Activity Timeline mirroring GitHub's profile summary (grouped by month).
--   **Smooth 2D Animations**: Hand-crafted 2D vector avatar with a "breathing" animation and interactive logo effects.
--   **Dark & Light Mode**: Seamless theme switching with persistent storage using `localStorage`.
--   **Responsive Design**: Fully optimized for mobile, tablet, and desktop viewing.
--   **Interactive UI**: Grouped activity counts, progress bars for commits, and intuitive navigation.
--   **SEO Optimized**: Proper meta tags, semantic HTML5, and high accessibility standards.
+- **Profil, Karir, HAKI RI & Karya Pilihan**: Menampilkan peran L1 Security Engineer, 3 Hak Cipta HAKI Kemenkumham RI, serta proyek publik (*Server Guardian Monitor*, *RumahHub*, *RumahCam*, *RumahTV*, *NetraHome*, *SentinelOne XDR*, dll.).
+- **Formulir Proyek Terintegrasi Database, Leads CRM & WhatsApp AI**: Permintaan proyek dari `#kontak` otomatis tersimpan ke database, masuk ke `leads.samrifa.com`, dan memicu balasan WhatsApp otomatis melalui device GoWA personal terpisah (`salman_personal`) yang terhubung ke AI.
+- **SEO, GEO & AI Discovery**: Dilengkapi Schema.org JSON-LD `@graph`, Open Graph, `sitemap.xml`, `robots.txt`, `llms.txt`, dan `llms-full.txt`.
+- **Responsif & Zoom-Safe**: Navbar ringkas 5 menu, tipografi fluid (`clamp`), smooth scrolling, scroll reveal (`prefers-reduced-motion` aware), dan mode terang/gelap.
 
-## 🛠️ Tech Stack
-
--   **Frontend**: HTML5, Vanilla CSS3, [Tailwind CSS](https://tailwindcss.com/) (via CDN/Classes)
--   **Logic**: JavaScript (ES6+), [jQuery](https://jquery.com/)
--   **Icons**: [Lucide Icons](https://lucide.dev/)
--   **APIs**: 
-    -   GitHub REST API (Live Repos & Events)
-    -   GitHub Contributions API (Historical Data)
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-You only need a modern web browser to view this project locally.
-
-### Installation
-
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/abangucup/portfolio.git
-    ```
-2.  **Open the project**:
-    Navigate to the project directory and open `index.html` in your browser.
-
-## 📁 Project Structure
+## Struktur File
 
 ```text
 ├── assets/
-│   ├── app.js            # Core application logic & API integrations
-│   ├── main.css          # Custom styling & animations
-│   ├── avatar_2d.png     # Refined 2D profile asset
-│   └── logo_2d.png       # Minimalist 2D logo
-├── index.html            # Main landing page
-├── detail.html           # Project details template
-└── README.md             # Project documentation
+│   ├── app.js          # Data portofolio, filter projek, GitHub API & form integrasi WA/CRM
+│   ├── main.css        # Sistem desain, transisi, scroll progress & responsive helpers
+│   └── icon_512.webp   # Aset profil & favicon
+├── index.html          # Halaman utama portofolio
+├── detail.html         # Halaman detail projek dinamis
+├── blog-detail.html    # Halaman catatan & artikel teknikal
+├── llms.txt            # Ringkasan profil untuk AI search / agentic discovery
+├── llms-full.txt       # Konteks lengkap profil untuk AI search
+├── robots.txt          # Pengaturan crawler & sitemap
+└── sitemap.xml         # Peta situs dinamis
 ```
 
-## 👤 Author
+## Kontak
 
-**Salman Mustapa**
--   Email: [id.salmanmustapa@gmail.com](mailto:id.salmanmustapa@gmail.com)
--   LinkedIn: [Salman Mustapa](https://linkedin.com/in/salmanmustapa)
--   Instagram: [@abangucup](https://instagram.com/abangucup)
-
----
-*Created with passion for secure and efficient digital solutions.*
+- Website: [salman-mustapa.my.id](https://salman-mustapa.my.id)
+- Studio: [samrifa.com](https://samrifa.com)
+- GitHub: [github.com/salman-mustapa](https://github.com/salman-mustapa)
+- LinkedIn: [linkedin.com/in/salman-mustapa](https://linkedin.com/in/salman-mustapa)
+- Email: [id.salmanmustapa@gmail.com](mailto:id.salmanmustapa@gmail.com)
