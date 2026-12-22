@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth dark">
 
 <head>
     <meta charset="UTF-8">
@@ -28,7 +28,7 @@
     <meta name="geo.placename" content="Gorontalo, Indonesia">
     <meta name="geo.position" content="0.5406;123.0595">
     <meta name="ICBM" content="0.5406, 123.0595">
-    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#090b0f" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
 
     <link rel="icon" href="assets/icon_512.webp" type="image/webp">
@@ -181,15 +181,14 @@
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Theme Hydration Before Paint -->
+    <!-- Dark-First Theme Hydration (respects user toggle saved in localStorage) -->
     <script>
         (function () {
-            const saved = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (saved === 'dark' || (!saved && prefersDark)) {
-                document.documentElement.classList.add('dark');
-            } else {
+            const saved = localStorage.getItem('theme') || 'dark';
+            if (saved === 'light') {
                 document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
             }
         })();
     </script>
@@ -211,19 +210,19 @@
     </script>
 
     <!-- Cache-busted Custom Stylesheet -->
-    <link rel="stylesheet" href="assets/main.css?v=20261222c">
+    <link rel="stylesheet" href="assets/main.css?v=20261222d">
 </head>
 
 <body class="antialiased selection:bg-emerald-600 selection:text-white">
 
-    <!-- Top Scroll Progress -->
+    <!-- Scroll Progress Indicator -->
     <div id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Clean, Zoom-Resilient Navbar (5 Links Only) -->
+    <!-- Clean Desktop Navbar (5 Links Only) -->
     <header id="site-header" class="fixed top-0 inset-x-0 z-50 nav-glass">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="site-container h-16 flex items-center justify-between gap-4">
             <a href="#hero" class="flex items-center gap-2.5 min-w-0 shrink-0">
-                <div class="w-8 h-8 rounded-md overflow-hidden border border-emerald-500/30 bg-emerald-500/10 shrink-0">
+                <div class="w-8 h-8 rounded-md overflow-hidden border border-emerald-500/35 bg-emerald-500/10 shrink-0">
                     <img src="assets/icon_512.webp" width="32" height="32" alt="Salman Mustapa" class="w-full h-full object-cover">
                 </div>
                 <span class="font-bold text-sm sm:text-base tracking-tight truncate">
@@ -232,22 +231,22 @@
             </a>
 
             <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 min-w-0">
-                <a href="#profil" class="nav-link px-3 py-1.5 text-sm font-medium whitespace-nowrap">Profil</a>
-                <a href="#keahlian" class="nav-link px-3 py-1.5 text-sm font-medium whitespace-nowrap">Keahlian</a>
-                <a href="#projek" class="nav-link px-3 py-1.5 text-sm font-medium whitespace-nowrap">Projek</a>
-                <a href="#artikel" class="nav-link px-3 py-1.5 text-sm font-medium whitespace-nowrap">Artikel</a>
-                <a href="#kontak" class="nav-link px-3 py-1.5 text-sm font-medium whitespace-nowrap">Kontak</a>
+                <a href="#profil" class="nav-link px-3.5 py-2 text-sm font-medium whitespace-nowrap">Profil</a>
+                <a href="#keahlian" class="nav-link px-3.5 py-2 text-sm font-medium whitespace-nowrap">Keahlian</a>
+                <a href="#projek" class="nav-link px-3.5 py-2 text-sm font-medium whitespace-nowrap">Projek</a>
+                <a href="#artikel" class="nav-link px-3.5 py-2 text-sm font-medium whitespace-nowrap">Artikel</a>
+                <a href="#kontak" class="nav-link px-3.5 py-2 text-sm font-medium whitespace-nowrap">Kontak</a>
             </nav>
 
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2.5 shrink-0">
                 <button id="theme-toggle" type="button"
-                    class="w-9 h-9 rounded-md flex items-center justify-center border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
+                    class="w-9 h-9 rounded-md flex items-center justify-center border border-slate-300 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-white/5 transition-colors"
                     title="Ganti tema terang/gelap" aria-label="Ganti tema">
                     <i data-lucide="moon" class="w-4 h-4 dark:hidden text-slate-700"></i>
                     <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
                 </button>
-                <a href="#kontak" class="btn-primary-cta px-3.5 py-2 text-xs sm:text-sm whitespace-nowrap inline-flex items-center gap-1.5">
-                    <span>Diskusi</span>
+                <a href="#kontak" class="btn-primary-cta px-4 py-2 text-xs sm:text-sm whitespace-nowrap inline-flex items-center gap-1.5">
+                    <span>Diskusi Proyek</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
             </div>
@@ -256,467 +255,546 @@
 
     <!-- Mobile Bottom Navigation -->
     <nav aria-label="Navigasi mobile"
-        class="md:hidden fixed bottom-0 inset-x-0 z-50 nav-glass border-t border-slate-200 dark:border-white/10 px-2 py-1.5 flex justify-around items-center">
-        <a href="#hero" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 text-slate-500 dark:text-zinc-400 text-[11px] font-medium">
+        class="md:hidden fixed bottom-0 inset-x-0 z-50 nav-glass border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex justify-around items-center">
+        <a href="#hero" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 text-slate-500 dark:text-slate-400 text-[11px] font-medium">
             <i data-lucide="home" class="w-4 h-4"></i>
             <span>Beranda</span>
         </a>
-        <a href="#profil" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 text-slate-500 dark:text-zinc-400 text-[11px] font-medium">
+        <a href="#profil" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 text-slate-500 dark:text-slate-400 text-[11px] font-medium">
             <i data-lucide="user" class="w-4 h-4"></i>
             <span>Profil</span>
         </a>
-        <a href="#projek" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 text-slate-500 dark:text-zinc-400 text-[11px] font-medium">
+        <a href="#projek" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 text-slate-500 dark:text-slate-400 text-[11px] font-medium">
             <i data-lucide="layers" class="w-4 h-4"></i>
             <span>Projek</span>
         </a>
-        <a href="#artikel" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 text-slate-500 dark:text-zinc-400 text-[11px] font-medium">
+        <a href="#artikel" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 text-slate-500 dark:text-slate-400 text-[11px] font-medium">
             <i data-lucide="book-open" class="w-4 h-4"></i>
             <span>Artikel</span>
         </a>
-        <a href="#kontak" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 text-slate-500 dark:text-zinc-400 text-[11px] font-medium">
+        <a href="#kontak" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1.5 text-slate-500 dark:text-slate-400 text-[11px] font-medium">
             <i data-lucide="message-square" class="w-4 h-4"></i>
             <span>Kontak</span>
         </a>
     </nav>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-28 md:pb-24 space-y-24 sm:space-y-28">
+    <!-- HERO WRAPPER (Full-Width Architectural Backdrop, Balanced 7/5 Split) -->
+    <div class="hero-backdrop border-b border-slate-200/80 dark:border-slate-800/80">
+        <section id="hero" class="site-container pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Hero Left: Commanding Typography + Clear Metrics -->
+                <div class="lg:col-span-7 space-y-6 min-w-0">
+                    <div class="hero-enter border-l-2 border-emerald-500 pl-3.5">
+                        <p class="font-mono text-xs sm:text-[13px] font-medium text-emerald-700 dark:text-emerald-400">
+                            L1 Security Engineer &middot; Backend &amp; IoT &middot; Gorontalo, Indonesia
+                        </p>
+                    </div>
 
-        <!-- Hero Section -->
-        <section id="hero" class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div class="lg:col-span-8 space-y-5 min-w-0">
-                <p class="font-mono text-xs sm:text-[13px] font-medium text-emerald-700 dark:text-emerald-400">
-                    Gorontalo, Indonesia &middot; L1 Security Engineer &amp; Backend Engineer
-                </p>
+                    <h1 class="hero-enter hero-enter-1 hero-display font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
+                        Menjaga sistem tetap aman, membangun backend yang tangguh.
+                    </h1>
 
-                <h1 class="hero-display font-extrabold tracking-tight text-slate-900 dark:text-zinc-50">
-                    Menjaga sistem tetap aman, membangun backend yang tangguh.
-                </h1>
+                    <p class="hero-enter hero-enter-2 text-[15px] sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl prose-justify">
+                        Saya <strong class="font-semibold text-slate-900 dark:text-white">Salman Mustapa, S.Kom.</strong>
+                        Sehari-hari saya menangani pemantauan keamanan serta proteksi server sebagai
+                        <strong class="font-semibold text-slate-900 dark:text-white">L1 Security Engineer</strong>,
+                        sekaligus merancang backend API, telemetri IoT, dan layanan self-hosted bersama studio yang saya bangun,
+                        <a href="https://samrifa.com" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">PT SAMRIFA STUDIO TEKNOLOGI</a>.
+                    </p>
 
-                <p class="text-[15px] sm:text-base text-slate-600 dark:text-zinc-400 max-w-2xl prose-justify">
-                    Saya <strong class="font-semibold text-slate-900 dark:text-zinc-100">Salman Mustapa, S.Kom.</strong>
-                    Sehari-hari saya menangani pemantauan keamanan serta proteksi server sebagai
-                    <strong class="font-semibold text-slate-900 dark:text-zinc-100">L1 Security Engineer</strong>,
-                    sekaligus merancang backend API, telemetri IoT, dan layanan self-hosted bersama studio yang saya bangun,
-                    <a href="https://samrifa.com" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">PT SAMRIFA STUDIO TEKNOLOGI</a>.
-                </p>
+                    <div class="hero-enter hero-enter-2 flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#kontak" class="btn-primary-cta px-5 py-3 text-sm inline-flex items-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Mulai Diskusi Proyek</span>
+                        </a>
+                        <a href="#projek" class="btn-secondary-cta px-5 py-3 text-sm inline-flex items-center gap-2">
+                            <span>Lihat Karya Pilihan</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://github.com/salman-mustapa" target="_blank" rel="noopener noreferrer"
+                            class="btn-secondary-cta px-3.5 py-3 text-sm inline-flex items-center gap-2" aria-label="GitHub Salman Mustapa">
+                            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://linkedin.com/in/salman-mustapa" target="_blank" rel="noopener noreferrer"
+                            class="btn-secondary-cta px-3.5 py-3 text-sm inline-flex items-center gap-2" aria-label="LinkedIn Salman Mustapa">
+                            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
 
-                <div class="flex flex-wrap items-center gap-3 pt-2">
-                    <a href="#kontak" class="btn-primary-cta px-5 py-2.5 text-sm inline-flex items-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        <span>Mulai Diskusi Proyek</span>
-                    </a>
-                    <a href="#projek" class="btn-secondary-cta px-5 py-2.5 text-sm inline-flex items-center gap-2">
-                        <span>Lihat Karya</span>
-                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
-                    </a>
-                    <a href="https://github.com/salman-mustapa" target="_blank" rel="noopener noreferrer"
-                        class="px-3.5 py-2.5 rounded-md text-sm font-medium text-slate-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 inline-flex items-center gap-1.5 transition-colors">
-                        <i data-lucide="github" class="w-4 h-4"></i>
-                        <span>GitHub</span>
-                    </a>
+                    <!-- Balanced Horizontal Proof Strip -->
+                    <dl class="hero-enter hero-enter-3 grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-slate-200 dark:border-slate-800 max-w-2xl">
+                        <div>
+                            <dt class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Hak Cipta Resmi</dt>
+                            <dd class="font-bold text-base sm:text-xl text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">3 HAKI RI</dd>
+                        </div>
+                        <div class="border-l border-slate-200 dark:border-slate-800 pl-4 sm:pl-6">
+                            <dt class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Repositori GitHub</dt>
+                            <dd class="font-bold text-base sm:text-xl text-emerald-700 dark:text-emerald-400 mt-0.5 whitespace-nowrap"><span id="hero-github-repos">30</span>+ Publik</dd>
+                        </div>
+                        <div class="border-l border-slate-200 dark:border-slate-800 pl-4 sm:pl-6">
+                            <dt class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Fokus Utama</dt>
+                            <dd class="font-bold text-base sm:text-xl text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">SOC &amp; Backend</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Hero Right: Full-Proportion Portrait & Technical Dossier Card -->
+                <div class="lg:col-span-5 hero-enter hero-enter-2">
+                    <div class="portrait-frame w-full max-w-[430px] mx-auto lg:ml-auto lg:mr-0">
+                        <div class="p-3 bg-slate-100 dark:bg-[#0d1118] border-b border-slate-200 dark:border-slate-800">
+                            <div class="aspect-[5/4] bg-white rounded-md overflow-hidden border border-slate-200/80 dark:border-slate-700/60">
+                                <img src="assets/icon_512.webp" width="512" height="512" fetchpriority="high"
+                                    alt="Salman Mustapa, S.Kom. — L1 Security Engineer & Backend Engineer"
+                                    class="w-full h-full object-contain object-center">
+                            </div>
+                        </div>
+
+                        <div class="px-5 pt-4 pb-3 border-b border-slate-200/80 dark:border-slate-800">
+                            <p class="text-slate-900 dark:text-white font-bold text-base sm:text-lg leading-tight">Salman Mustapa, S.Kom.</p>
+                            <p class="text-emerald-700 dark:text-emerald-400 font-mono text-xs mt-0.5">L1 Security Engineer &amp; Backend Architect</p>
+                        </div>
+
+                        <div class="p-5 grid grid-cols-2 gap-4 text-xs">
+                            <div>
+                                <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Security Stack</p>
+                                <p class="font-semibold text-slate-900 dark:text-slate-100 mt-0.5">SentinelOne XDR &middot; Linux SOC</p>
+                            </div>
+                            <div>
+                                <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Engineering Stack</p>
+                                <p class="font-semibold text-slate-900 dark:text-slate-100 mt-0.5">Express &middot; Laravel &middot; MQTT</p>
+                            </div>
+                            <div>
+                                <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Studio Resmi</p>
+                                <a href="https://samrifa.com" target="_blank" rel="noopener noreferrer"
+                                    class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline mt-0.5 inline-flex items-center gap-1">
+                                    samrifa.com <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                            <div>
+                                <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400">WhatsApp Diskusi</p>
+                                <a href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20profil%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi."
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="font-mono font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-500 mt-0.5 block">
+                                    +62 852-9911-6574
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
+    </div>
 
-            <!-- Compact Profile Summary -->
-            <div class="lg:col-span-4">
-                <div class="surface-card p-5 space-y-4">
-                    <div class="flex items-center gap-3.5">
-                        <img src="assets/icon_512.webp" width="72" height="72" fetchpriority="high" alt="Salman Mustapa, S.Kom."
-                            class="w-[72px] h-[72px] rounded-md object-cover border border-slate-200 dark:border-white/10 shrink-0">
-                        <div class="min-w-0">
-                            <p class="font-bold text-base truncate text-slate-900 dark:text-zinc-100">Salman Mustapa, S.Kom.</p>
-                            <p class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">L1 Security &amp; Backend</p>
-                            <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1 flex items-center gap-1">
-                                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
-                                <span>Gorontalo, Indonesia</span>
+    <main class="site-container py-20 sm:py-24 pb-28 md:pb-24 space-y-24 sm:space-y-28">
+
+        <!-- SECTION 2: Profil, Studio & 3 HAKI RI -->
+        <section id="profil" class="space-y-12">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+                <!-- Left: Story & Direct Contacts -->
+                <div class="lg:col-span-7 flex flex-col justify-between gap-6 reveal">
+                    <div class="space-y-4">
+                        <p class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">01 / Profil Singkat</p>
+                        <h2 class="section-heading font-bold text-slate-900 dark:text-slate-50">
+                            Tentang saya &amp; cara kerja di lapangan
+                        </h2>
+                        <div class="space-y-4 text-slate-600 dark:text-slate-300 text-[15px] sm:text-base">
+                            <p class="prose-justify">
+                                Buat saya, aplikasi yang baik tidak cukup sekadar jalan saat demo. Strukturnya harus rapi, konsumsi servernya efisien saat beban naik, dan celah keamanannya sudah ditutup sejak hari pertama dipasang di produksi. Latar belakang jaringan sejak SMK hingga S1 Sistem Informasi di Universitas Negeri Gorontalo membuat saya terbiasa memegang sisi pengembangan sekaligus sisi keamanannya.
+                            </p>
+                            <p class="prose-justify">
+                                Sebagai <strong class="font-semibold text-slate-900 dark:text-white">L1 Security Engineer</strong>, saya memantau alert keamanan, melakukan triage insiden endpoint dengan <strong class="font-semibold text-slate-900 dark:text-white">SentinelOne XDR</strong>, hardening Linux VPS, sampai menulis tool proteksi sendiri seperti <strong class="font-semibold text-slate-900 dark:text-white">Server Guardian Monitor</strong>. Di sisi backend, saya terbiasa membangun API dengan <strong class="font-semibold text-slate-900 dark:text-white">Express.js, PHP Laravel, Python, PostgreSQL, Docker</strong>, dan <strong class="font-semibold text-slate-900 dark:text-white">EMQX MQTT Broker</strong>.
                             </p>
                         </div>
                     </div>
 
-                    <dl class="grid grid-cols-3 gap-2 pt-3.5 border-t border-slate-200/80 dark:border-white/10 text-center">
-                        <div class="p-2 rounded bg-slate-50 dark:bg-zinc-900/80">
-                            <dt class="text-[11px] text-slate-500 dark:text-zinc-400">HAKI RI</dt>
-                            <dd class="font-mono font-bold text-sm text-slate-900 dark:text-zinc-100 mt-0.5">3</dd>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <a href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20profil%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi."
+                            target="_blank" rel="noopener noreferrer" class="surface-card surface-card-interactive p-4 flex items-center gap-3.5">
+                            <div class="w-9 h-9 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">WhatsApp Diskusi</p>
+                                <p class="text-sm font-bold font-mono text-emerald-700 dark:text-emerald-400">+62 852-9911-6574</p>
+                            </div>
+                        </a>
+
+                        <a href="mailto:id.salmanmustapa@gmail.com" class="surface-card surface-card-interactive p-4 flex items-center gap-3.5">
+                            <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Email Resmi</p>
+                                <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">id.salmanmustapa@gmail.com</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Matching-Height Studio Card -->
+                <div class="lg:col-span-5 reveal reveal-delay-1">
+                    <div class="studio-card h-full p-6 sm:p-7 flex flex-col justify-between gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+                                <span class="font-mono text-xs font-semibold text-emerald-400 inline-flex items-center gap-1.5">
+                                    <i data-lucide="building-2" class="w-4 h-4"></i>
+                                    PT Perorangan Resmi
+                                </span>
+                                <span class="font-mono text-[11px] text-slate-400">Est. 2024</span>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <h3 class="text-xl font-bold text-white tracking-tight">PT SAMRIFA STUDIO TEKNOLOGI</h3>
+                                <p class="text-sm text-slate-300 leading-relaxed prose-justify">
+                                    Studio perangkat lunak yang saya dirikan sebagai wadah resmi untuk pengembangan sistem bisnis custom, aplikasi SaaS siap pakai, integrasi WhatsApp/API, dan pengamanan infrastruktur server klien.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 pt-2">
+                                <div class="p-3 rounded-md bg-white/5 border border-white/10">
+                                    <p class="font-mono text-[11px] text-emerald-400 font-semibold">NetMon</p>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Billing ISP &amp; MikroTik</p>
+                                </div>
+                                <div class="p-3 rounded-md bg-white/5 border border-white/10">
+                                    <p class="font-mono text-[11px] text-emerald-400 font-semibold">Catet Aja &amp; Lapak</p>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">POS UMKM &amp; Konsinyasi</p>
+                                </div>
+                                <div class="p-3 rounded-md bg-white/5 border border-white/10">
+                                    <p class="font-mono text-[11px] text-emerald-400 font-semibold">SakuBio</p>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Produk Digital 0% Komisi</p>
+                                </div>
+                                <div class="p-3 rounded-md bg-white/5 border border-white/10">
+                                    <p class="font-mono text-[11px] text-emerald-400 font-semibold">Custom &amp; Security</p>
+                                    <p class="text-[11px] text-slate-300 mt-0.5">Web App &amp; VPS Hardening</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="p-2 rounded bg-slate-50 dark:bg-zinc-900/80">
-                            <dt class="text-[11px] text-slate-500 dark:text-zinc-400">Repos</dt>
-                            <dd id="hero-github-repos" class="font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">30+</dd>
-                        </div>
-                        <div class="p-2 rounded bg-slate-50 dark:bg-zinc-900/80">
-                            <dt class="text-[11px] text-slate-500 dark:text-zinc-400">Fokus</dt>
-                            <dd class="font-mono font-bold text-sm text-slate-900 dark:text-zinc-100 mt-0.5">SOC/BE</dd>
-                        </div>
-                    </dl>
+
+                        <a href="https://samrifa.com" target="_blank" rel="noopener noreferrer"
+                            class="btn-primary-cta w-full py-2.5 px-4 text-xs sm:text-sm inline-flex items-center justify-center gap-2">
+                            <span>Kunjungi samrifa.com</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
-        </section>
 
-        <!-- Profil, Studio & HAKI Section -->
-        <section id="profil" class="space-y-12">
-            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                <div class="lg:col-span-5 space-y-4 reveal">
-                    <h2 class="section-heading font-bold text-slate-900 dark:text-zinc-50">
-                        Tentang saya &amp; cara bekerja
-                    </h2>
-                    <p class="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
-                        Lulusan Sistem Informasi (S.Kom.) Universitas Negeri Gorontalo, berangkat dari latar belakang jaringan komputer hingga operasi keamanan server produksi.
-                    </p>
-
-                    <div class="studio-card p-5 space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-mono font-semibold text-emerald-400 inline-flex items-center gap-1.5">
-                                <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
-                                PT Perorangan
-                            </span>
-                            <a href="https://samrifa.com" target="_blank" rel="noopener noreferrer"
-                                class="text-xs font-semibold text-zinc-200 hover:text-emerald-400 inline-flex items-center gap-1 transition-colors">
-                                samrifa.com <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                            </a>
-                        </div>
-                        <h3 class="font-bold text-base text-white">PT SAMRIFA STUDIO TEKNOLOGI</h3>
-                        <p class="text-xs text-zinc-300 leading-relaxed prose-justify">
-                            Studio software yang saya dirikan untuk mengembangkan produk SaaS (NetMon, Catet Aja, Lapak, SakuBio) sekaligus membantu bisnis membangun aplikasi web custom, integrasi WhatsApp/API, dan pengamanan server.
+            <!-- 3 HAKI RI Equal-Height Strip -->
+            <div class="space-y-5 pt-4">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 reveal">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2">
+                            <i data-lucide="award" class="w-5 h-5 text-emerald-500"></i>
+                            <span>Hak Kekayaan Intelektual (HAKI Kemenkumham RI)</span>
+                        </h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            Tiga karya perangkat lunak yang tercatat resmi dengan masa perlindungan hak cipta 50 tahun.
                         </p>
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 space-y-4 text-slate-600 dark:text-zinc-300 text-[15px] sm:text-base reveal reveal-delay-1">
-                    <p class="prose-justify">
-                        Buat saya, sistem yang bagus tidak cukup sekadar jalan di demo. Kodenya perlu rapi, tetap ringan saat beban naik, dan keamanannya sudah diperhatikan sejak hari pertama dipasang di server. Itulah kenapa saya terbiasa memegang sisi pengembangan backend sekaligus sisi pertahanan keamanannya.
-                    </p>
-                    <p class="prose-justify">
-                        Sebagai <strong class="font-semibold text-slate-900 dark:text-zinc-100">L1 Security Engineer</strong>, saya terbiasa memantau alert keamanan, melakukan triage insiden endpoint dengan <strong class="font-semibold text-slate-900 dark:text-zinc-100">SentinelOne XDR</strong>, hardening Linux VPS, hingga menulis tool proteksi sendiri seperti <strong class="font-semibold text-slate-900 dark:text-zinc-100">Server Guardian Monitor</strong>. Di sisi backend, stack yang paling sering saya pakai meliputi <strong class="font-semibold text-slate-900 dark:text-zinc-100">Express.js, PHP Laravel, Python, PostgreSQL, Docker</strong>, dan <strong class="font-semibold text-slate-900 dark:text-zinc-100">EMQX MQTT Broker</strong> untuk telemetri IoT.
-                    </p>
-
-                    <div class="grid sm:grid-cols-2 gap-3.5 pt-2">
-                        <a href="mailto:id.salmanmustapa@gmail.com" class="surface-card surface-card-interactive p-4 block">
-                            <p class="text-[11px] font-mono text-slate-500 dark:text-zinc-400">Email Resmi</p>
-                            <p class="text-sm font-semibold text-slate-900 dark:text-zinc-100 mt-1 break-all">id.salmanmustapa@gmail.com</p>
-                        </a>
-                        <a href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20profil%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi."
-                            target="_blank" rel="noopener noreferrer" class="surface-card surface-card-interactive p-4 block">
-                            <p class="text-[11px] font-mono text-slate-500 dark:text-zinc-400">WhatsApp Diskusi Proyek</p>
-                            <p class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 mt-1 font-mono">+62 852-9911-6574</p>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- HAKI Kemenkumham RI -->
-            <div class="space-y-5 pt-2">
-                <div class="reveal">
-                    <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-zinc-50 flex items-center gap-2">
-                        <i data-lucide="award" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
-                        <span>Hak Kekayaan Intelektual (HAKI Kemenkumham RI)</span>
-                    </h3>
-                    <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">
-                        Tiga karya program komputer yang terdaftar resmi dengan masa perlindungan hak cipta 50 tahun.
-                    </p>
-                </div>
-
-                <div class="grid md:grid-cols-3 gap-4">
-                    <div class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-4 reveal">
-                        <div class="space-y-2">
+                <div class="grid md:grid-cols-3 gap-5">
+                    <div class="surface-card surface-card-interactive border-t-2 border-t-emerald-500 p-5 flex flex-col justify-between gap-4 reveal">
+                        <div class="space-y-2.5">
                             <div class="flex items-center justify-between text-xs font-mono">
                                 <span class="font-semibold text-emerald-700 dark:text-emerald-400">No. 001297659</span>
-                                <span class="text-slate-400 dark:text-zinc-500">1 Jun 2026</span>
+                                <span class="text-slate-400">1 Jun 2026</span>
                             </div>
-                            <h4 class="font-bold text-base text-slate-900 dark:text-zinc-100">Calculators IMT / Antropometri</h4>
-                            <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+                            <h4 class="font-bold text-base text-slate-900 dark:text-slate-100">Calculators IMT / Antropometri</h4>
+                            <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
                                 Aplikasi kalkulator status gizi &amp; Z-Score standar WHO berbasis Android dan Web untuk penelitian dosen, tersedia di Google Play Store.
                             </p>
                         </div>
                         <a href="https://antropometri.samrifa.com" target="_blank" rel="noopener noreferrer"
-                            class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 pt-2.5 border-t border-slate-100 dark:border-white/5">
+                            class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 pt-3 border-t border-slate-200/70 dark:border-slate-800">
                             antropometri.samrifa.com <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                         </a>
                     </div>
 
-                    <div class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-4 reveal reveal-delay-1">
-                        <div class="space-y-2">
+                    <div class="surface-card surface-card-interactive border-t-2 border-t-emerald-500 p-5 flex flex-col justify-between gap-4 reveal reveal-delay-1">
+                        <div class="space-y-2.5">
                             <div class="flex items-center justify-between text-xs font-mono">
                                 <span class="font-semibold text-emerald-700 dark:text-emerald-400">No. 000480059</span>
-                                <span class="text-slate-400 dark:text-zinc-500">20 Jun 2023</span>
+                                <span class="text-slate-400">20 Jun 2023</span>
                             </div>
-                            <h4 class="font-bold text-base text-slate-900 dark:text-zinc-100">Sistem Sarana Lab FT UNG</h4>
-                            <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+                            <h4 class="font-bold text-base text-slate-900 dark:text-slate-100">Sistem Sarana Lab FT UNG</h4>
+                            <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
                                 Aplikasi inventaris dan peminjaman sarana laboratorium berbasis Android &amp; QR-Code untuk Fakultas Teknik Universitas Negeri Gorontalo.
                             </p>
                         </div>
-                        <span class="text-xs text-slate-400 dark:text-zinc-500 pt-2.5 border-t border-slate-100 dark:border-white/5">Program Komputer &middot; Skripsi S.Kom.</span>
+                        <span class="text-xs font-mono text-slate-400 pt-3 border-t border-slate-200/70 dark:border-slate-800">Program Komputer &middot; Skripsi S.Kom.</span>
                     </div>
 
-                    <div class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-4 reveal reveal-delay-2">
-                        <div class="space-y-2">
+                    <div class="surface-card surface-card-interactive border-t-2 border-t-emerald-500 p-5 flex flex-col justify-between gap-4 reveal reveal-delay-2">
+                        <div class="space-y-2.5">
                             <div class="flex items-center justify-between text-xs font-mono">
                                 <span class="font-semibold text-emerald-700 dark:text-emerald-400">No. 000269388</span>
-                                <span class="text-slate-400 dark:text-zinc-500">16 Agu 2021</span>
+                                <span class="text-slate-400">16 Agu 2021</span>
                             </div>
-                            <h4 class="font-bold text-base text-slate-900 dark:text-zinc-100">SILET Diskominfo Bone Bolango</h4>
-                            <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-                                Sistem Informasi Layanan Internet Masyarakat (SILET) untuk pengawasan titik Wi-Fi publik dan pelaporan gangguan jaringan daerah.
+                            <h4 class="font-bold text-base text-slate-900 dark:text-slate-100">SILET Diskominfo Bone Bolango</h4>
+                            <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Sistem Informasi Layanan Internet Masyarakat (SILET) untuk pemantauan titik Wi-Fi publik dan pelaporan gangguan jaringan daerah.
                             </p>
                         </div>
-                        <span class="text-xs text-slate-400 dark:text-zinc-500 pt-2.5 border-t border-slate-100 dark:border-white/5">Program Komputer &middot; Diskominfo</span>
+                        <span class="text-xs font-mono text-slate-400 pt-3 border-t border-slate-200/70 dark:border-slate-800">Program Komputer &middot; Diskominfo</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Keahlian, Sertifikasi & Karir -->
-        <section id="keahlian" class="space-y-14">
-            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10">
-                <div class="lg:col-span-7 space-y-5 reveal">
+        <!-- SECTION 3: KEAHLIAN TEKNIS (Full-Width 4 Equal Columns — Clean, Symmetric, Zero Void!) -->
+        <section id="keahlian" class="space-y-16">
+            <div class="space-y-6">
+                <div class="space-y-1.5 max-w-2xl reveal">
+                    <p class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">02 / Kompetensi Teknis</p>
+                    <h2 class="section-heading font-bold text-slate-900 dark:text-slate-50">Keahlian &amp; Stack Produksi</h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                        Empat pilar teknologi yang saya pakai langsung di server produksi, operasi keamanan L1, dan proyek klien.
+                    </p>
+                </div>
+
+                <!-- 4 Symmetric Columns -->
+                <div id="skills-container" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
+
+            <!-- Symmetric 2-Column Career Timeline + Education/Certifications -->
+            <div class="grid lg:grid-cols-12 gap-10 items-start pt-2">
+                <!-- Left: Career Timeline -->
+                <div class="lg:col-span-7 space-y-6 reveal">
                     <div>
-                        <h2 class="section-heading font-bold text-slate-900 dark:text-zinc-50">Keahlian Teknis</h2>
-                        <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">
-                            Perpaduan keamanan endpoint/server, backend engineering, dan infrastruktur self-hosted yang saya gunakan sehari-hari.
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">Perjalanan Karir</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            Pengalaman langsung di keamanan endpoint, backend engineering, dan pengelolaan infrastruktur.
                         </p>
                     </div>
-                    <div id="skills-container" class="grid sm:grid-cols-2 gap-3.5"></div>
-                </div>
-
-                <div class="lg:col-span-5 space-y-5 reveal reveal-delay-1">
-                    <div>
-                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-zinc-50">Sertifikasi &amp; Pendidikan</h3>
-                        <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">Kompetensi tersertifikasi &amp; latar belakang akademik.</p>
+                    <div id="experience-container" class="timeline-rail space-y-4"></div>
+                    <div id="experience-more-wrap" class="hidden pl-7">
+                        <button id="btn-more-experience" type="button"
+                            class="btn-secondary-cta px-4 py-2 text-xs inline-flex items-center gap-1.5">
+                            <span>Tampilkan pengalaman sebelumnya</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                        </button>
                     </div>
-                    <div id="certifications-container" class="space-y-3"></div>
-                    <div id="education-container" class="space-y-3 pt-1"></div>
                 </div>
-            </div>
 
-            <!-- Pengalaman Kerja -->
-            <div class="space-y-5 reveal">
-                <div>
-                    <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-zinc-50">Perjalanan Karir</h3>
-                    <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">Pengalaman di operasi keamanan, pengembangan backend, dan pengelolaan infrastruktur.</p>
-                </div>
-                <div id="experience-container" class="grid md:grid-cols-2 gap-4"></div>
-                <div id="experience-more-wrap" class="hidden">
-                    <button id="btn-more-experience" type="button"
-                        class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
-                        <span>Lihat pengalaman sebelumnya</span>
-                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                    </button>
+                <!-- Right: Education & Certifications (Balanced Visual Height) -->
+                <div class="lg:col-span-5 space-y-6 reveal reveal-delay-1">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">Pendidikan &amp; Sertifikasi</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            Latar belakang akademik serta sertifikasi kompetensi resmi.
+                        </p>
+                    </div>
+                    <div id="education-container" class="space-y-4"></div>
+                    <div id="certifications-container"></div>
                 </div>
             </div>
         </section>
 
-        <!-- Proyek Terpilih -->
-        <section id="projek" class="space-y-7">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+        <!-- SECTION 4: PROJEK & KARYA PILIHAN -->
+        <section id="projek" class="space-y-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 reveal">
                 <div class="space-y-1.5 max-w-2xl">
-                    <h2 class="section-heading font-bold text-slate-900 dark:text-zinc-50">Projek &amp; Karya Pilihan</h2>
-                    <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400">
+                    <p class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">03 / Portofolio Karya</p>
+                    <h2 class="section-heading font-bold text-slate-900 dark:text-slate-50">Projek &amp; Karya Pilihan</h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
                         Mulai dari tool keamanan Linux active-defense, layanan homelab self-hosted, platform telemetri IoT, sampai karya berlisensi HAKI RI.
                     </p>
                 </div>
 
                 <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori proyek">
-                    <button type="button" data-category="all" class="project-tab is-active px-3 py-1.5 text-xs font-semibold">Semua</button>
-                    <button type="button" data-category="security" class="project-tab px-3 py-1.5 text-xs font-semibold">Security &amp; SOC</button>
-                    <button type="button" data-category="selfhosted" class="project-tab px-3 py-1.5 text-xs font-semibold">Self-Hosted &amp; IoT</button>
-                    <button type="button" data-category="backend" class="project-tab px-3 py-1.5 text-xs font-semibold">Backend &amp; API</button>
-                    <button type="button" data-category="haki" class="project-tab px-3 py-1.5 text-xs font-semibold">HAKI RI</button>
+                    <button type="button" data-category="all" class="project-tab is-active px-3.5 py-2 text-xs font-semibold">Semua</button>
+                    <button type="button" data-category="security" class="project-tab px-3.5 py-2 text-xs font-semibold">Security &amp; SOC</button>
+                    <button type="button" data-category="selfhosted" class="project-tab px-3.5 py-2 text-xs font-semibold">Self-Hosted &amp; IoT</button>
+                    <button type="button" data-category="backend" class="project-tab px-3.5 py-2 text-xs font-semibold">Backend &amp; API</button>
+                    <button type="button" data-category="haki" class="project-tab px-3.5 py-2 text-xs font-semibold">HAKI RI</button>
                 </div>
             </div>
 
-            <div id="project-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
 
-        <!-- GitHub Live Activity -->
+        <!-- SECTION 5: AKTIVITAS GITHUB -->
         <section id="github" class="space-y-5 reveal">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-zinc-50">Aktivitas Kode di GitHub</h2>
-                    <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">
+                    <h2 class="text-xl font-bold text-slate-900 dark:text-slate-50">Aktivitas Kode di GitHub</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
                         Data langsung dari <a href="https://github.com/salman-mustapa" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">github.com/salman-mustapa</a>.
                     </p>
                 </div>
-                <div class="flex flex-wrap gap-2.5">
-                    <div class="surface-card px-3.5 py-2 flex items-center gap-2">
+                <div class="flex flex-wrap gap-3">
+                    <div class="surface-card px-4 py-2.5 flex items-center gap-2">
                         <i data-lucide="folder-git-2" class="w-4 h-4 text-emerald-500"></i>
-                        <span class="text-xs text-slate-500 dark:text-zinc-400">Repos</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Repos</span>
                         <strong id="github-repos" class="font-mono text-sm font-bold">30</strong>
                     </div>
-                    <div class="surface-card px-3.5 py-2 flex items-center gap-2">
-                        <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
-                        <span class="text-xs text-slate-500 dark:text-zinc-400">Stars</span>
+                    <div class="surface-card px-4 py-2.5 flex items-center gap-2">
+                        <i data-lucide="star" class="w-4 h-4 text-amber-400"></i>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Stars</span>
                         <strong id="github-stars" class="font-mono text-sm font-bold">21</strong>
                     </div>
-                    <div class="surface-card px-3.5 py-2 flex items-center gap-2">
+                    <div class="surface-card px-4 py-2.5 flex items-center gap-2">
                         <i data-lucide="activity" class="w-4 h-4 text-emerald-500"></i>
-                        <span class="text-xs text-slate-500 dark:text-zinc-400">Kontribusi</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Kontribusi</span>
                         <strong id="github-total-contributions" class="font-mono text-sm font-bold">1,200+</strong>
                     </div>
                 </div>
             </div>
 
-            <div class="surface-card p-5 overflow-x-auto">
+            <div class="surface-card p-6 overflow-x-auto">
                 <img src="https://ghchart.rshah.org/10b981/salman-mustapa" width="663" height="104" loading="lazy"
                     alt="Grafik kontribusi GitHub Salman Mustapa"
-                    class="min-w-[580px] w-full max-w-4xl mx-auto h-auto dark:invert-[0.88] dark:hue-rotate-180">
+                    class="min-w-[600px] w-full max-w-5xl mx-auto h-auto dark:invert-[0.88] dark:hue-rotate-180">
             </div>
         </section>
 
-        <!-- Catatan & Artikel Teknikal -->
-        <section id="artikel" class="space-y-7">
+        <!-- SECTION 6: CATATAN & ARTIKEL TEKNIKAL -->
+        <section id="artikel" class="space-y-8">
             <div class="space-y-1.5 max-w-2xl reveal">
-                <h2 class="section-heading font-bold text-slate-900 dark:text-zinc-50">Catatan &amp; Artikel Teknikal</h2>
-                <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400">
-                    Tulisan singkat dari pekerjaan di lapangan — soal hardening server Linux, monitoring SOC L1, arsitektur MQTT IoT, dan performa database.
+                <p class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">04 / Catatan Lapangan</p>
+                <h2 class="section-heading font-bold text-slate-900 dark:text-slate-50">Catatan &amp; Artikel Teknikal</h2>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                    Dokumentasi dari pekerjaan nyata — mulai dari hardening server Linux, monitoring SOC L1, arsitektur MQTT IoT, dan performa database.
                 </p>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <article class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-4 reveal">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-zinc-400">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
                             <span class="font-semibold text-emerald-700 dark:text-emerald-400">L1 SOC</span>
                             <span>Des 2026</span>
                         </div>
-                        <h3 class="font-bold text-[15px] leading-snug text-slate-900 dark:text-zinc-100">
+                        <h3 class="font-bold text-[15px] leading-snug text-slate-900 dark:text-slate-100">
                             Membangun Server Guardian: Active SOC Mitigation &amp; Backup AES-256
                         </h3>
-                        <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                             Menerjemahkan pola kerja L1 Security Engineer menjadi monitoring ringan, Fail2Ban otomatis, dan backup terenkripsi ke Telegram.
                         </p>
                     </div>
-                    <a href="blog-detail.html?id=server-guardian-l1-soc" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 pt-2.5 border-t border-slate-100 dark:border-white/5">
+                    <a href="blog-detail.html?id=server-guardian-l1-soc" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 pt-3 border-t border-slate-200/70 dark:border-slate-800">
                         Baca catatan <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </a>
                 </article>
 
                 <article class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-4 reveal reveal-delay-1">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-zinc-400">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
                             <span class="font-semibold text-emerald-700 dark:text-emerald-400">IoT MQTT</span>
                             <span>Mar 2026</span>
                         </div>
-                        <h3 class="font-bold text-[15px] leading-snug text-slate-900 dark:text-zinc-100">
+                        <h3 class="font-bold text-[15px] leading-snug text-slate-900 dark:text-slate-100">
                             Ingesti Sensor Real-Time dengan EMQX MQTT Broker &amp; Express.js
                         </h3>
-                        <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                             Catatan membangun backend NetraHome: TLS/SSL, aturan ACL token, dan alur telemetri sensor berlatensi rendah.
                         </p>
                     </div>
-                    <a href="blog-detail.html?id=emqx-express-iot" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 pt-2.5 border-t border-slate-100 dark:border-white/5">
+                    <a href="blog-detail.html?id=emqx-express-iot" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 pt-3 border-t border-slate-200/70 dark:border-slate-800">
                         Baca catatan <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </a>
                 </article>
 
                 <article class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-4 reveal reveal-delay-2">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-zinc-400">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
                             <span class="font-semibold text-emerald-700 dark:text-emerald-400">Security</span>
                             <span>Agu 2025</span>
                         </div>
-                        <h3 class="font-bold text-[15px] leading-snug text-slate-900 dark:text-zinc-100">
+                        <h3 class="font-bold text-[15px] leading-snug text-slate-900 dark:text-slate-100">
                             Hardening Linux VPS &amp; Proteksi Endpoint SentinelOne XDR
                         </h3>
-                        <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                             Langkah praktis menutup celah server VPS: firewall UFW, SSH key-only, pemantauan proses, dan isolasi cepat saat ada anomali.
                         </p>
                     </div>
-                    <a href="blog-detail.html?id=sentinelone-xdr-vps-hardening" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 pt-2.5 border-t border-slate-100 dark:border-white/5">
+                    <a href="blog-detail.html?id=sentinelone-xdr-vps-hardening" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 pt-3 border-t border-slate-200/70 dark:border-slate-800">
                         Baca catatan <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </a>
                 </article>
 
                 <article class="surface-card surface-card-interactive p-5 flex flex-col justify-between gap-4 reveal reveal-delay-3">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-zinc-400">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
                             <span class="font-semibold text-emerald-700 dark:text-emerald-400">Backend</span>
                             <span>Jan 2025</span>
                         </div>
-                        <h3 class="font-bold text-[15px] leading-snug text-slate-900 dark:text-zinc-100">
+                        <h3 class="font-bold text-[15px] leading-snug text-slate-900 dark:text-slate-100">
                             REST API Modular dengan PostgreSQL &amp; Composite Indexing
                         </h3>
-                        <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                             Menjaga struktur Express.js dan Laravel tetap rapi sekaligus menyetel composite index agar query tetap di bawah 100ms.
                         </p>
                     </div>
-                    <a href="blog-detail.html?id=express-laravel-postgresql-performance" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 pt-2.5 border-t border-slate-100 dark:border-white/5">
+                    <a href="blog-detail.html?id=express-laravel-postgresql-performance" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 pt-3 border-t border-slate-200/70 dark:border-slate-800">
                         Baca catatan <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </a>
                 </article>
             </div>
         </section>
 
-        <!-- Kontak & Formulir Proyek -->
+        <!-- SECTION 7: KONTAK & FORMULIR PROYEK -->
         <section id="kontak" class="space-y-8">
-            <div class="grid lg:grid-cols-12 gap-8 items-start">
-                <!-- Left Column: Direct Contact Channels & Capabilities -->
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                 <div class="lg:col-span-5 space-y-5 reveal">
                     <div class="space-y-2">
-                        <h2 class="section-heading font-bold text-slate-900 dark:text-zinc-50">
+                        <p class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">05 / Mulai Diskusi</p>
+                        <h2 class="section-heading font-bold text-slate-900 dark:text-slate-50">
                             Ada rencana proyek atau kendala teknis?
                         </h2>
-                        <p class="text-sm sm:text-[15px] text-slate-600 dark:text-zinc-400 prose-justify">
-                            Kirim detail singkat lewat form di samping atau hubungi langsung melalui WhatsApp maupun email di bawah. Pesan dari form otomatis kami tindaklanjuti ke WhatsApp Anda dengan mengutip kebutuhan yang dikirim.
+                        <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-400 prose-justify">
+                            Kirim gambaran singkat lewat form di samping atau hubungi langsung via WhatsApp maupun email. Pesan dari form otomatis kami balas ke WhatsApp Anda dengan mengutip kebutuhan yang dikirim.
                         </p>
                     </div>
 
-                    <!-- Direct Contact Box (WhatsApp Number + Email) -->
-                    <div class="grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                    <div class="space-y-3">
                         <a href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20portofolio%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi."
                             target="_blank" rel="noopener noreferrer"
                             class="surface-card surface-card-interactive p-4 flex items-center gap-3.5">
-                            <div class="w-9 h-9 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            <div class="w-10 h-10 rounded-md bg-emerald-500/12 text-emerald-500 flex items-center justify-center shrink-0">
                                 <i data-lucide="phone" class="w-4 h-4"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-[11px] font-mono text-slate-500 dark:text-zinc-400">WhatsApp Langsung (Salman &amp; Tim)</p>
+                                <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">WhatsApp Diskusi (Salman &amp; Tim)</p>
                                 <p class="text-sm font-bold font-mono text-emerald-700 dark:text-emerald-400">+62 852-9911-6574</p>
                             </div>
                         </a>
 
                         <a href="mailto:id.salmanmustapa@gmail.com"
                             class="surface-card surface-card-interactive p-4 flex items-center gap-3.5">
-                            <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 flex items-center justify-center shrink-0">
+                            <div class="w-10 h-10 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
                                 <i data-lucide="mail" class="w-4 h-4"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-[11px] font-mono text-slate-500 dark:text-zinc-400">Email</p>
-                                <p class="text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate">id.salmanmustapa@gmail.com</p>
+                                <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Email Resmi</p>
+                                <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">id.salmanmustapa@gmail.com</p>
                             </div>
                         </a>
                     </div>
 
-                    <!-- Compact Scope List -->
-                    <div class="surface-card p-4 space-y-2.5">
-                        <p class="text-xs font-bold text-slate-900 dark:text-zinc-100">Bidang yang bisa dibantu:</p>
-                        <ul class="space-y-1.5 text-xs text-slate-600 dark:text-zinc-400">
+                    <div class="surface-card p-5 space-y-2.5">
+                        <p class="text-xs font-bold text-slate-900 dark:text-slate-100">Yang biasa saya tangani:</p>
+                        <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                             <li class="flex items-start gap-2"><span class="text-emerald-500 mt-0.5">&bull;</span><span>Hardening Linux VPS, SentinelOne XDR, Fail2Ban &amp; monitoring server</span></li>
                             <li class="flex items-start gap-2"><span class="text-emerald-500 mt-0.5">&bull;</span><span>Backend API &amp; aplikasi web custom (Express.js, Laravel, Python, PostgreSQL)</span></li>
                             <li class="flex items-start gap-2"><span class="text-emerald-500 mt-0.5">&bull;</span><span>IoT telemetry EMQX MQTT, Docker self-hosted &amp; jaringan MikroTik</span></li>
                         </ul>
                     </div>
-
-                    <div class="flex flex-wrap gap-2.5">
-                        <a href="https://linkedin.com/in/salman-mustapa" target="_blank" rel="noopener noreferrer"
-                            class="btn-secondary-cta px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
-                            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
-                        </a>
-                        <a href="https://samrifa.com" target="_blank" rel="noopener noreferrer"
-                            class="btn-secondary-cta px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
-                            <i data-lucide="globe" class="w-3.5 h-3.5"></i> PT SAMRIFA Studio
-                        </a>
-                    </div>
                 </div>
 
-                <!-- Right Column: Form Connected to DB + Leads CRM + SAMRIFA WhatsApp AI -->
+                <!-- Right Column: Form -->
                 <div class="lg:col-span-7 reveal reveal-delay-1">
-                    <form id="portfolio-inquiry-form" class="surface-card p-6 sm:p-7 space-y-4" novalidate>
-                        <div class="space-y-1">
-                            <h3 class="font-bold text-lg text-slate-900 dark:text-zinc-100">Kirim Detail Kebutuhan</h3>
-                            <p class="text-xs text-slate-500 dark:text-zinc-400">
-                                Isi nomor WhatsApp aktif Anda — balasan otomatis langsung masuk ke WhatsApp agar obrolan bisa segera dimulai.
+                    <form id="portfolio-inquiry-form" class="surface-card p-6 sm:p-8 space-y-4" novalidate>
+                        <div class="space-y-1 pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-slate-100">Kirim Detail Kebutuhan</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">
+                                Masukkan nomor WhatsApp aktif Anda agar balasan &amp; rangkuman pesan langsung terkirim otomatis.
                             </p>
                         </div>
 
-                        <!-- Anti-spam honeypot -->
                         <div class="hidden" aria-hidden="true">
                             <label for="req-website-hp">Website</label>
                             <input type="text" id="req-website-hp" name="website_hp" tabindex="-1" autocomplete="off">
@@ -724,15 +802,15 @@
 
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="req-name" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1.5">
-                                    Nama Lengkap <span class="text-emerald-600">*</span>
+                                <label for="req-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Nama Lengkap <span class="text-emerald-500">*</span>
                                 </label>
                                 <input type="text" id="req-name" name="name" required placeholder="Contoh: Budi Santoso"
                                     class="form-field w-full px-3.5 py-2.5 text-sm">
                             </div>
                             <div>
-                                <label for="req-phone" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1.5">
-                                    Nomor WhatsApp Aktif <span class="text-emerald-600">*</span>
+                                <label for="req-phone" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Nomor WhatsApp Aktif <span class="text-emerald-500">*</span>
                                 </label>
                                 <input type="tel" id="req-phone" name="phone" required placeholder="Contoh: 0821xxxxxxxx"
                                     class="form-field w-full px-3.5 py-2.5 text-sm font-mono">
@@ -741,14 +819,14 @@
 
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="req-company" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1.5">
+                                <label for="req-company" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                                     Instansi / Usaha <span class="text-slate-400 font-normal">(opsional)</span>
                                 </label>
                                 <input type="text" id="req-company" name="company" placeholder="Nama usaha atau instansi"
                                     class="form-field w-full px-3.5 py-2.5 text-sm">
                             </div>
                             <div>
-                                <label for="req-email" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1.5">
+                                <label for="req-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                                     Email <span class="text-slate-400 font-normal">(opsional)</span>
                                 </label>
                                 <input type="email" id="req-email" name="email" placeholder="nama@email.com"
@@ -757,8 +835,8 @@
                         </div>
 
                         <div>
-                            <label for="req-category" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1.5">
-                                Topik / Kategori Kebutuhan <span class="text-emerald-600">*</span>
+                            <label for="req-category" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                                Topik / Kategori Kebutuhan <span class="text-emerald-500">*</span>
                             </label>
                             <select id="req-category" name="category" class="form-field w-full px-3.5 py-2.5 text-sm">
                                 <option value="Security Hardening & SOC / XDR">Security Hardening, SOC &amp; SentinelOne XDR</option>
@@ -771,8 +849,8 @@
                         </div>
 
                         <div>
-                            <label for="req-desc" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1.5">
-                                Ceritakan Kebutuhan Anda <span class="text-emerald-600">*</span>
+                            <label for="req-desc" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                                Ceritakan Kebutuhan Anda <span class="text-emerald-500">*</span>
                             </label>
                             <textarea id="req-desc" name="message" rows="4" required
                                 placeholder="Jelaskan singkat fitur yang diinginkan, kendala server/aplikasi saat ini, atau estimasi target waktu..."
@@ -801,58 +879,58 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-950/70 pb-24 md:pb-12 pt-12">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-200/80 dark:border-white/10">
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0c0f15] pb-24 md:pb-12 pt-12">
+        <div class="site-container space-y-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-200/80 dark:border-slate-800/80">
                 <div class="sm:col-span-2 space-y-3">
                     <div class="flex items-center gap-2.5">
-                        <img src="assets/icon_512.webp" width="28" height="28" alt="Salman Mustapa" class="w-7 h-7 rounded-md border border-emerald-500/25">
+                        <img src="assets/icon_512.webp" width="28" height="28" alt="Salman Mustapa" class="w-7 h-7 rounded-md border border-emerald-500/30">
                         <span class="font-bold text-base">Salman Mustapa, S.Kom<span class="text-emerald-500">.</span></span>
                     </div>
-                    <p class="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed max-w-md">
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
                         L1 Security Engineer, Backend &amp; IoT Engineer, serta Founder <strong>PT SAMRIFA STUDIO TEKNOLOGI</strong> (<a href="https://samrifa.com" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 hover:underline">samrifa.com</a>) di Gorontalo, Indonesia.
                     </p>
                 </div>
 
                 <div class="space-y-2.5">
-                    <h4 class="text-xs font-bold text-slate-900 dark:text-zinc-100">Navigasi</h4>
-                    <ul class="space-y-1.5 text-xs text-slate-600 dark:text-zinc-400">
-                        <li><a href="#profil" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Profil &amp; HAKI RI</a></li>
-                        <li><a href="#keahlian" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Keahlian &amp; Karir</a></li>
-                        <li><a href="#projek" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Projek Pilihan</a></li>
-                        <li><a href="#artikel" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Catatan Teknikal</a></li>
-                        <li><a href="#kontak" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Kontak</a></li>
+                    <h4 class="text-xs font-bold text-slate-900 dark:text-slate-100">Navigasi</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+                        <li><a href="#profil" class="hover:text-emerald-500 transition-colors">Profil &amp; HAKI RI</a></li>
+                        <li><a href="#keahlian" class="hover:text-emerald-500 transition-colors">Keahlian &amp; Karir</a></li>
+                        <li><a href="#projek" class="hover:text-emerald-500 transition-colors">Projek Pilihan</a></li>
+                        <li><a href="#artikel" class="hover:text-emerald-500 transition-colors">Catatan Teknikal</a></li>
+                        <li><a href="#kontak" class="hover:text-emerald-500 transition-colors">Kontak</a></li>
                     </ul>
                 </div>
 
                 <div class="space-y-2.5">
-                    <h4 class="text-xs font-bold text-slate-900 dark:text-zinc-100">Tautan</h4>
-                    <ul class="space-y-1.5 text-xs text-slate-600 dark:text-zinc-400">
-                        <li><a href="https://samrifa.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">PT SAMRIFA Studio</a></li>
-                        <li><a href="https://github.com/salman-mustapa" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">GitHub</a></li>
-                        <li><a href="https://linkedin.com/in/salman-mustapa" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">LinkedIn</a></li>
-                        <li><a href="https://wa.me/6285299116574" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors font-mono">+62 852-9911-6574</a></li>
-                        <li><a href="llms.txt" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors font-mono">llms.txt</a></li>
+                    <h4 class="text-xs font-bold text-slate-900 dark:text-slate-100">Tautan</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+                        <li><a href="https://samrifa.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors">PT SAMRIFA Studio</a></li>
+                        <li><a href="https://github.com/salman-mustapa" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors">GitHub</a></li>
+                        <li><a href="https://linkedin.com/in/salman-mustapa" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors">LinkedIn</a></li>
+                        <li><a href="https://wa.me/6285299116574" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors font-mono">+62 852-9911-6574</a></li>
+                        <li><a href="llms.txt" class="hover:text-emerald-500 transition-colors font-mono">llms.txt</a></li>
                     </ul>
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500 dark:text-zinc-400">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                 <p>&copy; 2026 Salman Mustapa, S.Kom. &mdash; Gorontalo, Indonesia.</p>
                 <a href="#hero" class="text-emerald-700 dark:text-emerald-400 font-medium hover:underline">Kembali ke atas &uarr;</a>
             </div>
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Button (Unified SAMRIFA/Salman Line) -->
+    <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20portofolio%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi."
         target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Salman Mustapa"
         class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 wa-fab group">
         <div class="flex items-center gap-2">
-            <span class="hidden sm:inline-block bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-100 border border-slate-200 dark:border-white/10 px-3 py-1.5 rounded-md text-xs font-semibold shadow-md opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap">
+            <span class="hidden sm:inline-block bg-white dark:bg-[#11151d] text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-md text-xs font-semibold shadow-md opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap">
                 Chat WhatsApp
             </span>
-            <div class="w-12 h-12 bg-[#25D366] hover:bg-[#1fb857] text-white rounded-lg flex items-center justify-center shadow-lg shadow-emerald-500/20">
+            <div class="w-12 h-12 bg-[#25D366] hover:bg-[#1fb857] text-white rounded-md flex items-center justify-center shadow-lg shadow-emerald-500/20">
                 <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
                 </svg>
@@ -862,7 +940,7 @@
 
     <!-- Lucide Icons + Cache-busted Vanilla Portfolio Script -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="assets/app.js?v=20261222c"></script>
+    <script src="assets/app.js?v=20261222d"></script>
 </body>
 
 </html>

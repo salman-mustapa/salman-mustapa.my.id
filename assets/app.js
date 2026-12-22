@@ -372,10 +372,12 @@
     }
 
     // =========================================================================
-    // Smooth Reveal Observer (with viewport safety net so nothing stays hidden)
+    // Smooth Reveal Observer (called AFTER dynamic rendering so EVERY card animates smoothly!)
     // =========================================================================
+    let revealObserver = null;
+
     function initRevealObserver() {
-        const targets = document.querySelectorAll('.reveal');
+        const targets = document.querySelectorAll('.reveal:not(.is-visible)');
         if (!targets.length) return;
 
         if (!('IntersectionObserver' in window)) {
@@ -383,76 +385,92 @@
             return;
         }
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+        if (!revealObserver) {
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+        }
 
         targets.forEach(el => {
             const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.95) {
+            if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
                 el.classList.add('is-visible');
             } else {
-                observer.observe(el);
+                revealObserver.observe(el);
             }
         });
     }
 
     // =========================================================================
-    // Render Skills, Certifications, Education & Career
+    // Render Skills (4 Clean Equal-Height Pillars), Certifications, Education & Career
     // =========================================================================
     function renderSkills() {
         const container = document.getElementById('skills-container');
         if (!container) return;
 
-        container.innerHTML = skillGroups.map(group => `
-            <div class="surface-card p-4 space-y-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                        <i data-lucide="${group.icon}" class="w-4 h-4"></i>
+        container.innerHTML = skillGroups.map((group, idx) => `
+            <div class="surface-card surface-card-interactive border-t-2 border-t-emerald-500/70 p-5 flex flex-col justify-between gap-4 reveal ${idx > 0 ? 'reveal-delay-' + Math.min(idx, 3) : ''}">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="w-9 h-9 rounded-md bg-emerald-500/12 text-emerald-500 flex items-center justify-center shrink-0">
+                            <i data-lucide="${group.icon}" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-mono text-[11px] text-slate-400">0${idx + 1}</span>
                     </div>
-                    <h3 class="font-bold text-sm text-slate-900 dark:text-zinc-100">${escapeHtml(group.title)}</h3>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                    ${group.items.map(item => `
-                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200/70 dark:border-white/5">
-                            ${escapeHtml(item)}
-                        </span>
-                    `).join('')}
+                    <h3 class="font-bold text-base text-slate-900 dark:text-slate-100">${escapeHtml(group.title)}</h3>
+                    <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300">
+                        ${group.items.map(item => `
+                            <li class="flex items-start gap-2">
+                                <span class="w-1.5 h-1.5 rounded-sm bg-emerald-500 mt-1.5 shrink-0"></span>
+                                <span class="leading-snug">${escapeHtml(item)}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
                 </div>
             </div>
         `).join('');
     }
 
     function renderCertificationsAndEducation() {
-        const certEl = document.getElementById('certifications-container');
-        if (certEl) {
-            certEl.innerHTML = certifications.map(group => `
-                <div class="surface-card p-4 space-y-1.5">
-                    <span class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">${escapeHtml(group.year)}</span>
-                    <ul class="space-y-1 text-xs sm:text-sm text-slate-700 dark:text-zinc-300">
-                        ${group.items.map(item => `<li class="flex items-start gap-2"><span class="text-emerald-500 mt-0.5">&bull;</span><span>${escapeHtml(item)}</span></li>`).join('')}
-                    </ul>
+        const eduEl = document.getElementById('education-container');
+        if (eduEl) {
+            eduEl.innerHTML = education.map(item => `
+                <div class="surface-card p-5 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="font-bold text-sm sm:text-[15px] text-slate-900 dark:text-slate-100">${escapeHtml(item.title)}</h4>
+                        <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 shrink-0">${escapeHtml(item.year)}</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">${escapeHtml(item.institution)}</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pt-1">${escapeHtml(item.desc)}</p>
                 </div>
             `).join('');
         }
 
-        const eduEl = document.getElementById('education-container');
-        if (eduEl) {
-            eduEl.innerHTML = education.map(item => `
-                <div class="surface-card p-4 space-y-1">
-                    <div class="flex items-center justify-between gap-2">
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-zinc-100">${escapeHtml(item.title)}</h4>
-                        <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 shrink-0">${escapeHtml(item.year)}</span>
+        const certEl = document.getElementById('certifications-container');
+        if (certEl) {
+            certEl.innerHTML = `
+                <div class="surface-card p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800 pb-3">
+                        <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100">Sertifikasi Resmi</h4>
+                        <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">BNSP &middot; Dicoding &middot; IDN</span>
                     </div>
-                    <p class="text-xs font-semibold text-slate-600 dark:text-zinc-400">${escapeHtml(item.institution)}</p>
-                    <p class="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed pt-0.5">${escapeHtml(item.desc)}</p>
+                    <div class="space-y-3.5">
+                        ${certifications.map(group => `
+                            <div class="space-y-1">
+                                <span class="font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">${escapeHtml(group.year)}</span>
+                                <ul class="space-y-1 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300">
+                                    ${group.items.map(item => `<li class="flex items-start gap-2"><span class="text-emerald-500 mt-0.5">&bull;</span><span>${escapeHtml(item)}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                        `).join('')}
+                    </div>
                 </div>
-            `).join('');
+            `;
         }
     }
 
@@ -463,14 +481,15 @@
 
         const visible = showAll ? experience : experience.slice(0, 4);
         container.innerHTML = visible.map((item, idx) => `
-            <div class="surface-card p-5 space-y-1.5 ${idx === 0 ? 'border-emerald-500/35' : ''}">
+            <div class="relative surface-card surface-card-interactive p-5 space-y-1.5 ${idx === 0 ? 'border-emerald-500/40' : ''}">
+                <span class="timeline-node" aria-hidden="true"></span>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">${escapeHtml(item.year)}</span>
-                    ${idx === 0 ? '<span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-semibold">Aktif</span>' : ''}
+                    ${idx === 0 ? '<span class="px-2 py-0.5 rounded bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-semibold">Peran Aktif</span>' : ''}
                 </div>
-                <h4 class="font-bold text-base text-slate-900 dark:text-zinc-100">${escapeHtml(item.title)}</h4>
-                <p class="text-xs font-semibold text-slate-600 dark:text-zinc-400">${escapeHtml(item.company)}</p>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed pt-1 prose-justify">${escapeHtml(item.desc)}</p>
+                <h4 class="font-bold text-base text-slate-900 dark:text-slate-100">${escapeHtml(item.title)}</h4>
+                <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">${escapeHtml(item.company)}</p>
+                <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed pt-1 prose-justify">${escapeHtml(item.desc)}</p>
             </div>
         `).join('');
 
@@ -739,25 +758,28 @@
     }
 
     // =========================================================================
-    // Initialize on DOM Ready
+    // Initialize on DOM Ready (Observe reveals AFTER rendering dynamic sections!)
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
         initThemeToggle();
         initScrollFeatures();
-        initRevealObserver();
         renderSkills();
         renderCertificationsAndEducation();
         renderExperience(false);
 
         const moreBtn = document.getElementById('btn-more-experience');
         if (moreBtn) {
-            moreBtn.addEventListener('click', () => renderExperience(true));
+            moreBtn.addEventListener('click', () => {
+                renderExperience(true);
+                if (window.lucide) window.lucide.createIcons();
+            });
         }
 
         renderProjects('all');
         initProjectTabs();
         initInquiryForm();
         fetchGitHubStats();
+        initRevealObserver();
 
         if (window.lucide) {
             window.lucide.createIcons();
