@@ -77,7 +77,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="assets/main.css">
+    <link rel="stylesheet" href="assets/main.css?v=20261222c">
 </head>
 
 <body class="antialiased selection:bg-emerald-600 selection:text-white">
@@ -107,22 +107,22 @@
 
     <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-24 space-y-12">
         <!-- Project Hero Banner -->
-        <section class="surface-card cover-grid-bg rounded-2xl p-6 sm:p-10 space-y-5">
+        <section class="surface-card cover-grid-bg p-6 sm:p-8 space-y-5">
             <div class="flex flex-wrap items-center gap-2.5">
                 <span id="detail-badge"
-                    class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                    class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                     Open Source
                 </span>
                 <span id="detail-year"
-                    class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 border border-slate-200 dark:border-white/10">
+                    class="px-2 py-0.5 rounded text-xs font-mono bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 border border-slate-200 dark:border-white/10">
                     2026
                 </span>
             </div>
 
             <div class="flex items-start gap-4">
                 <div id="detail-icon-box"
-                    class="w-12 h-12 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-sm">
-                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    class="w-11 h-11 rounded-md bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
                 </div>
                 <div class="space-y-2.5 min-w-0">
                     <h1 id="detail-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-zinc-50">
@@ -160,7 +160,7 @@
             </div>
 
             <!-- Metadata Sidebar -->
-            <aside class="lg:col-span-4 surface-card rounded-2xl p-6 space-y-5">
+            <aside class="lg:col-span-4 surface-card p-6 space-y-5">
                 <div>
                     <p class="text-xs text-slate-500 dark:text-zinc-400">Teknologi Utama</p>
                     <p id="detail-tech" class="text-sm font-semibold text-slate-900 dark:text-zinc-100 mt-1">-</p>
@@ -202,7 +202,7 @@
     </footer>
 
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="assets/app.js"></script>
+    <script src="assets/app.js?v=20261222c"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const params = new URLSearchParams(window.location.search);
@@ -249,8 +249,8 @@
             const challengesEl = document.getElementById('detail-challenges');
             if (challengesEl && Array.isArray(project.challenges)) {
                 challengesEl.innerHTML = project.challenges.map(ch => `
-                    <li class="surface-card rounded-xl p-4 flex items-start gap-3">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                    <li class="surface-card p-4 flex items-start gap-3">
+                        <span class="w-1.5 h-1.5 rounded-sm bg-emerald-500 mt-2 shrink-0"></span>
                         <span class="leading-relaxed">${ch}</span>
                     </li>
                 `).join('');

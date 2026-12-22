@@ -77,7 +77,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="assets/main.css">
+    <link rel="stylesheet" href="assets/main.css?v=20261222c">
     <style>
         .article-body p {
             margin-bottom: 1.25rem;
@@ -118,7 +118,7 @@
             background: #111114;
             color: #e4e4e7;
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
+            border-radius: 6px;
             padding: 1rem 1.2rem;
             overflow-x: auto;
             margin: 1.25rem 0;
@@ -325,8 +325,8 @@ LIMIT 20;</code></pre>
             othersEl.innerHTML = Object.entries(articles)
                 .filter(([key]) => key !== activeId)
                 .map(([key, item]) => `
-                    <a href="blog-detail.html?id=${encodeURIComponent(key)}" class="surface-card surface-card-interactive rounded-xl p-4 block space-y-1.5">
-                        <span class="font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">${item.category} &middot; ${item.date}</span>
+                    <a href="blog-detail.html?id=${encodeURIComponent(key)}" class="surface-card surface-card-interactive p-4 block space-y-1.5">
+                        <span class="font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">${item.category} &middot; ${item.date}</span>
                         <p class="font-bold text-sm text-slate-900 dark:text-zinc-100 leading-snug">${item.title}</p>
                     </a>
                 `).join('');

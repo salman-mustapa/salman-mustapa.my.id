@@ -1,6 +1,6 @@
 /* ==========================================================================
    Salman Mustapa, S.Kom. — Portfolio Stylesheet
-   Editorial Security & Systems Engineering Aesthetic (Zoom-Safe & Accessible)
+   Crisp Systems & Security Engineering Aesthetic (Tight Radius, Zoom-Safe)
    ========================================================================== */
 
 :root {
@@ -10,15 +10,15 @@
     --text-main: #0f172a;
     --text-secondary: #334155;
     --text-muted: #64748b;
-    --border-hairline: rgba(15, 23, 42, 0.08);
-    --border-strong: rgba(15, 23, 42, 0.14);
+    --border-hairline: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.16);
     --accent: #059669;
-    --accent-soft: rgba(5, 150, 105, 0.1);
-    --accent-border: rgba(5, 150, 105, 0.28);
+    --accent-soft: rgba(5, 150, 105, 0.09);
+    --accent-border: rgba(5, 150, 105, 0.32);
     --scroll-track: #f1f5f9;
     --scroll-thumb: #cbd5e1;
-    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
-    --shadow-card-hover: 0 12px 32px -14px rgba(5, 150, 105, 0.18), 0 2px 6px rgba(15, 23, 42, 0.05);
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-card-hover: 0 10px 26px -14px rgba(5, 150, 105, 0.22), 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
 .dark {
@@ -28,15 +28,21 @@
     --text-main: #f4f4f5;
     --text-secondary: #d4d4d8;
     --text-muted: #a1a1aa;
-    --border-hairline: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.15);
+    --border-hairline: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
     --accent: #10b981;
     --accent-soft: rgba(16, 185, 129, 0.12);
-    --accent-border: rgba(16, 185, 129, 0.3);
+    --accent-border: rgba(16, 185, 129, 0.32);
     --scroll-track: #18181b;
     --scroll-thumb: #27272a;
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
-    --shadow-card-hover: 0 14px 36px -14px rgba(16, 185, 129, 0.2), 0 2px 8px rgba(0, 0, 0, 0.45);
+    --shadow-card-hover: 0 12px 28px -14px rgba(16, 185, 129, 0.2), 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 html {
@@ -50,30 +56,30 @@ body {
     background-color: var(--bg-canvas);
     color: var(--text-main);
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    line-height: 1.7;
+    line-height: 1.72;
     overflow-x: clip;
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Offset for fixed navbar on anchor jump */
+/* Fixed header anchor clearance */
 section[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 5.25rem;
 }
 
-/* Fluid Typography Helpers (zoom-in / zoom-out resilient) */
+/* Fluid Typography (clean across 50%-200% browser zoom and all viewports) */
 .hero-display {
-    font-size: clamp(2.1rem, 4.6vw + 0.6rem, 4.15rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.95rem, 3.9vw + 0.65rem, 3.65rem);
+    line-height: 1.12;
+    letter-spacing: -0.028em;
 }
 
 .section-heading {
-    font-size: clamp(1.55rem, 2.2vw + 0.6rem, 2.25rem);
-    line-height: 1.2;
+    font-size: clamp(1.45rem, 2vw + 0.55rem, 2.05rem);
+    line-height: 1.22;
     letter-spacing: -0.02em;
 }
 
-/* Editorial Justified Copy (clean hyphenation, comfortable line measure) */
+/* Clean Justified Editorial Text */
 .prose-justify {
     text-align: justify;
     text-justify: inter-word;
@@ -89,59 +95,85 @@ section[id] {
     }
 }
 
-/* Top Scroll Progress Indicator */
+/* Scroll Progress Bar */
 #scroll-progress {
     position: fixed;
     top: 0;
     left: 0;
-    height: 2.5px;
+    height: 2px;
     width: 0%;
-    background: linear-gradient(90deg, #059669, #10b981, #34d399);
+    background: linear-gradient(90deg, #059669, #10b981);
     z-index: 60;
     pointer-events: none;
     transition: width 0.08s linear;
 }
 
-/* Surfaces & Cards */
+/* Disciplined Surface Cards (tight 8px radius, crisp borders) */
 .surface-card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-hairline);
+    border-radius: 8px;
     box-shadow: var(--shadow-card);
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
 }
 
 .surface-card-interactive:hover {
     border-color: var(--accent-border);
     box-shadow: var(--shadow-card-hover);
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
 
-/* Navbar Pill & Active Links */
+/* Studio Highlight Box */
+.studio-card {
+    background-color: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #f4f4f5;
+}
+
+.dark .studio-card {
+    background-color: #141418;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Navbar */
 .nav-glass {
-    background-color: rgba(248, 250, 252, 0.86);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background-color: rgba(248, 250, 252, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-hairline);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .dark .nav-glass {
-    background-color: rgba(9, 9, 11, 0.84);
+    background-color: rgba(9, 9, 11, 0.88);
+}
+
+.nav-glass.is-scrolled {
+    box-shadow: 0 4px 18px -12px rgba(15, 23, 42, 0.22);
 }
 
 .nav-link {
     position: relative;
     color: var(--text-muted);
+    border-radius: 6px;
     transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.nav-link:hover,
-.nav-link.is-active {
+.nav-link:hover {
     color: var(--text-main);
+    background-color: var(--bg-subtle);
 }
 
 .nav-link.is-active {
-    background-color: var(--accent-soft);
     color: var(--accent);
+    background-color: var(--accent-soft);
+    font-weight: 600;
+}
+
+.mobile-nav-item {
+    border-radius: 6px;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .mobile-nav-item.is-active {
@@ -150,18 +182,19 @@ section[id] {
     font-weight: 700;
 }
 
-/* Primary CTA Button */
+/* Buttons (crisp 6px radius) */
 .btn-primary-cta {
     background-color: #059669;
     color: #ffffff;
     font-weight: 600;
-    border: 1px solid rgba(5, 150, 105, 0.4);
+    border-radius: 6px;
+    border: 1px solid rgba(5, 150, 105, 0.45);
     transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary-cta:hover {
     background-color: #047857;
-    box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.45);
+    box-shadow: 0 6px 16px -6px rgba(5, 150, 105, 0.45);
     transform: translateY(-1px);
 }
 
@@ -173,6 +206,7 @@ section[id] {
     background-color: var(--bg-surface);
     color: var(--text-main);
     border: 1px solid var(--border-strong);
+    border-radius: 6px;
     font-weight: 600;
     transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
@@ -183,12 +217,13 @@ section[id] {
     transform: translateY(-1px);
 }
 
-/* Project Filter Tabs */
+/* Project Tabs */
 .project-tab {
     border: 1px solid var(--border-hairline);
+    border-radius: 6px;
     background-color: var(--bg-surface);
     color: var(--text-muted);
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .project-tab:hover {
@@ -203,11 +238,11 @@ section[id] {
     font-weight: 700;
 }
 
-/* Scroll Reveal Animations (GPU composited, respects reduced-motion) */
+/* Content Reveal & Scroll Transitions */
 .reveal {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(16px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: opacity, transform;
 }
 
@@ -217,34 +252,39 @@ section[id] {
     will-change: auto;
 }
 
-/* Project card transition on filter */
+.reveal-delay-1 { transition-delay: 70ms; }
+.reveal-delay-2 { transition-delay: 140ms; }
+.reveal-delay-3 { transition-delay: 210ms; }
+
+/* Card Filter Entrance Transition */
 .project-card-enter {
-    animation: cardFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: cardFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes cardFadeIn {
     from {
         opacity: 0;
-        transform: translateY(10px) scale(0.99);
+        transform: translateY(12px);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
-/* Subtle Engineering Grid Pattern for Project Cover Art */
+/* Subtle Architectural Grid Pattern for Project Headers */
 .cover-grid-bg {
     background-image:
-        linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
-    background-size: 22px 22px;
+        linear-gradient(to right, rgba(16, 185, 129, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+    background-size: 20px 20px;
 }
 
-/* Form Input Consistency */
+/* Form Controls */
 .form-field {
     background-color: var(--bg-subtle);
     border: 1px solid var(--border-strong);
+    border-radius: 6px;
     color: var(--text-main);
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
@@ -258,11 +298,11 @@ section[id] {
 
 /* Floating WhatsApp Button */
 .wa-fab {
-    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .wa-fab:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
 
 /* Scrollbar */
@@ -277,14 +317,14 @@ section[id] {
 
 ::-webkit-scrollbar-thumb {
     background: var(--scroll-thumb);
-    border-radius: 9999px;
+    border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--accent);
 }
 
-/* Accessible Focus Rings */
+/* Focus Accessibility */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -294,7 +334,6 @@ textarea:focus-visible {
     outline-offset: 2px;
 }
 
-/* Respect Reduced Motion Preference */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

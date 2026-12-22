@@ -328,16 +328,20 @@
     }
 
     // =========================================================================
-    // Scroll Progress + Active Navbar Section Tracking
+    // Scroll Progress + Active Navbar Section Tracking + Header Elevation
     // =========================================================================
     function initScrollFeatures() {
         const progressEl = document.getElementById('scroll-progress');
+        const siteHeader = document.getElementById('site-header');
         const sectionIds = ['hero', 'profil', 'keahlian', 'projek', 'artikel', 'kontak'];
         const desktopLinks = document.querySelectorAll('header nav a[href^="#"]');
         const mobileLinks = document.querySelectorAll('nav.md\\:hidden a[href^="#"]');
 
         function onScroll() {
             const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            if (siteHeader) {
+                siteHeader.classList.toggle('is-scrolled', scrollTop > 12);
+            }
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             if (progressEl && docHeight > 0) {
                 const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
@@ -368,7 +372,7 @@
     }
 
     // =========================================================================
-    // Smooth Reveal Observer
+    // Smooth Reveal Observer (with viewport safety net so nothing stays hidden)
     // =========================================================================
     function initRevealObserver() {
         const targets = document.querySelectorAll('.reveal');
@@ -386,9 +390,16 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
 
-        targets.forEach(el => observer.observe(el));
+        targets.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.95) {
+                el.classList.add('is-visible');
+            } else {
+                observer.observe(el);
+            }
+        });
     }
 
     // =========================================================================
@@ -399,16 +410,16 @@
         if (!container) return;
 
         container.innerHTML = skillGroups.map(group => `
-            <div class="surface-card rounded-2xl p-5 space-y-3.5">
+            <div class="surface-card p-4 space-y-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <div class="w-8 h-8 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                         <i data-lucide="${group.icon}" class="w-4 h-4"></i>
                     </div>
                     <h3 class="font-bold text-sm text-slate-900 dark:text-zinc-100">${escapeHtml(group.title)}</h3>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                     ${group.items.map(item => `
-                        <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200/70 dark:border-white/5">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200/70 dark:border-white/5">
                             ${escapeHtml(item)}
                         </span>
                     `).join('')}
@@ -421,10 +432,10 @@
         const certEl = document.getElementById('certifications-container');
         if (certEl) {
             certEl.innerHTML = certifications.map(group => `
-                <div class="surface-card rounded-xl p-4 space-y-2">
-                    <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">${escapeHtml(group.year)}</span>
-                    <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-zinc-300">
-                        ${group.items.map(item => `<li class="flex items-start gap-2"><span class="text-emerald-500 mt-1">&bull;</span><span>${escapeHtml(item)}</span></li>`).join('')}
+                <div class="surface-card p-4 space-y-1.5">
+                    <span class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">${escapeHtml(group.year)}</span>
+                    <ul class="space-y-1 text-xs sm:text-sm text-slate-700 dark:text-zinc-300">
+                        ${group.items.map(item => `<li class="flex items-start gap-2"><span class="text-emerald-500 mt-0.5">&bull;</span><span>${escapeHtml(item)}</span></li>`).join('')}
                     </ul>
                 </div>
             `).join('');
@@ -433,10 +444,10 @@
         const eduEl = document.getElementById('education-container');
         if (eduEl) {
             eduEl.innerHTML = education.map(item => `
-                <div class="surface-card rounded-xl p-4 space-y-1">
+                <div class="surface-card p-4 space-y-1">
                     <div class="flex items-center justify-between gap-2">
                         <h4 class="font-bold text-sm text-slate-900 dark:text-zinc-100">${escapeHtml(item.title)}</h4>
-                        <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 shrink-0">${escapeHtml(item.year)}</span>
+                        <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 shrink-0">${escapeHtml(item.year)}</span>
                     </div>
                     <p class="text-xs font-semibold text-slate-600 dark:text-zinc-400">${escapeHtml(item.institution)}</p>
                     <p class="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed pt-0.5">${escapeHtml(item.desc)}</p>
@@ -452,10 +463,10 @@
 
         const visible = showAll ? experience : experience.slice(0, 4);
         container.innerHTML = visible.map((item, idx) => `
-            <div class="surface-card rounded-2xl p-5 space-y-2 ${idx === 0 ? 'border-emerald-500/30' : ''}">
+            <div class="surface-card p-5 space-y-1.5 ${idx === 0 ? 'border-emerald-500/35' : ''}">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">${escapeHtml(item.year)}</span>
-                    ${idx === 0 ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold">Peran Aktif</span>' : ''}
+                    <span class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">${escapeHtml(item.year)}</span>
+                    ${idx === 0 ? '<span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-semibold">Aktif</span>' : ''}
                 </div>
                 <h4 class="font-bold text-base text-slate-900 dark:text-zinc-100">${escapeHtml(item.title)}</h4>
                 <p class="text-xs font-semibold text-slate-600 dark:text-zinc-400">${escapeHtml(item.company)}</p>
@@ -484,27 +495,26 @@
             : projects.filter(p => p.categories.includes(category));
 
         grid.innerHTML = list.map((p, index) => `
-            <article class="surface-card surface-card-interactive project-card-enter rounded-2xl overflow-hidden flex flex-col justify-between" style="animation-delay: ${Math.min(index * 45, 240)}ms">
+            <article class="surface-card surface-card-interactive project-card-enter overflow-hidden flex flex-col justify-between" style="animation-delay: ${Math.min(index * 45, 240)}ms">
                 <div>
-                    <!-- Engineered Technical Header Banner -->
-                    <div class="cover-grid-bg relative px-5 pt-5 pb-4 bg-slate-50 dark:bg-zinc-900/90 border-b border-slate-200/70 dark:border-white/5">
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                    <div class="cover-grid-bg relative px-5 pt-4 pb-4 bg-slate-50 dark:bg-zinc-900/90 border-b border-slate-200/70 dark:border-white/5">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                                 ${escapeHtml(p.badge)}
                             </span>
                             <span class="font-mono text-[11px] text-slate-500 dark:text-zinc-400">${escapeHtml(p.year)}</span>
                         </div>
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-sm">
-                                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+                            <div class="w-9 h-9 rounded-md bg-white dark:bg-zinc-950 border border-slate-200 dark:border-white/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="${p.icon}" class="w-4 h-4"></i>
                             </div>
-                            <h3 class="font-bold text-base leading-snug text-slate-900 dark:text-zinc-100">
+                            <h3 class="font-bold text-[15px] leading-snug text-slate-900 dark:text-zinc-100">
                                 ${escapeHtml(p.title)}
                             </h3>
                         </div>
                     </div>
 
-                    <div class="p-5 space-y-4">
+                    <div class="p-5 space-y-3.5">
                         <p class="text-xs sm:text-[13px] text-slate-600 dark:text-zinc-400 leading-relaxed">
                             ${escapeHtml(p.desc)}
                         </p>
@@ -518,9 +528,9 @@
                     </div>
                 </div>
 
-                <div class="px-5 py-3.5 border-t border-slate-100 dark:border-white/5 flex items-center justify-between gap-3">
+                <div class="px-5 py-3 border-t border-slate-100 dark:border-white/5 flex items-center justify-between gap-3">
                     <a href="detail.html?id=${encodeURIComponent(p.id)}"
-                        class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
+                        class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
                         <span>Lihat detail</span>
                         <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </a>
@@ -682,19 +692,19 @@
 
                 if (data.whatsapp_sent) {
                     showFeedback('success', `
-                        <p class="font-semibold">Tersimpan! Pesan otomatis sudah terkirim ke WhatsApp Anda.</p>
-                        <p class="text-xs mt-1 opacity-90">Cek pesan masuk dari WhatsApp resmi <strong>PT SAMRIFA STUDIO TEKNOLOGI</strong> (studio Mas Salman) yang sudah mengutip kebutuhan Anda, lalu balas langsung di sana ya.</p>
+                        <p class="font-semibold">Tersimpan! Pesan balasan sudah terkirim ke WhatsApp Anda.</p>
+                        <p class="text-xs mt-1 opacity-90">Cek chat masuk yang mengutip kebutuhan Anda tadi, lalu balas langsung di sana ya.</p>
                         <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 mt-2.5 text-xs font-bold underline">
+                           class="inline-flex items-center gap-1.5 mt-2 text-xs font-bold underline">
                            Buka WhatsApp sekarang &rarr;
                         </a>
                     `);
                 } else {
                     showFeedback('warning', `
                         <p class="font-semibold">Permintaan Anda sudah tersimpan di sistem kami.</p>
-                        <p class="text-xs mt-1 opacity-90">Klik tombol di bawah untuk langsung membuka obrolan WhatsApp dengan pesan yang sudah terisi rapi:</p>
+                        <p class="text-xs mt-1 opacity-90">Klik tombol di bawah untuk langsung membuka obrolan WhatsApp (+62 852-9911-6574) dengan pesan yang sudah terisi:</p>
                         <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-2 rounded-lg bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb857]">
+                           class="inline-flex items-center gap-1.5 mt-2 px-3.5 py-2 rounded-md bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb857]">
                            Lanjut Chat di WhatsApp &rarr;
                         </a>
                     `);
