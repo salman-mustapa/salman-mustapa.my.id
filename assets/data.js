@@ -4,11 +4,11 @@
     window.PORTFOLIO_DATA = {
         skillGroups: [
             {
-                title: 'Keamanan Endpoint & XDR',
+                title: 'Keamanan Endpoint (Tools XDR)',
                 icon: 'shield-alert',
                 items: [
-                    'SentinelOne (L1 Monitoring, Policy, Containment)',
-                    'CrowdStrike Falcon (L1 Monitoring & Isolasi)',
+                    'SentinelOne (Monitoring Alert, Policy, Containment)',
+                    'CrowdStrike Falcon (Monitoring & Isolasi Endpoint)',
                     'Wazuh (SIEM / XDR Open-Source)',
                     'Host Firewall Blocking & Triage Insiden L1',
                     'Instalasi, Upgrade & Troubleshooting Agent Server'
@@ -18,32 +18,32 @@
                 title: 'Server & Administrasi Linux',
                 icon: 'server',
                 items: [
-                    'Linux Debian & Ubuntu (CLI / Shell)',
-                    'Pengelolaan Linux VPS & Server Lokal',
-                    'Windows Server (Setup Agent XDR)',
+                    'Linux Debian & Ubuntu (CLI / Shell Admin)',
+                    'Pengelolaan Linux VPS & Server Produksi Lokal',
+                    'Windows Server (Setup & Perawatan Agent XDR)',
                     'Nginx & Apache Reverse Proxy + SSL/TLS',
-                    'Docker Self-Hosted & Backup Server'
+                    'Docker Self-Hosted & Backup Server Rutin'
                 ]
             },
             {
-                title: 'Pengembangan Web & Laravel',
+                title: 'Full-Stack Web (Laravel Framework)',
                 icon: 'code-2',
                 items: [
-                    'PHP & Laravel Framework (Utama)',
+                    'PHP & Laravel Framework (Stack Utama)',
+                    'Frontend Web (Blade, Livewire, Tailwind CSS)',
                     'MySQL & Perancangan Database Relasional',
-                    'Web Frontend (Blade, Livewire, Tailwind)',
-                    'Node.js / Express.js & EMQX MQTT (Proyek)',
-                    'Git, Code Review & Dokumentasi Teknis'
+                    'REST API, Integrasi Payment/WA & Git Workflow',
+                    'Node.js / Express.js & EMQX MQTT (Proyek Kontrak)'
                 ]
             },
             {
-                title: 'Jaringan & Operasional IT',
+                title: 'Jaringan MikroTik & Cisco',
                 icon: 'network',
                 items: [
-                    'MikroTik (Routing, PPPoE, Hotspot/RT-RW Net)',
-                    'Integrasi MikroTik API & Billing (NetMon)',
-                    'TCP/IP, DNS/DHCP & Dasar Jaringan Cisco',
-                    'Tailscale Private Mesh VPN',
+                    'MikroTik (Routing, PPPoE, Hotspot / RT-RW Net)',
+                    'Konfigurasi & Dasar Jaringan Cisco (Routing/Switching)',
+                    'Integrasi MikroTik RouterOS API & Billing (NetMon)',
+                    'TCP/IP, DNS/DHCP & Tailscale Private Mesh VPN',
                     'Troubleshooting Jaringan, Server & CCTV'
                 ]
             }
@@ -73,15 +73,15 @@
         experience: [
             {
                 year: 'Agu 2025 – Sekarang',
-                title: 'Security Engineer (L1 XDR Support)',
+                title: 'L1 Security Engineer',
                 company: 'PT Dikstra Cipta Solusi — Onsite Klien Sektor Perbankan',
-                desc: 'Menangani operasional harian L1 XDR secara mandiri untuk ±100 server produksi Windows dan Linux (±50 di SentinelOne dan ±50 di CrowdStrike Falcon): monitoring alert, triage awal, isolasi/containment, instalasi & upgrade agent, policy, firewall blocking, serta pelaporan rutin.'
+                desc: 'Menangani pemantauan dan operasional keamanan endpoint harian untuk ±100 server produksi Windows dan Linux menggunakan tools XDR SentinelOne (±50 server) dan CrowdStrike Falcon (±50 server): pengecekan alert, triage awal, isolasi/containment, instalasi & upgrade agent, penyesuaian policy, firewall blocking, serta pelaporan rutin.'
             },
             {
                 year: 'Feb 2026 – Sekarang',
-                title: 'Founder & Web Developer',
+                title: 'Founder & Full-Stack Laravel Developer',
                 company: 'PT SAMRIFA STUDIO TEKNOLOGI (Perusahaan Resmi — samrifa.com)',
-                desc: 'Mendirikan dan menjalankan perusahaan perangkat lunak berbadan hukum PT Perorangan sejak Februari 2026. Membangun aplikasi web berbasis PHP Laravel (NetMon, Catet Aja POS, Lapak, SakuBio), layanan web bisnis custom, serta pengelolaan server Linux VPS.'
+                desc: 'Mendirikan dan menjalankan perusahaan perangkat lunak berbadan hukum PT Perorangan sejak Februari 2026. Membangun aplikasi web full-stack menggunakan Laravel framework (NetMon, Catet Aja POS, Lapak, SakuBio), layanan web bisnis custom, serta pengelolaan server Linux VPS.'
             },
             {
                 year: 'Mar – Nov 2026',
@@ -211,16 +211,16 @@
             },
             {
                 id: 'sentinelone',
-                title: 'Operasional L1 XDR: SentinelOne & CrowdStrike',
+                title: 'Keamanan Endpoint Server: SentinelOne & CrowdStrike',
                 badge: 'Pekerjaan Aktif',
                 categories: ['security'],
                 year: 'Agu 2025 – Sekarang',
                 icon: 'shield-alert',
                 image: '/assets/projects/xdr-ops.webp',
-                imageCaption: 'Visualisasi operasional harian L1 XDR pada ±100 server produksi Windows dan Linux di lingkungan klien sektor perbankan.',
-                stackShort: ['SentinelOne XDR', 'CrowdStrike Falcon', 'Wazuh', 'Linux & Win'],
-                desc: 'Operasional harian L1 XDR secara mandiri untuk ±100 server produksi Windows dan Linux (±50 SentinelOne & ±50 CrowdStrike Falcon) di PT Dikstra Cipta Solusi.',
-                overview: 'Di PT Dikstra Cipta Solusi (penempatan onsite klien sektor perbankan sejak Agustus 2025), saya menangani operasional keamanan endpoint L1 XDR secara mandiri untuk ±100 server produksi Windows dan Linux.\n\nFokus utama pekerjaan adalah menjaga keseimbangan antara respons cepat terhadap aktivitas mencurigakan dan stabilitas layanan produksi perbankan — memastikan setiap pengecekan alert, pemasangan/upgrade agent, penyesuaian policy/exclusion, hingga containment berjalan teliti dan terdokumentasi.',
+                imageCaption: 'Visualisasi operasional harian L1 Security Engineer menggunakan tools XDR SentinelOne & CrowdStrike pada ±100 server produksi Windows dan Linux.',
+                stackShort: ['SentinelOne', 'CrowdStrike', 'Wazuh', 'Linux & Win'],
+                desc: 'Operasional harian sebagai L1 Security Engineer untuk ±100 server produksi Windows dan Linux menggunakan tools XDR SentinelOne & CrowdStrike di PT Dikstra Cipta Solusi.',
+                overview: 'Di PT Dikstra Cipta Solusi (penempatan onsite klien sektor perbankan sejak Agustus 2025), saya bekerja sebagai L1 Security Engineer yang menangani pemantauan keamanan endpoint secara mandiri untuk ±100 server produksi Windows dan Linux menggunakan tools XDR SentinelOne dan CrowdStrike.\n\nFokus utama pekerjaan adalah menjaga keseimbangan antara respons cepat terhadap aktivitas mencurigakan dan stabilitas layanan produksi perbankan — memastikan setiap pengecekan alert, pemasangan/upgrade agent, penyesuaian policy/exclusion, hingga containment berjalan teliti dan terdokumentasi.',
                 architecture: [
                     { step: '01 · Deteksi & Triage L1', detail: 'Memantau console SentinelOne (±50 server) dan CrowdStrike Falcon (±50 server), memeriksa severity alert, pohon proses pemicu, dan fungsi server.' },
                     { step: '02 · Verifikasi Konteks', detail: 'Membedakan skrip admin rutin atau aktivitas aplikasi internal dari perilaku mencurigakan untuk menekan false positive tanpa menurunkan proteksi.' },
@@ -234,13 +234,13 @@
                     { title: 'Laporan Operasional & Koordinasi Klien', detail: 'Menyusun laporan rutin status agent, ringkasan alert, tindakan isolasi, dan daftar tindak lanjut bersama tim IT dan keamanan internal klien.' }
                 ],
                 specs: [
-                    { label: 'Platform Utama', value: 'SentinelOne XDR & CrowdStrike Falcon (+ Wazuh SIEM/XDR)' },
+                    { label: 'Tools XDR Utama', value: 'SentinelOne & CrowdStrike Falcon (+ Wazuh SIEM/XDR)' },
                     { label: 'Cakupan Infrastruktur', value: '±100 Server Produksi Windows & Linux (Sektor Perbankan)' },
                     { label: 'Pelatihan Vendor', value: 'SentinelOne University & CrowdStrike University (2025–2026)' },
                     { label: 'Perusahaan', value: 'PT Dikstra Cipta Solusi (Agustus 2025 – Sekarang)' }
                 ],
-                tech: 'SentinelOne XDR, CrowdStrike Falcon, Wazuh, Linux Debian/Ubuntu, Windows Server, Host Firewall',
-                role: 'Security Engineer (L1 XDR Support)',
+                tech: 'SentinelOne, CrowdStrike Falcon, Wazuh, Linux Debian/Ubuntu, Windows Server, Host Firewall',
+                role: 'L1 Security Engineer',
                 liveUrl: '',
                 articleSlug: 'sentinelone-xdr-vps-hardening',
                 challenges: [

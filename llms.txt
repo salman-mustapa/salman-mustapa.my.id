@@ -1,10 +1,10 @@
 # Salman Mustapa, S.Kom.
-> L1 Security Engineer (PT Dikstra Cipta Solusi), Linux Server Admin, PHP Laravel Developer, & Founder PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com)
+> L1 Security Engineer (PT Dikstra Cipta Solusi), Linux, Jaringan MikroTik & Cisco, Full-Stack Laravel, & Founder PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com)
 
 ## Ringkasan Profil
-Salman Mustapa, S.Kom. adalah L1 Security Engineer di **PT Dikstra Cipta Solusi** (sejak Agustus 2025, penempatan onsite klien sektor perbankan) yang menangani operasional harian L1 XDR secara mandiri untuk ±100 server produksi Windows dan Linux menggunakan **SentinelOne** dan **CrowdStrike Falcon**.
+Salman Mustapa, S.Kom. adalah **L1 Security Engineer** di **PT Dikstra Cipta Solusi** (sejak Agustus 2025, penempatan onsite klien sektor perbankan) yang menangani pemantauan keamanan harian untuk ±100 server produksi Windows dan Linux menggunakan tools XDR **SentinelOne** dan **CrowdStrike**.
 
-Ia memiliki 8+ tahun pengalaman praktis di bidang IT, administrasi server **Linux (Debian/Ubuntu)**, jaringan **MikroTik**, serta pengembangan aplikasi web berbasis **PHP Laravel**. Lulusan S1 Sistem Informasi Universitas Negeri Gorontalo (IPK 3,43) dan pendiri perusahaan resmi **PT SAMRIFA STUDIO TEKNOLOGI** (PT Perorangan, didirikan Februari 2026, https://samrifa.com).
+Di keseharian teknis, ia memiliki 8+ tahun pengalaman praktis di bidang IT, administrasi server **Linux (Debian/Ubuntu)**, jaringan **MikroTik & Cisco**, serta pengembangan aplikasi web **full-stack dengan Laravel framework**. Lulusan S1 Sistem Informasi Universitas Negeri Gorontalo (IPK 3,43) dan pendiri perusahaan resmi **PT SAMRIFA STUDIO TEKNOLOGI** (PT Perorangan, didirikan Februari 2026, https://samrifa.com).
 
 ## Hak Kekayaan Intelektual (HAKI Kemenkumham RI — 50 Tahun)
 1. HAKI 2021 — SILET Diskominfo Bone Bolango (No. 000269388)
@@ -12,8 +12,8 @@ Ia memiliki 8+ tahun pengalaman praktis di bidang IT, administrasi server **Linu
 3. HAKI 2026 — Calculators IMT / Antropometri Android & Web (No. 001297659, https://antropometri.samrifa.com)
 
 ## Projek & Karya Pilihan
-- **Operasional L1 XDR SentinelOne & CrowdStrike** (https://salman-mustapa.my.id/projek/sentinelone): Pemantauan alert, triage, containment, setup agent, policy & firewall blocking pada ±100 server produksi Windows/Linux.
-- **PT SAMRIFA STUDIO TEKNOLOGI & NetMon** (https://salman-mustapa.my.id/projek/samrifa): Aplikasi web produksi PHP Laravel (NetMon MikroTik/RT-RW Net, Catet Aja POS, SakuBio) di Linux VPS.
+- **Keamanan Endpoint Server: SentinelOne & CrowdStrike** (https://salman-mustapa.my.id/projek/sentinelone): Pemantauan alert, triage, containment, setup agent, policy & firewall blocking pada ±100 server produksi Windows/Linux sebagai L1 Security Engineer.
+- **PT SAMRIFA STUDIO TEKNOLOGI & NetMon** (https://salman-mustapa.my.id/projek/samrifa): Aplikasi web full-stack Laravel (NetMon MikroTik/RT-RW Net, Catet Aja POS, SakuBio) di Linux VPS.
 - **Guardian SOC & Server Monitor** (https://salman-mustapa.my.id/projek/server-guardian): Active EDR & monitor server Linux open-source (~18 MiB RAM) dengan backup AES-256 ke Telegram.
 - **RumahCam / RumahHub / RumahTV**: Rangkaian proyek self-hosted homelab (CCTV WebRTC, portal PWA, Live TV Anti-SSRF).
 - **NETRA Home IoT & ERP Internal** (https://salman-mustapa.my.id/projek/netrahome): Proyek kontrak remote (Mar–Nov 2026) di PT Mesin Kantong Ajaib (Mantiq) — API Express.js + EMQX MQTT & frontend ERP.
@@ -33,4 +33,5 @@ Ia memiliki 8+ tahun pengalaman praktis di bidang IT, administrasi server **Linu
 - GitHub: https://github.com/salman-mustapa
 - LinkedIn: https://linkedin.com/in/salman-mustapa
 - Email Pribadi: id.salmanmustapa@gmail.com
-- WhatsApp Diskusi Proyek: +62 852-9911-6574
+- WhatsApp Diskusi Pribadi: +62 821-5448-8769
+- WhatsApp Pengajuan Proyek (SAMRIFA Group): +62 852-9911-6574

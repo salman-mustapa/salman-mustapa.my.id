@@ -3,7 +3,8 @@
 
     const PORTFOLIO_API_ENDPOINT = 'https://samrifa.com/api/public/portfolio-inquiry';
     const PORTFOLIO_CHAT_ENDPOINT = 'https://samrifa.com/api/public/portfolio-chat';
-    const OFFICIAL_WA_NUMBER = '6285299116574';
+    const PERSONAL_WA_NUMBER = '6282154488769';
+    const SAMRIFA_WA_NUMBER = '6285299116574';
     const WA_ICON_SVG = '<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>';
     const GITHUB_USERNAME = 'salman-mustapa';
     const SITE_ORIGIN = 'https://salman-mustapa.my.id';
@@ -924,8 +925,8 @@
             activeViewName = 'home';
             showView('view-home');
             setPageMeta(
-                'Salman Mustapa, S.Kom. — L1 Security Engineer, Linux & Laravel Developer',
-                'Situs resmi Salman Mustapa, S.Kom. — L1 Security Engineer di PT Dikstra Cipta Solusi (SentinelOne & CrowdStrike Falcon), administrasi server Linux, pengembang web PHP Laravel, dan Founder PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com).',
+                'Salman Mustapa, S.Kom. — L1 Security Engineer, Linux, Network & Full-Stack Laravel',
+                'Situs resmi Salman Mustapa, S.Kom. — L1 Security Engineer di PT Dikstra Cipta Solusi (tools XDR SentinelOne & CrowdStrike), terbiasa di Linux, jaringan MikroTik & Cisco, pengembangan full-stack Laravel, dan Founder PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com).',
                 cleanPath
             );
 
@@ -1110,9 +1111,17 @@
         function buildDirectWaUrl(payload) {
             const companyText = payload.company ? ` (${payload.company})` : '';
             const who = payload.name ? `saya ${payload.name}${companyText}` : 'saya pengunjung portofolio Anda';
-            const text = `Halo Mas Salman, ${who}. Saya melihat salman-mustapa.my.id terkait ${payload.category || 'diskusi proyek'}.\n\n`
+            const text = `Halo Mas Salman, ${who}. Saya melihat salman-mustapa.my.id terkait ${payload.category || 'diskusi'}.\n\n`
+                + (payload.message ? `Pesan saya:\n${payload.message}` : 'Saya ingin berdiskusi lebih lanjut.');
+            return `https://wa.me/${PERSONAL_WA_NUMBER}?text=${encodeURIComponent(text)}`;
+        }
+
+        function buildSamrifaWaUrl(payload) {
+            const companyText = payload.company ? ` (${payload.company})` : '';
+            const who = payload.name ? `saya ${payload.name}${companyText}` : 'saya pengunjung portofolio Mas Salman';
+            const text = `Halo Tim SAMRIFA / Mas Salman, ${who}. Saya baru mengajukan proyek lewat salman-mustapa.my.id soal ${payload.category || 'pengajuan proyek'}.\n\n`
                 + (payload.message ? `Kebutuhan saya:\n${payload.message}` : 'Saya ingin berdiskusi lebih lanjut.');
-            return `https://wa.me/${OFFICIAL_WA_NUMBER}?text=${encodeURIComponent(text)}`;
+            return `https://wa.me/${SAMRIFA_WA_NUMBER}?text=${encodeURIComponent(text)}`;
         }
 
         if (directWaBtn) {
@@ -1165,24 +1174,24 @@
                     return;
                 }
 
-                const waUrl = safeUrl(data.fallback_wa_url) || buildDirectWaUrl(payload);
+                const waUrl = safeUrl(data.fallback_wa_url) || buildSamrifaWaUrl(payload);
 
                 if (data.whatsapp_sent) {
                     showFeedback('success', `
-                        <p class="font-semibold">Tersimpan! Pesan balasan sudah terkirim ke WhatsApp +${escapeHtml(phoneCheck.normalized)}.</p>
-                        <p class="text-xs mt-1 opacity-90">Cek chat masuk yang mengutip kebutuhan Anda tadi, atau klik tombol di bawah untuk langsung buka WhatsApp:</p>
+                        <p class="font-semibold">Tersimpan di database! Pesan AI dari SAMRIFA (+62 852-9911-6574) sudah dikirim ke WhatsApp +${escapeHtml(phoneCheck.normalized)}.</p>
+                        <p class="text-xs mt-1 opacity-90">Cek WhatsApp Anda untuk lanjut obrolan proyek, atau buka langsung lewat tombol di bawah:</p>
                         <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-2 rounded-md bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb857]">
-                           Buka Chat WhatsApp &rarr;
+                           Buka Chat WhatsApp SAMRIFA &rarr;
                         </a>
                     `);
                 } else {
                     showFeedback('warning', `
-                        <p class="font-semibold">Permintaan Anda sudah tersimpan rapi di sistem.</p>
-                        <p class="text-xs mt-1 opacity-90">Klik tombol di bawah untuk langsung buka WhatsApp (+62 852-9911-6574) agar AI langsung merespon &amp; mencatat riwayat chat Anda:</p>
+                        <p class="font-semibold">Pengajuan proyek Anda sudah tersimpan rapi di database SAMRIFA Group.</p>
+                        <p class="text-xs mt-1 opacity-90">Klik tombol di bawah untuk langsung lanjut chat di WhatsApp SAMRIFA (+62 852-9911-6574) agar AI langsung merespons:</p>
                         <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-2 rounded-md bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb857]">
-                           Langsung Buka WhatsApp &rarr;
+                           Lanjut ke WhatsApp SAMRIFA &rarr;
                         </a>
                     `);
                 }
@@ -1194,17 +1203,17 @@
                     phoneHint.className = 'text-[11px] mt-1 text-slate-400';
                 }
             } catch (_) {
-                const waUrl = buildDirectWaUrl(payload);
+                const waUrl = buildSamrifaWaUrl(payload);
                 showFeedback('warning', `
-                    <p class="font-semibold">Koneksi sedang sibuk, langsung lanjut lewat WhatsApp saja ya:</p>
+                    <p class="font-semibold">Koneksi sedang sibuk, langsung lanjut lewat WhatsApp SAMRIFA (+62 852-9911-6574) saja ya:</p>
                     <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center gap-1.5 mt-2 px-3.5 py-2 rounded-md bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb857]">
-                       Buka WhatsApp Sekarang &rarr;
+                       Buka WhatsApp SAMRIFA &rarr;
                     </a>
                 `);
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
-                if (submitLabel) submitLabel.textContent = 'Kirim & Chat WhatsApp';
+                if (submitLabel) submitLabel.textContent = 'Kirim Pengajuan Proyek';
             }
         });
 
@@ -1273,19 +1282,19 @@
             } catch (_) {}
         }
 
-        function buildModalWaHref() {
+        function buildPersonalModalWaHref() {
             const lastUser = [...chatHistory].reverse().find(m => m.role === 'user');
             const topicText = lastUser
                 ? lastUser.content.slice(0, 220)
-                : (currentContext ? `saya sedang melihat bagian "${currentContext}" dan ingin berdiskusi.` : 'saya ingin berdiskusi mengenai proyek.');
+                : (currentContext ? `saya sedang melihat bagian "${currentContext}" dan ingin berdiskusi.` : 'saya ingin berdiskusi lebih lanjut.');
             const msg = `Halo Mas Salman, saya melihat portofolio di salman-mustapa.my.id — ${topicText}`;
-            return `https://wa.me/${OFFICIAL_WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+            return `https://wa.me/${PERSONAL_WA_NUMBER}?text=${encodeURIComponent(msg)}`;
         }
 
         function updateRedirectLinks() {
-            const href = buildModalWaHref();
-            if (chooseRedirectLink) chooseRedirectLink.setAttribute('href', href);
-            if (headerRedirect) headerRedirect.setAttribute('href', href);
+            const personalHref = buildPersonalModalWaHref();
+            if (chooseRedirectLink) chooseRedirectLink.setAttribute('href', personalHref);
+            if (headerRedirect) headerRedirect.setAttribute('href', personalHref);
         }
 
         function formatMessageHtml(text) {
@@ -1297,7 +1306,7 @@
 
             const greeting = {
                 role: 'assistant',
-                content: 'Halo! Saya asisten AI di portofolio Mas Salman. Boleh ceritakan kebutuhan Anda — soal keamanan server Linux, pengembangan web Laravel, jaringan MikroTik, atau proyek aplikasi — biar kita obrolin santai dulu di sini.'
+                content: 'Halo! Saya asisten AI di portofolio Mas Salman (terhubung ke SAMRIFA Group). Boleh ceritakan kebutuhan proyek Anda — web full-stack Laravel, server Linux, jaringan MikroTik/Cisco, atau keamanan endpoint — nanti kalau sudah siap bisa langsung simpan nomor WA supaya balasan otomatis masuk dari nomor SAMRIFA (...6574).'
             };
 
             const list = [greeting, ...chatHistory];
@@ -1405,7 +1414,7 @@
             } catch (_) {
                 chatHistory.push({
                     role: 'assistant',
-                    content: 'Koneksi chat sedang agak sibuk sebentar. Anda bisa klik ikon WhatsApp hijau di atas untuk langsung lanjut ke WhatsApp resmi (+62 852-9911-6574) ya.'
+                    content: 'Koneksi chat sedang agak sibuk sebentar. Anda bisa klik ikon WhatsApp hijau di atas untuk direct ke WA pribadi Mas Salman (+62 821-5448-8769) atau kirim lewat form Pengajuan Proyek SAMRIFA ya.'
                 });
                 saveHistory();
             } finally {
@@ -1522,8 +1531,8 @@
                 if (res.ok && data.ok) {
                     if (syncStatus) {
                         syncStatus.textContent = data.whatsapp_sent
-                            ? '✓ Terkirim ke WA +' + phoneCheck.normalized + ' & tersimpan di Leads!'
-                            : '✓ Tersimpan! Klik ikon WA di atas untuk lanjut.';
+                            ? '✓ Tersimpan di DB & pesan AI (...6574) terkirim ke WA +' + phoneCheck.normalized + '!'
+                            : '✓ Tersimpan di DB & Leads! Klik ikon WA di atas untuk lanjut.';
                     }
                     syncForm.reset();
                 } else {

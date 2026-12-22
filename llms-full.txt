@@ -3,18 +3,18 @@ Canonical URL: https://salman-mustapa.my.id/
 Last Updated: 2026-12-22
 
 ## Executive Summary
-Salman Mustapa, S.Kom. is an Indonesian **L1 Security Engineer** at **PT Dikstra Cipta Solusi** (since August 2025, onsite banking client placement), handling daily L1 XDR operations independently for ~100 Windows and Linux production servers across **SentinelOne** and **CrowdStrike Falcon**. Backed by 8+ years of hands-on IT, **Linux server administration (Debian/Ubuntu)**, **MikroTik networking**, and **PHP Laravel web development**, he is also the Founder of **PT SAMRIFA STUDIO TEKNOLOGI** (official PT Perorangan established in February 2026, https://samrifa.com).
+Salman Mustapa, S.Kom. is an Indonesian **L1 Security Engineer** at **PT Dikstra Cipta Solusi** (since August 2025, onsite banking client placement), handling daily endpoint security operations for ~100 Windows and Linux production servers using **SentinelOne** and **CrowdStrike** XDR tools. Backed by 8+ years of hands-on IT experience, he works regularly with **Linux servers (Debian/Ubuntu)**, **MikroTik & Cisco networking**, and **full-stack web development using the Laravel framework**. He is also the Founder of **PT SAMRIFA STUDIO TEKNOLOGI** (official PT Perorangan established in February 2026, https://samrifa.com).
 
 ## Work Experience Timeline
-- **Aug 2025 – Present**: Security Engineer (L1 XDR Support) — PT Dikstra Cipta Solusi (Onsite Banking Sector Client). Daily monitoring, L1 triage, endpoint containment, agent install/upgrade, policy & host firewall management on ~50 SentinelOne + ~50 CrowdStrike Falcon servers.
-- **Feb 2026 – Present**: Founder & Web Developer — PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com). Builds and operates Laravel web applications (NetMon, Catet Aja POS, SakuBio) and custom web projects on Linux VPS.
+- **Aug 2025 – Present**: L1 Security Engineer — PT Dikstra Cipta Solusi (Onsite Banking Sector Client). Daily monitoring, L1 triage, endpoint containment, agent install/upgrade, policy & host firewall management using SentinelOne (~50 servers) and CrowdStrike Falcon (~50 servers).
+- **Feb 2026 – Present**: Founder & Full-Stack Laravel Developer — PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com). Builds and operates full-stack Laravel web applications (NetMon, Catet Aja POS, SakuBio) and custom web projects on Linux VPS.
 - **Mar – Nov 2026**: Software Developer — Backend & Frontend (Contract / Remote) — PT Mesin Kantong Ajaib (Mantiq). Built Express.js + EMQX MQTT backend API for the NETRA Home IoT MVP and internal ERP frontend modules.
 - **Jan 2022 – Dec 2024**: Network & Infrastructure Support — Diskominfo Kabupaten Bone Bolango (MikroTik/TCP-IP, local Linux servers, CCTV, SILET app HAKI 2021).
 - **Jan 2022 – Dec 2024**: IT Support & Internal Web Developer — Dinas Kesehatan Kota Gorontalo.
 - **2019 – 2023**: Computer Lab Assistant — Teknik Informatika, Universitas Negeri Gorontalo.
 
 ## Featured Projects
-- **L1 XDR Operations (SentinelOne & CrowdStrike)** (`https://salman-mustapa.my.id/projek/sentinelone`)
+- **Endpoint Security Operations (SentinelOne & CrowdStrike)** (`https://salman-mustapa.my.id/projek/sentinelone`)
 - **PT SAMRIFA STUDIO TEKNOLOGI & NetMon** (`https://salman-mustapa.my.id/projek/samrifa`)
 - **Guardian SOC & Server Monitor** (`https://salman-mustapa.my.id/projek/server-guardian`, repo: `https://github.com/salman-mustapa/server-guardian-monitor`)
 - **RumahCam / RumahHub / RumahTV** (`https://salman-mustapa.my.id/projek/rumahcam`, `/projek/rumahhub`, `/projek/rumahtv`)
@@ -30,6 +30,7 @@ Salman Mustapa, S.Kom. is an Indonesian **L1 Security Engineer** at **PT Dikstra
 - Website: https://salman-mustapa.my.id/
 - Official Company: https://samrifa.com (PT SAMRIFA STUDIO TEKNOLOGI, est. February 2026)
 - Email: id.salmanmustapa@gmail.com
-- WhatsApp: +62 852-9911-6574
+- Personal WhatsApp (Direct Discussion): +62 821-5448-8769
+- Project Submission WhatsApp (SAMRIFA Group / AI Auto-Reply): +62 852-9911-6574
 - GitHub: https://github.com/salman-mustapa
 - LinkedIn: https://linkedin.com/in/salman-mustapa
