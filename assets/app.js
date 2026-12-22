@@ -2,7 +2,9 @@
     'use strict';
 
     const PORTFOLIO_API_ENDPOINT = 'https://samrifa.com/api/public/portfolio-inquiry';
+    const PORTFOLIO_CHAT_ENDPOINT = 'https://samrifa.com/api/public/portfolio-chat';
     const OFFICIAL_WA_NUMBER = '6285299116574';
+    const WA_ICON_SVG = '<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>';
     const GITHUB_USERNAME = 'salman-mustapa';
     const SITE_ORIGIN = 'https://salman-mustapa.my.id';
     const DATA = window.PORTFOLIO_DATA || {
@@ -531,8 +533,8 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200/80 dark:border-slate-800">
                         <div class="flex items-center gap-3">
-                            <img src="/assets/icon_512.webp" width="38" height="38" alt="Salman Mustapa"
-                                class="w-9 h-9 rounded-md object-cover bg-white border border-slate-300 dark:border-slate-700">
+                            <img src="/assets/salman-icon.webp" width="40" height="40" alt="Salman Mustapa"
+                                class="w-10 h-10 object-contain shrink-0">
                             <div>
                                 <p class="text-xs font-bold text-slate-900 dark:text-slate-100">Salman Mustapa, S.Kom.</p>
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">L1 Security Engineer &amp; Backend Engineer</p>
@@ -565,12 +567,11 @@
 
                         <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
                             <p class="text-xs text-slate-500 dark:text-slate-400">Punya pertanyaan soal arsitektur atau butuh bantuan implementasi serupa?</p>
-                            <a href="https://wa.me/${OFFICIAL_WA_NUMBER}?text=${encodeURIComponent('Halo Mas Salman, saya baru membaca artikel "' + art.title + '" di salman-mustapa.my.id dan ingin berdiskusi.')}"
-                                target="_blank" rel="noopener noreferrer"
-                                class="btn-primary-cta px-4 py-2 text-xs inline-flex items-center gap-1.5">
-                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                            <button type="button" data-open-wa-modal data-wa-context="${escapeHtml('Artikel: ' + art.title)}"
+                                class="btn-primary-cta px-4 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer">
+                                ${WA_ICON_SVG}
                                 <span>Diskusi via WhatsApp</span>
-                            </a>
+                            </button>
                         </div>
                     </article>
 
@@ -730,12 +731,11 @@
                                     <span>Baca Artikel Bedah Arsitektur</span>
                                 </a>
                             ` : ''}
-                            <a href="https://wa.me/${OFFICIAL_WA_NUMBER}?text=${encodeURIComponent('Halo Mas Salman, saya tertarik dengan projek "' + p.title + '" di salman-mustapa.my.id dan ingin berdiskusi.')}"
-                                target="_blank" rel="noopener noreferrer"
-                                class="btn-secondary-cta w-full py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2">
-                                <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-500"></i>
+                            <button type="button" data-open-wa-modal data-wa-context="${escapeHtml('Projek: ' + p.title)}"
+                                class="btn-secondary-cta w-full py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2 cursor-pointer">
+                                <span class="text-[#25D366] inline-flex">${WA_ICON_SVG}</span>
                                 <span>Diskusikan Proyek Serupa (WA)</span>
-                            </a>
+                            </button>
                             <a href="/projek" data-spa-route="/projek"
                                 class="block text-center text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-emerald-400 pt-1">
                                 &larr; Kembali ke semua projek
@@ -872,8 +872,10 @@
                 const repoCount = Number(user.public_repos) || 30;
                 const elRepos = document.getElementById('github-repos');
                 const elHeroRepos = document.getElementById('hero-github-repos');
+                const elCardRepos = document.getElementById('card-github-repos');
                 if (elRepos) elRepos.textContent = String(repoCount);
                 if (elHeroRepos) elHeroRepos.textContent = String(repoCount);
+                if (elCardRepos) elCardRepos.textContent = String(repoCount);
             }
 
             const reposRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`);
@@ -1077,6 +1079,325 @@
     }
 
     // =========================================================================
+    // Interactive WhatsApp FAB Modal (Chooser: Redirect WA OR Live AI Chat)
+    // =========================================================================
+    function initWhatsAppModal() {
+        const fabBtn = document.getElementById('wa-fab-btn');
+        const fabIconOpen = document.getElementById('wa-fab-icon-open');
+        const fabIconClose = document.getElementById('wa-fab-icon-close');
+        const modal = document.getElementById('wa-chat-modal');
+        const backdrop = document.getElementById('wa-modal-backdrop');
+        const closeBtn = document.getElementById('wa-modal-close');
+        const backBtn = document.getElementById('wa-modal-back');
+        const headerRedirect = document.getElementById('wa-header-redirect');
+        const chooserView = document.getElementById('wa-mode-chooser');
+        const aiView = document.getElementById('wa-mode-ai');
+        const chooseAiBtn = document.getElementById('wa-choose-ai');
+        const chooseRedirectLink = document.getElementById('wa-choose-redirect');
+        const messagesEl = document.getElementById('wa-chat-messages');
+        const typingEl = document.getElementById('wa-chat-typing');
+        const chatForm = document.getElementById('wa-chat-form');
+        const chatInput = document.getElementById('wa-chat-input');
+        const chatSendBtn = document.getElementById('wa-chat-send');
+        const subtitleEl = document.getElementById('wa-modal-subtitle');
+        const syncToggleBtn = document.getElementById('wa-toggle-sync-box');
+        const syncForm = document.getElementById('wa-sync-form');
+        const syncName = document.getElementById('wa-sync-name');
+        const syncPhone = document.getElementById('wa-sync-phone');
+        const syncStatus = document.getElementById('wa-sync-status');
+        const syncSubmit = document.getElementById('wa-sync-submit');
+
+        if (!fabBtn || !modal) return;
+
+        const STORAGE_KEY = 'salman_wa_ai_chat_v1';
+        let isOpen = false;
+        let currentMode = 'chooser';
+        let currentContext = '';
+        let isSending = false;
+        let chatHistory = [];
+
+        try {
+            const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
+            if (Array.isArray(saved)) {
+                chatHistory = saved
+                    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+                    .slice(-12);
+            }
+        } catch (_) {
+            chatHistory = [];
+        }
+
+        function saveHistory() {
+            try {
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory.slice(-12)));
+            } catch (_) {}
+        }
+
+        function buildModalWaHref() {
+            const lastUser = [...chatHistory].reverse().find(m => m.role === 'user');
+            const topicText = lastUser
+                ? lastUser.content.slice(0, 220)
+                : (currentContext ? `saya sedang melihat bagian "${currentContext}" dan ingin berdiskusi.` : 'saya ingin berdiskusi mengenai proyek.');
+            const msg = `Halo Mas Salman, saya melihat portofolio di salman-mustapa.my.id — ${topicText}`;
+            return `https://wa.me/${OFFICIAL_WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function updateRedirectLinks() {
+            const href = buildModalWaHref();
+            if (chooseRedirectLink) chooseRedirectLink.setAttribute('href', href);
+            if (headerRedirect) headerRedirect.setAttribute('href', href);
+        }
+
+        function formatMessageHtml(text) {
+            return escapeHtml(text).replace(/\n/g, '<br>');
+        }
+
+        function renderChatMessages() {
+            if (!messagesEl) return;
+
+            const greeting = {
+                role: 'assistant',
+                content: 'Halo! Saya asisten AI di portofolio Mas Salman. Boleh ceritakan kebutuhan Anda — soal keamanan server/SOC, backend API, IoT MQTT, atau pembuatan sistem web — biar kita petakan bareng dengan santai.'
+            };
+
+            const list = [greeting, ...chatHistory];
+            messagesEl.innerHTML = list.map((msg) => {
+                const isUser = msg.role === 'user';
+                return `
+                    <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+                        <div class="max-w-[86%] rounded-lg px-3 py-2 text-xs sm:text-[13px] leading-relaxed shadow-xs ${
+                            isUser
+                                ? 'bg-[#075E54] dark:bg-emerald-700 text-white rounded-br-none'
+                                : 'bg-white dark:bg-[#171c26] text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-800 rounded-bl-none'
+                        }">
+                            ${formatMessageHtml(msg.content)}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+            updateRedirectLinks();
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            const isAi = mode === 'ai';
+            if (chooserView) chooserView.classList.toggle('hidden', isAi);
+            if (aiView) aiView.classList.toggle('hidden', !isAi);
+            if (backBtn) {
+                backBtn.classList.toggle('hidden', !isAi);
+                backBtn.classList.toggle('flex', isAi);
+            }
+            if (headerRedirect) {
+                headerRedirect.classList.toggle('hidden', !isAi);
+                headerRedirect.classList.toggle('inline-flex', isAi);
+            }
+            if (subtitleEl) {
+                subtitleEl.textContent = isAi
+                    ? 'Live Chat AI · Terhubung ke SAMRIFA'
+                    : 'AI & Tim SAMRIFA Siap Merespons';
+            }
+            if (isAi) {
+                renderChatMessages();
+                setTimeout(() => chatInput?.focus(), 80);
+            }
+            updateRedirectLinks();
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        function openModal(options) {
+            const opts = Object.assign({ mode: 'chooser', context: '' }, options);
+            if (opts.context) currentContext = String(opts.context).slice(0, 160);
+            isOpen = true;
+            modal.classList.add('is-open');
+            backdrop?.classList.remove('hidden');
+            fabBtn.setAttribute('aria-expanded', 'true');
+            fabIconOpen?.classList.add('hidden');
+            fabIconClose?.classList.remove('hidden');
+            setMode(opts.mode);
+        }
+
+        function closeModal() {
+            isOpen = false;
+            modal.classList.remove('is-open');
+            backdrop?.classList.add('hidden');
+            fabBtn.setAttribute('aria-expanded', 'false');
+            fabIconOpen?.classList.remove('hidden');
+            fabIconClose?.classList.add('hidden');
+        }
+
+        async function sendAiMessage(text) {
+            const clean = String(text || '').trim();
+            if (!clean || isSending) return;
+
+            isSending = true;
+            chatHistory.push({ role: 'user', content: clean.slice(0, 1000) });
+            saveHistory();
+            renderChatMessages();
+
+            if (chatInput) {
+                chatInput.value = '';
+                chatInput.style.height = 'auto';
+            }
+            if (chatSendBtn) chatSendBtn.disabled = true;
+            typingEl?.classList.remove('hidden');
+            if (messagesEl) messagesEl.scrollTop = messagesEl.scrollHeight;
+
+            try {
+                const res = await fetch(PORTFOLIO_CHAT_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        messages: chatHistory.slice(-10),
+                        context: currentContext || document.title,
+                    }),
+                });
+                const data = await res.json().catch(() => ({}));
+                const reply = (data && typeof data.reply === 'string' && data.reply.trim())
+                    ? data.reply.trim()
+                    : 'Pesan Anda sudah saya terima! Untuk diskusi lebih cepat soal teknis dan estimasi, boleh klik ikon WhatsApp hijau di pojok kanan atas jendela ini ya.';
+                chatHistory.push({ role: 'assistant', content: reply });
+                saveHistory();
+            } catch (_) {
+                chatHistory.push({
+                    role: 'assistant',
+                    content: 'Koneksi chat sedang agak sibuk sebentar. Anda bisa klik ikon WhatsApp hijau di atas untuk langsung lanjut ke WhatsApp resmi (+62 852-9911-6574) ya.'
+                });
+                saveHistory();
+            } finally {
+                isSending = false;
+                typingEl?.classList.add('hidden');
+                if (chatSendBtn) chatSendBtn.disabled = false;
+                renderChatMessages();
+                chatInput?.focus();
+            }
+        }
+
+        // Toggle FAB
+        fabBtn.addEventListener('click', () => {
+            if (isOpen) {
+                closeModal();
+            } else {
+                openModal({ mode: 'chooser' });
+            }
+        });
+
+        closeBtn?.addEventListener('click', closeModal);
+        backdrop?.addEventListener('click', closeModal);
+        backBtn?.addEventListener('click', () => setMode('chooser'));
+        chooseAiBtn?.addEventListener('click', () => setMode('ai'));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isOpen) closeModal();
+        });
+
+        // Delegate clicks on ANY [data-open-wa-modal] trigger across all SPA views
+        document.addEventListener('click', (event) => {
+            const trigger = event.target.closest('[data-open-wa-modal]');
+            if (!trigger) return;
+            event.preventDefault();
+            const ctx = trigger.getAttribute('data-wa-context') || '';
+            openModal({ mode: 'chooser', context: ctx });
+        });
+
+        // Quick topic chips jump straight into AI Chat
+        modal.querySelectorAll('[data-wa-quick]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                const prompt = chip.getAttribute('data-wa-quick') || '';
+                setMode('ai');
+                if (prompt) sendAiMessage(prompt);
+            });
+        });
+
+        // Composer submit & Enter-to-send
+        chatForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            sendAiMessage(chatInput?.value || '');
+        });
+
+        chatInput?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendAiMessage(chatInput.value);
+            }
+        });
+
+        chatInput?.addEventListener('input', () => {
+            chatInput.style.height = 'auto';
+            chatInput.style.height = Math.min(chatInput.scrollHeight, 96) + 'px';
+        });
+
+        // Optional Save & Sync Conversation to WhatsApp + Leads CRM
+        syncToggleBtn?.addEventListener('click', () => {
+            syncForm?.classList.toggle('hidden');
+            if (syncForm && !syncForm.classList.contains('hidden')) {
+                syncName?.focus();
+            }
+        });
+
+        syncForm?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nameVal = (syncName?.value || '').trim();
+            const phoneCheck = normalizeAndValidatePhone(syncPhone?.value || '');
+
+            if (nameVal.length < 2) {
+                if (syncStatus) syncStatus.textContent = 'Isi nama Anda minimal 2 huruf.';
+                syncName?.focus();
+                return;
+            }
+            if (!phoneCheck.valid) {
+                if (syncStatus) syncStatus.textContent = phoneCheck.reason;
+                syncPhone?.focus();
+                return;
+            }
+
+            const userSummary = chatHistory
+                .filter(m => m.role === 'user')
+                .map(m => m.content)
+                .join(' | ')
+                .slice(0, 1200) || ('Ingin diskusi proyek dari ' + (currentContext || 'Live Chat Portofolio'));
+
+            if (syncSubmit) syncSubmit.disabled = true;
+            if (syncStatus) syncStatus.textContent = 'Menyimpan & mengirim ke WhatsApp...';
+
+            try {
+                const res = await fetch(PORTFOLIO_API_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: nameVal,
+                        phone: phoneCheck.normalized,
+                        category: 'Live Chat Portofolio & Diskusi Proyek',
+                        message: userSummary.length >= 8 ? userSummary : 'Halo, saya ingin lanjut diskusi dari Live Chat salman-mustapa.my.id.',
+                    }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.ok) {
+                    if (syncStatus) {
+                        syncStatus.textContent = data.whatsapp_sent
+                            ? '✓ Terkirim ke WA +' + phoneCheck.normalized + ' & tersimpan di Leads!'
+                            : '✓ Tersimpan! Klik ikon WA di atas untuk lanjut.';
+                    }
+                    syncForm.reset();
+                } else {
+                    if (syncStatus) syncStatus.textContent = data.message || 'Gagal menyambungkan WA.';
+                }
+            } catch (_) {
+                if (syncStatus) syncStatus.textContent = 'Koneksi sibuk, klik ikon WA hijau di atas ya.';
+            } finally {
+                if (syncSubmit) syncSubmit.disabled = false;
+            }
+        });
+    }
+
+    // =========================================================================
     // Boot Application
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
@@ -1090,6 +1411,7 @@
         renderProjects('all');
         renderHomeArticlesPreview();
         initInquiryForm();
+        initWhatsAppModal();
         fetchGitHubStats();
 
         // Project tabs

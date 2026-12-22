@@ -31,11 +31,11 @@
     <meta name="theme-color" content="#090b0f" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
 
-    <link rel="icon" href="/assets/icon_512.webp" type="image/webp">
-    <link rel="apple-touch-icon" href="/assets/icon_512.png">
+    <link rel="icon" href="/assets/salman-icon.webp" type="image/webp">
+    <link rel="apple-touch-icon" href="/assets/salman-icon.png">
 
     <!-- Preload & Preconnect -->
-    <link rel="preload" as="image" href="/assets/icon_512.webp" type="image/webp">
+    <link rel="preload" as="image" href="/assets/salman-icon.webp" type="image/webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://ghchart.rshah.org">
@@ -208,7 +208,7 @@
         }
     </script>
 
-    <link rel="stylesheet" href="/assets/main.css?v=20261222e">
+    <link rel="stylesheet" href="/assets/main.css?v=20261222f">
 </head>
 
 <body class="antialiased selection:bg-emerald-600 selection:text-white">
@@ -219,9 +219,9 @@
     <!-- PERSISTENT SPA NAVBAR (Never reloads across Home, Projek Detail, and Blog Artikel) -->
     <header id="site-header" class="fixed top-0 inset-x-0 z-50 nav-glass">
         <div class="site-container h-16 flex items-center justify-between gap-4">
-            <a href="/" data-spa-route="/" class="flex items-center gap-2.5 min-w-0 shrink-0">
-                <img src="/assets/icon_512.webp" width="32" height="32" alt="Salman Mustapa"
-                    class="w-8 h-8 rounded-md object-cover bg-white border border-slate-300 dark:border-slate-700 shrink-0">
+            <a href="/" data-spa-route="/" class="flex items-center gap-2.5 min-w-0 shrink-0 group">
+                <img src="/assets/salman-icon.webp" width="36" height="36" alt="Salman Mustapa"
+                    class="w-9 h-9 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105">
                 <span class="font-bold text-sm sm:text-base tracking-tight truncate">
                     Salman Mustapa<span class="text-emerald-500">.</span>
                 </span>
@@ -242,12 +242,11 @@
                     <i data-lucide="moon" class="w-4 h-4 dark:hidden text-slate-700"></i>
                     <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
                 </button>
-                <a href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20profil%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi."
-                    target="_blank" rel="noopener noreferrer"
-                    class="btn-primary-cta px-3.5 sm:px-4 py-2 text-xs sm:text-sm whitespace-nowrap inline-flex items-center gap-1.5">
-                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <button type="button" data-open-wa-modal data-wa-context="Navbar Chat WhatsApp"
+                    class="btn-primary-cta px-3.5 sm:px-4 py-2 text-xs sm:text-sm whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
                     <span>Chat WhatsApp</span>
-                </a>
+                </button>
             </div>
         </div>
     </header>
@@ -281,12 +280,12 @@
          SPA VIEW 1: HOME (Hero + Profil + Keahlian + Projek + GitHub + Artikel + Kontak)
          ======================================================================= -->
     <div id="view-home" class="spa-view">
-        <!-- HERO SECTION (Consistent 80% Desktop Width, Clean Photo Only — Zero Card Wrapper!) -->
+        <!-- HERO SECTION (Consistent 80% Desktop Width + Hero Dossier Card with Clean Cutout Portrait) -->
         <div class="hero-backdrop border-b border-slate-200/80 dark:border-slate-800/80">
             <section id="hero" class="site-container pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
                 <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                     <!-- Hero Left -->
-                    <div class="lg:col-span-7 xl:col-span-8 space-y-6 min-w-0">
+                    <div class="lg:col-span-7 space-y-6 min-w-0">
                         <div class="hero-enter border-l-2 border-emerald-500 pl-3.5">
                             <p class="font-mono text-xs sm:text-[13px] font-medium text-emerald-700 dark:text-emerald-400">
                                 L1 Security Engineer &middot; Backend &amp; IoT &middot; Gorontalo, Indonesia
@@ -308,12 +307,11 @@
                         <!-- Clean, Balanced Responsive Hero Buttons (Desktop 1-Row / Mobile Clean Grid) -->
                         <div class="hero-enter hero-enter-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                             <div class="grid grid-cols-1 sm:inline-flex gap-3">
-                                <a href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20profil%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi%20mengenai%20proyek."
-                                    target="_blank" rel="noopener noreferrer"
-                                    class="btn-primary-cta px-5 py-3 text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap">
-                                    <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                                <button type="button" data-open-wa-modal data-wa-context="Hero Diskusi Proyek"
+                                    class="btn-primary-cta px-5 py-3 text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
+                                    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
                                     <span>Diskusi via WhatsApp</span>
-                                </a>
+                                </button>
                                 <a href="/projek" data-spa-route="/projek"
                                     class="btn-secondary-cta px-5 py-3 text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap">
                                     <span>Lihat Karya Pilihan</span>
@@ -346,19 +344,77 @@
                                 <dd class="font-bold text-base sm:text-xl text-emerald-700 dark:text-emerald-400 mt-0.5 whitespace-nowrap"><span id="hero-github-repos">30</span>+ Publik</dd>
                             </div>
                             <div class="border-l border-slate-200 dark:border-slate-800 pl-4 sm:pl-6">
-                                <dt class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Perusahaan Resmi</dt>
-                                <dd class="font-bold text-base sm:text-xl text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">
-                                    <a href="https://samrifa.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">samrifa.com</a>
-                                </dd>
+                                <dt class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Fokus Utama</dt>
+                                <dd class="font-bold text-base sm:text-xl text-slate-900 dark:text-white mt-0.5 whitespace-nowrap">SOC &amp; Backend</dd>
                             </div>
                         </dl>
                     </div>
 
-                    <!-- Hero Right: Standalone Clean Portrait Photo ONLY (No Card Box Wrapper!) -->
-                    <div class="lg:col-span-5 xl:col-span-4 flex justify-center lg:justify-end hero-enter hero-enter-2">
-                        <img src="/assets/icon_512.webp" width="380" height="380" fetchpriority="high"
-                            alt="Salman Mustapa, S.Kom. — L1 Security Engineer & Backend Engineer"
-                            class="hero-photo w-64 sm:w-80 lg:w-full max-w-[380px] aspect-square object-contain bg-white">
+                    <!-- Hero Right: Full-Proportion Dossier Card (Clean Cutout Portrait Inside Card + Hak Cipta, Repo, Fokus) -->
+                    <div class="lg:col-span-5 hero-enter hero-enter-2">
+                        <div class="portrait-frame w-full max-w-[440px] mx-auto lg:ml-auto lg:mr-0">
+                            <!-- Clean Cutout Portrait Stage (No White Inner Box!) -->
+                            <div class="portrait-stage px-5 pt-6 pb-2 border-b border-slate-200/80 dark:border-slate-800 flex justify-center">
+                                <img src="/assets/salman-icon.webp" width="320" height="320" fetchpriority="high"
+                                    alt="Salman Mustapa, S.Kom. — L1 Security Engineer & Backend Engineer"
+                                    class="portrait-cutout w-56 h-56 sm:w-64 sm:h-64 object-contain">
+                            </div>
+
+                            <!-- Identity Strip -->
+                            <div class="px-5 pt-4 pb-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <p class="text-slate-900 dark:text-white font-bold text-base sm:text-lg leading-tight truncate">Salman Mustapa, S.Kom.</p>
+                                    <p class="text-emerald-700 dark:text-emerald-400 font-mono text-xs mt-0.5">L1 Security Engineer &amp; Backend Architect</p>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-semibold shrink-0">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Aktif
+                                </span>
+                            </div>
+
+                            <!-- Key Dossier Stats (Hak Cipta, Repo, Fokus) -->
+                            <div class="grid grid-cols-3 divide-x divide-slate-200/80 dark:divide-slate-800 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0d1118]/80 text-center">
+                                <div class="px-2.5 py-3">
+                                    <p class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Hak Cipta</p>
+                                    <p class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white mt-0.5">3 HAKI RI</p>
+                                </div>
+                                <div class="px-2.5 py-3">
+                                    <p class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Repo</p>
+                                    <p class="font-bold text-xs sm:text-sm text-emerald-700 dark:text-emerald-400 mt-0.5"><span id="card-github-repos">30</span>+ Publik</p>
+                                </div>
+                                <div class="px-2.5 py-3">
+                                    <p class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Fokus</p>
+                                    <p class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white mt-0.5">SOC &amp; API</p>
+                                </div>
+                            </div>
+
+                            <!-- Technical & Official Links Grid -->
+                            <div class="p-5 grid grid-cols-2 gap-4 text-xs">
+                                <div>
+                                    <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Security Stack</p>
+                                    <p class="font-semibold text-slate-900 dark:text-slate-100 mt-0.5">SentinelOne XDR &middot; SOC</p>
+                                </div>
+                                <div>
+                                    <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Engineering Stack</p>
+                                    <p class="font-semibold text-slate-900 dark:text-slate-100 mt-0.5">Express &middot; Laravel &middot; MQTT</p>
+                                </div>
+                                <div>
+                                    <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Perusahaan Resmi</p>
+                                    <a href="https://samrifa.com" target="_blank" rel="noopener noreferrer"
+                                        class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline mt-0.5 inline-flex items-center gap-1">
+                                        samrifa.com <i data-lucide="external-link" class="w-3 h-3"></i>
+                                    </a>
+                                </div>
+                                <div>
+                                    <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400">WhatsApp Diskusi</p>
+                                    <button type="button" data-open-wa-modal data-wa-context="Hero Card WhatsApp"
+                                        class="font-mono font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-500 mt-0.5 inline-flex items-center gap-1 cursor-pointer">
+                                        <svg class="w-3.5 h-3.5 fill-current text-[#25D366] shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                                        <span>+62 852-9911-6574</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -386,16 +442,16 @@
                         </div>
 
                         <div class="grid sm:grid-cols-2 gap-4">
-                            <a href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20profil%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi."
-                                target="_blank" rel="noopener noreferrer" class="surface-card surface-card-interactive p-4 flex items-center gap-3.5">
-                                <div class="w-9 h-9 rounded-md bg-emerald-500/12 text-emerald-500 flex items-center justify-center shrink-0">
-                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                            <button type="button" data-open-wa-modal data-wa-context="Profil WhatsApp Diskusi"
+                                class="surface-card surface-card-interactive p-4 flex items-center gap-3.5 text-left cursor-pointer">
+                                <div class="w-9 h-9 rounded-md bg-[#25D366]/15 text-[#25D366] flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
                                 </div>
                                 <div class="min-w-0">
                                     <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">WhatsApp Diskusi</p>
                                     <p class="text-sm font-bold font-mono text-emerald-700 dark:text-emerald-400">+62 852-9911-6574</p>
                                 </div>
-                            </a>
+                            </button>
 
                             <a href="mailto:id.salmanmustapa@gmail.com" class="surface-card surface-card-interactive p-4 flex items-center gap-3.5">
                                 <div class="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
@@ -655,20 +711,19 @@
                         </div>
 
                         <div class="space-y-3">
-                            <a href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20portofolio%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi."
-                                target="_blank" rel="noopener noreferrer"
-                                class="surface-card surface-card-interactive p-4 flex items-center justify-between gap-3.5">
+                            <button type="button" data-open-wa-modal data-wa-context="Kontak WhatsApp Langsung"
+                                class="w-full surface-card surface-card-interactive p-4 flex items-center justify-between gap-3.5 text-left cursor-pointer">
                                 <div class="flex items-center gap-3.5 min-w-0">
-                                    <div class="w-10 h-10 rounded-md bg-emerald-500/12 text-emerald-500 flex items-center justify-center shrink-0">
-                                        <i data-lucide="phone" class="w-4 h-4"></i>
+                                    <div class="w-10 h-10 rounded-md bg-[#25D366]/15 text-[#25D366] flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
                                     </div>
                                     <div class="min-w-0">
-                                        <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">WhatsApp Langsung (Respon Cepat)</p>
+                                        <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">WhatsApp &amp; Live Chat AI</p>
                                         <p class="text-sm font-bold font-mono text-emerald-700 dark:text-emerald-400">+62 852-9911-6574</p>
                                     </div>
                                 </div>
                                 <i data-lucide="arrow-up-right" class="w-4 h-4 text-emerald-500 shrink-0"></i>
-                            </a>
+                            </button>
 
                             <a href="mailto:id.salmanmustapa@gmail.com"
                                 class="surface-card surface-card-interactive p-4 flex items-center justify-between gap-3.5">
@@ -777,8 +832,8 @@
                                     <span id="btn-submit-label">Kirim &amp; Chat WhatsApp</span>
                                 </button>
                                 <button id="btn-direct-wa" type="button"
-                                    class="btn-secondary-cta px-4 py-2.5 text-sm inline-flex items-center gap-2">
-                                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-500"></i>
+                                    class="btn-secondary-cta px-4 py-2.5 text-sm inline-flex items-center gap-2 cursor-pointer">
+                                    <svg class="w-4 h-4 fill-current text-[#25D366] shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
                                     <span>Langsung Buka WA</span>
                                 </button>
                                 <button id="btn-send-email" type="button"
@@ -847,7 +902,7 @@
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-200/80 dark:border-slate-800/80">
                 <div class="sm:col-span-2 space-y-3">
                     <div class="flex items-center gap-2.5">
-                        <img src="/assets/icon_512.webp" width="28" height="28" alt="Salman Mustapa" class="w-7 h-7 rounded-md bg-white border border-slate-300 dark:border-slate-700">
+                        <img src="/assets/salman-icon.webp" width="32" height="32" alt="Salman Mustapa" class="w-8 h-8 object-contain shrink-0">
                         <span class="font-bold text-base">Salman Mustapa, S.Kom<span class="text-emerald-500">.</span></span>
                     </div>
                     <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
@@ -885,26 +940,163 @@
         </div>
     </footer>
 
-    <!-- Floating WhatsApp FAB (Direct Open Chat -> AI Auto-Reply + Saved History) -->
-    <a href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20portofolio%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi."
-        target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Langsung"
-        class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 wa-fab group">
-        <div class="flex items-center gap-2">
-            <span class="hidden sm:inline-block bg-white dark:bg-[#11151d] text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-md text-xs font-semibold shadow-md opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap">
-                Chat WhatsApp Langsung
-            </span>
-            <div class="w-12 h-12 bg-[#25D366] hover:bg-[#1fb857] text-white rounded-md flex items-center justify-center shadow-lg shadow-emerald-500/25">
-                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-                </svg>
+    <!-- Interactive WhatsApp Modal Backdrop (Mobile / Focus) -->
+    <div id="wa-modal-backdrop" class="hidden fixed inset-0 z-[60] bg-slate-950/50 backdrop-blur-[2px] md:bg-transparent md:backdrop-blur-none" aria-hidden="true"></div>
+
+    <!-- Interactive WhatsApp FAB Modal (Choice: Redirect to WhatsApp OR Live AI Chat Directly Here) -->
+    <div id="wa-chat-modal" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title"
+        class="wa-modal-panel fixed bottom-20 right-3 left-3 sm:left-auto sm:right-5 md:bottom-22 md:right-6 z-[65] sm:w-[395px] max-h-[82vh] flex flex-col rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#11151d] shadow-2xl overflow-hidden">
+
+        <!-- Modal Header -->
+        <div class="px-4 py-3 bg-[#075E54] dark:bg-[#0b3d35] text-white flex items-center justify-between gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button id="wa-modal-back" type="button" class="hidden w-7 h-7 rounded-md bg-white/10 hover:bg-white/20 items-center justify-center shrink-0 transition-colors cursor-pointer" aria-label="Kembali ke pilihan">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                </button>
+                <div class="relative shrink-0">
+                    <img src="/assets/salman-icon.webp" width="36" height="36" alt="Salman Mustapa" class="w-9 h-9 object-contain">
+                    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#25D366] ring-2 ring-[#075E54] dark:ring-[#0b3d35]"></span>
+                </div>
+                <div class="min-w-0">
+                    <h3 id="wa-modal-title" class="font-bold text-sm leading-tight truncate">Salman Mustapa &middot; WhatsApp</h3>
+                    <p id="wa-modal-subtitle" class="text-[11px] text-emerald-100/90 truncate">AI &amp; Tim SAMRIFA Siap Merespons</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <a id="wa-header-redirect" href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20profil%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi."
+                    target="_blank" rel="noopener noreferrer" title="Lanjut di Aplikasi WhatsApp"
+                    class="hidden w-8 h-8 rounded-md bg-[#25D366] hover:bg-[#1fb857] text-white items-center justify-center transition-colors">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                </a>
+                <button id="wa-modal-close" type="button" class="w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup modal WhatsApp">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
             </div>
         </div>
-    </a>
+
+        <!-- SCREEN 1: Chooser (Redirect ke WhatsApp OR Open Live AI Chat Directly Here) -->
+        <div id="wa-mode-chooser" class="p-4 sm:p-5 space-y-4 overflow-y-auto">
+            <div class="rounded-lg bg-slate-100 dark:bg-[#171c26] border border-slate-200/80 dark:border-slate-800 p-3.5 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 leading-relaxed">
+                Halo! Mau diskusi santai soal keamanan server, backend API, IoT/MQTT, atau proyek web custom? Pilih jalur chat yang paling nyaman buat Anda:
+            </div>
+
+            <div class="space-y-2.5">
+                <!-- Option 1: Live AI Chat Modal -->
+                <button id="wa-choose-ai" type="button"
+                    class="w-full text-left p-3.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/15 transition-all flex items-start gap-3 cursor-pointer group">
+                    <div class="w-10 h-10 rounded-md bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="font-bold text-sm text-slate-900 dark:text-white">Chat Langsung dengan AI di Sini</p>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-500 shrink-0 transition-transform group-hover:translate-x-0.5"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 leading-snug">
+                            Tanya langsung di jendela ini — dijawab AI 24/7 dan bisa disambungkan ke WhatsApp Anda kapan saja.
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Option 2: Redirect Directly to Official WhatsApp App -->
+                <a id="wa-choose-redirect"
+                    href="https://wa.me/6285299116574?text=Halo%20Mas%20Salman%2C%20saya%20melihat%20profil%20di%20salman-mustapa.my.id%20dan%20ingin%20berdiskusi."
+                    target="_blank" rel="noopener noreferrer"
+                    class="w-full text-left p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0d1118] hover:border-[#25D366]/60 transition-all flex items-start gap-3 group">
+                    <div class="w-10 h-10 rounded-md bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="font-bold text-sm text-slate-900 dark:text-white">Lanjut ke Aplikasi WhatsApp</p>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#25D366] shrink-0"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">
+                            Langsung buka WhatsApp <span class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">+62 852-9911-6574</span> (otomatis dibalas AI &amp; tersimpan di riwayat chat WA).
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Quick Topic Starters -->
+            <div class="pt-1 space-y-2">
+                <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Atau langsung mulai dari topik:</p>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-wa-quick="Halo, saya ingin konsultasi soal keamanan server Linux / SOC dan hardening VPS." class="px-2.5 py-1.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-600 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">Security / SOC</button>
+                    <button type="button" data-wa-quick="Halo, saya mau diskusi pembuatan backend API atau aplikasi web custom." class="px-2.5 py-1.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-600 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">Backend &amp; Web Custom</button>
+                    <button type="button" data-wa-quick="Halo, saya tertarik dengan sistem IoT MQTT / EMQX atau RumahHub." class="px-2.5 py-1.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-600 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">IoT / MQTT</button>
+                    <button type="button" data-wa-quick="Halo, saya ingin tanya estimasi waktu dan biaya pembuatan website bisnis." class="px-2.5 py-1.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 hover:text-emerald-600 dark:hover:text-emerald-400 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">Estimasi Proyek</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: Live AI Chat Modal (Connected to SAMRIFA 9Router AI + Save to WhatsApp) -->
+        <div id="wa-mode-ai" class="hidden flex-1 flex flex-col min-h-0">
+            <!-- Quick Sync to WhatsApp Bar -->
+            <div class="px-3.5 py-2 bg-slate-50 dark:bg-[#0d1118] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <span class="text-[11px] text-slate-600 dark:text-slate-400 truncate">Ingin balasan &amp; ringkasan masuk ke WA Anda?</span>
+                <button id="wa-toggle-sync-box" type="button"
+                    class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:underline whitespace-nowrap cursor-pointer">
+                    Sambungkan WA
+                </button>
+            </div>
+
+            <!-- Collapsible Save-to-WhatsApp Mini Form -->
+            <form id="wa-sync-form" class="hidden px-3.5 py-3 bg-emerald-500/8 border-b border-emerald-500/25 space-y-2 shrink-0" novalidate>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="wa-sync-name" placeholder="Nama Anda" required class="form-field px-2.5 py-1.5 text-xs">
+                    <input type="tel" id="wa-sync-phone" placeholder="WA: 08xx..." required inputmode="tel" class="form-field px-2.5 py-1.5 text-xs font-mono">
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <span id="wa-sync-status" class="text-[11px] text-slate-600 dark:text-slate-300">Tersimpan ke Leads &amp; dibalas ke WA.</span>
+                    <button id="wa-sync-submit" type="submit" class="px-3 py-1.5 rounded-md bg-[#25D366] hover:bg-[#1fb857] text-white text-[11px] font-bold whitespace-nowrap cursor-pointer">
+                        Kirim ke WA
+                    </button>
+                </div>
+            </form>
+
+            <!-- Scrollable Chat Messages -->
+            <div id="wa-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 bg-slate-50/70 dark:bg-[#0a0d13] min-h-[240px] max-h-[44vh]"></div>
+
+            <!-- Typing Indicator -->
+            <div id="wa-chat-typing" class="hidden px-4 py-1.5 bg-slate-50/70 dark:bg-[#0a0d13] text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-2 shrink-0">
+                <span class="inline-flex items-center gap-1"><span class="wa-typing-dot"></span><span class="wa-typing-dot"></span><span class="wa-typing-dot"></span></span>
+                <span>Asisten AI sedang mengetik...</span>
+            </div>
+
+            <!-- Message Composer -->
+            <form id="wa-chat-form" class="p-2.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11151d] flex items-end gap-2 shrink-0">
+                <label for="wa-chat-input" class="sr-only">Tulis pesan</label>
+                <textarea id="wa-chat-input" rows="1" placeholder="Tulis pertanyaan atau kebutuhan Anda..."
+                    class="form-field flex-1 px-3 py-2 text-xs sm:text-[13px] resize-none max-h-24 leading-snug"></textarea>
+                <button id="wa-chat-send" type="submit" aria-label="Kirim pesan"
+                    class="w-9 h-9 rounded-md bg-[#25D366] hover:bg-[#1fb857] text-white flex items-center justify-center shrink-0 transition-colors disabled:opacity-50 cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Official WhatsApp FAB (Opens Choice Modal: Redirect WA or Live AI Chat) -->
+    <button id="wa-fab-btn" type="button" aria-label="Buka Chat WhatsApp & AI" aria-expanded="false" aria-controls="wa-chat-modal"
+        class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 wa-fab group cursor-pointer">
+        <div class="flex items-center gap-2">
+            <span class="hidden sm:inline-block bg-white dark:bg-[#11151d] text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-md text-xs font-semibold shadow-md opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap">
+                Chat WhatsApp / AI
+            </span>
+            <div class="relative w-12 h-12 bg-[#25D366] hover:bg-[#1fb857] text-white rounded-md flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                <svg id="wa-fab-icon-open" class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                </svg>
+                <i id="wa-fab-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+            </div>
+        </div>
+    </button>
 
     <!-- Icons + Modular Data + Secure SPA App -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="/assets/data.js?v=20261222e"></script>
-    <script src="/assets/app.js?v=20261222e"></script>
+    <script src="/assets/data.js?v=20261222f"></script>
+    <script src="/assets/app.js?v=20261222f"></script>
 </body>
 
 </html>
