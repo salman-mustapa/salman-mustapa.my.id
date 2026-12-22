@@ -8,7 +8,7 @@ Situs portofolio resmi **Salman Mustapa, S.Kom.** — **L1 Security Engineer**, 
 ## Ringkasan Fitur
 
 - **Profil, Karir, HAKI RI & Karya Pilihan**: Menampilkan peran L1 Security Engineer, 3 Hak Cipta HAKI Kemenkumham RI, serta proyek publik (*Server Guardian Monitor*, *RumahHub*, *RumahCam*, *RumahTV*, *NetraHome*, *SentinelOne XDR*, dll.).
-- **Formulir Proyek Terintegrasi Database, Leads CRM & WhatsApp AI**: Permintaan proyek dari `#kontak` otomatis tersimpan ke database, masuk ke `leads.samrifa.com`, dan memicu balasan WhatsApp otomatis melalui device GoWA personal terpisah (`salman_personal`) yang terhubung ke AI.
+- **Formulir Proyek Terintegrasi Database, Leads CRM & WhatsApp AI**: Permintaan proyek dari `#kontak` otomatis tersimpan ke database, masuk ke `leads.samrifa.com`, dan memicu balasan WhatsApp otomatis melalui nomor WhatsApp resmi PT SAMRIFA STUDIO TEKNOLOGI yang terhubung dengan AI 9Router hingga deal.
 - **SEO, GEO & AI Discovery**: Dilengkapi Schema.org JSON-LD `@graph`, Open Graph, `sitemap.xml`, `robots.txt`, `llms.txt`, dan `llms-full.txt`.
 - **Responsif & Zoom-Safe**: Navbar ringkas 5 menu, tipografi fluid (`clamp`), smooth scrolling, scroll reveal (`prefers-reduced-motion` aware), dan mode terang/gelap.
 

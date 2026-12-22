@@ -2,7 +2,7 @@
     'use strict';
 
     const PORTFOLIO_API_ENDPOINT = 'https://samrifa.com/api/public/portfolio-inquiry';
-    const PERSONAL_WA_NUMBER = '6282154488769';
+    const OFFICIAL_WA_NUMBER = '6285299116574';
     const GITHUB_USERNAME = 'salman-mustapa';
 
     // =========================================================================
@@ -621,11 +621,11 @@
 
         function buildManualWaUrl(payload) {
             const companyText = payload.company ? ` (${payload.company})` : '';
-            const text = `Halo Mas Salman, saya ${payload.name}${companyText}.\n`
-                + `Topik: ${payload.category}\n`
+            const text = `Halo Mas Salman / Tim SAMRIFA, saya ${payload.name}${companyText}.\n`
+                + `Saya baru mengisi form di salman-mustapa.my.id terkait ${payload.category}.\n`
                 + `No. WA: ${payload.phone}\n\n`
                 + `Kebutuhan saya:\n${payload.message}`;
-            return `https://wa.me/${PERSONAL_WA_NUMBER}?text=${encodeURIComponent(text)}`;
+            return `https://wa.me/${OFFICIAL_WA_NUMBER}?text=${encodeURIComponent(text)}`;
         }
 
         form.addEventListener('submit', async (event) => {
@@ -683,7 +683,7 @@
                 if (data.whatsapp_sent) {
                     showFeedback('success', `
                         <p class="font-semibold">Tersimpan! Pesan otomatis sudah terkirim ke WhatsApp Anda.</p>
-                        <p class="text-xs mt-1 opacity-90">Silakan cek pesan masuk dari nomor personal Salman dan balas langsung di sana untuk melanjutkan diskusi.</p>
+                        <p class="text-xs mt-1 opacity-90">Cek pesan masuk dari WhatsApp resmi <strong>PT SAMRIFA STUDIO TEKNOLOGI</strong> (studio Mas Salman) yang sudah mengutip kebutuhan Anda, lalu balas langsung di sana ya.</p>
                         <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-1.5 mt-2.5 text-xs font-bold underline">
                            Buka WhatsApp sekarang &rarr;
