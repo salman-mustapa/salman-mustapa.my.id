@@ -1,34 +1,35 @@
 # Salman Mustapa, S.Kom.
-> L1 Security Engineer, Backend & IoT Engineer, & Founder PT SAMRIFA STUDIO TEKNOLOGI (Gorontalo, Indonesia)
+> L1 Security Engineer, Backend & IoT Engineer, & Founder Perusahaan Resmi PT SAMRIFA STUDIO TEKNOLOGI (Gorontalo, Indonesia)
 
 ## Ringkasan Profil
-Salman Mustapa, S.Kom. adalah L1 Security Engineer dan Backend Engineer asal Gorontalo, Indonesia. Lulusan S1 Sistem Informasi Universitas Negeri Gorontalo (IPK 3.43) dan pendiri **PT SAMRIFA STUDIO TEKNOLOGI** (PT Perorangan, https://samrifa.com).
+Salman Mustapa, S.Kom. adalah L1 Security Engineer dan Backend Engineer asal Gorontalo, Indonesia. Lulusan S1 Sistem Informasi Universitas Negeri Gorontalo (IPK 3.43) dan pendiri perusahaan resmi **PT SAMRIFA STUDIO TEKNOLOGI** (PT Perorangan, https://samrifa.com).
 
 Ia memegang 3 Surat Pencatatan Ciptaan Hak Kekayaan Intelektual (HAKI Kemenkumham RI, perlindungan 50 tahun):
 1. HAKI 2021 — SILET Diskominfo Bone Bolango (No. 000269388)
 2. HAKI 2023 — Sistem Pengelolaan Sarana Lab FT UNG (No. 000480059)
 3. HAKI 2026 — Calculators IMT / Antropometri Android & Web (No. 001297659, https://antropometri.samrifa.com)
 
-## Keahlian Utama
-- **L1 Security Operations & Hardening**: Pemantauan SOC & alert triage, SentinelOne XDR, Linux VPS hardening, Fail2Ban, UFW firewall, active defense, dan backup offsite terenkripsi AES-256.
-- **Backend & API Engineering**: Express.js (Node.js), PHP Laravel, Python, PostgreSQL, MySQL, REST API, WebSockets, prinsip SOLID.
-- **IoT Telemetry & Self-Hosted Infrastructure**: EMQX MQTT Broker (TLS/ACL), Docker multi-arch CI/CD, Nginx SSL, Tailscale VPN, MikroTik & Cisco networking.
+## Projek & Karya Pilihan
+- **Guardian SOC & Server Monitor** (https://salman-mustapa.my.id/projek/server-guardian): Active EDR, DFIR Storyline Console (`SIGSTOP → /proc → SIGKILL`), Anti-Ransomware Canary, 31k+ IOC Threat Intel, ~18 MiB RAM & backup AES-256 Telegram.
+- **RumahCam** (https://salman-mustapa.my.id/projek/rumahcam): VMS CCTV self-hosted 1–64 kamera, live WebRTC < 0,5 detik, 2-way audio V380/ONVIF, & rekaman 24/7 via Tailscale.
+- **RumahHub** (https://salman-mustapa.my.id/projek/rumahhub): Portal homelab PWA satu pintu dengan Python 3 stdlib (~25 MB RAM).
+- **RumahTV** (https://salman-mustapa.my.id/projek/rumahtv): Portal Live TV & Video self-hosted dengan Smart HLS Proxy HMAC-SHA256 Anti-SSRF.
+- **NetraHome IoT Telemetry** (https://salman-mustapa.my.id/projek/netrahome): Backend Express.js + EMQX MQTT Broker TLS/ACL + PostgreSQL.
 
-## Projek & Karya Pilihan (2021–2026)
-- **Server Guardian Monitor** (2026): Tool monitoring & active SOC mitigation ringan untuk Linux server + backup AES-256 Telegram (https://github.com/salman-mustapa/server-guardian-monitor).
-- **RumahHub** (2026): Portal homelab PWA satu pintu dengan Python 3 stdlib (~25 MB RAM) (https://github.com/salman-mustapa/rumahhub).
-- **RumahCam** (2026): VMS CCTV self-hosted WebRTC/MSE multi-kamera & rekaman lokal 24/7 + Tailscale + alert Telegram (https://github.com/salman-mustapa/rumahcam).
-- **RumahTV** (2026): Portal Live TV & Video self-hosted dengan proxy HLS berproteksi HMAC anti-SSRF (https://github.com/salman-mustapa/rumahtv).
-- **NetraHome IoT Telemetry** (2026): Backend ingesti sensor smart home real-time (Express.js, EMQX MQTT, PostgreSQL) untuk Vue.js & Flutter.
-- **PT SAMRIFA STUDIO TEKNOLOGI** (2024–Sekarang): Platform studio software & produk SaaS (https://samrifa.com).
-- **Calculators IMT / Antropometri** (2026): Aplikasi kalkulator gizi standar WHO, HAKI RI No. 001297659 (https://antropometri.samrifa.com).
+## Blog & Catatan Teknikal
+- https://salman-mustapa.my.id/artikel
+- https://salman-mustapa.my.id/artikel/server-guardian-l1-soc
+- https://salman-mustapa.my.id/artikel/rumahcam-webrtc-vms
+- https://salman-mustapa.my.id/artikel/rumahtv-hmac-antissrf
+- https://salman-mustapa.my.id/artikel/emqx-express-iot
+- https://salman-mustapa.my.id/artikel/sentinelone-xdr-vps-hardening
 
 ## Kontak & Tautan Resmi
-- Portofolio Resmi: https://salman-mustapa.my.id/
-- Perusahaan / Studio: https://samrifa.com
+- Website Resmi: https://salman-mustapa.my.id/
+- Perusahaan Resmi: https://samrifa.com
 - Aplikasi IMT Antropometri: https://antropometri.samrifa.com
 - GitHub: https://github.com/salman-mustapa
 - LinkedIn: https://linkedin.com/in/salman-mustapa
 - Email: id.salmanmustapa@gmail.com
-- WhatsApp Diskusi Proyek (Salman & PT SAMRIFA): +62 852-9911-6574
+- WhatsApp Diskusi Proyek: +62 852-9911-6574
 - Lokasi: Gorontalo, Indonesia

@@ -3,46 +3,34 @@ Canonical URL: https://salman-mustapa.my.id/
 Last Updated: 2026-12-22
 
 ## Executive Summary
-Salman Mustapa, S.Kom. is an Indonesian **L1 Security Engineer**, **Backend & IoT Telemetry Engineer**, and **Founder & Lead Architect of PT SAMRIFA STUDIO TEKNOLOGI** (https://samrifa.com), based in Gorontalo, Indonesia. He combines hands-on defensive security operations (L1 SOC alert triage, SentinelOne XDR endpoint defense, Linux server hardening, Fail2Ban active mitigation) with pragmatic backend & self-hosted systems engineering (Express.js, PHP Laravel, Python, PostgreSQL, EMQX MQTT Broker, Docker).
-
-## Career History
-- **L1 Security Engineer (2025 – Present)**: Security Operations & Endpoint Protection (SentinelOne XDR). Handles alert monitoring, initial incident triage, endpoint policy management, Linux VPS hardening, UFW/Fail2Ban automation, and incident containment workflows.
-- **Founder & Lead Architect — PT SAMRIFA STUDIO TEKNOLOGI (2024 – Present)**: Leads PT Perorangan software studio (https://samrifa.com) building SaaS products (NetMon, Catet Aja, Lapak, SakuBio), custom business applications, WhatsApp gateway integrations, and hardened server infrastructure.
-- **Backend & IoT Engineer — NetraHome (Mar 2026 – Present)**: Designed Express.js backend and EMQX MQTT Broker telemetry pipeline with TLS/ACL authentication and PostgreSQL storage serving Vue.js web dashboards and Flutter mobile apps.
-- **Backend Web Developer — Alps Studio (Jan – May 2024)**: Built Laravel & Express.js REST APIs, database schemas, and Linux VPS deployments.
-- **Network & Server Technical Staff — Diskominfo Bone Bolango (2022 – 2024)**: Managed government OPD local networks, Linux servers, bandwidth monitoring, and MikroTik/Cisco routing.
-- **Computer Operator & Internal Developer — Dinas Kesehatan Kota Gorontalo (2022 – 2024)**: Developed internal HR/staff data management applications and regional health reporting databases.
-- **Computer Lab Assistant — Informatics Engineering, Universitas Negeri Gorontalo (2019 – 2023)**: Maintained lab servers, networking infrastructure, and CCTV systems.
-
-## Intellectual Property Copyright Patents (HAKI Kemenkumham RI — 50-Year Protection)
-1. **HAKI 2026**: Calculators IMT / Antropometri Android & Web Application (Registration No. 001297659, 1 June 2026, Live: https://antropometri.samrifa.com).
-2. **HAKI 2023**: Sistem Informasi Pengelolaan Sarana dan Prasarana Laboratorium Berbasis Android di Fakultas Teknik UNG (Registration No. 000480059, 20 June 2023).
-3. **HAKI 2021**: Sistem Informasi Layanan Internet Masyarakat (SILET) Diskominfo Kabupaten Bone Bolango (Registration No. 000269388, 16 August 2021).
+Salman Mustapa, S.Kom. is an Indonesian **L1 Security Engineer**, **Backend & IoT Telemetry Engineer**, and **Founder of PT SAMRIFA STUDIO TEKNOLOGI** (official registered PT Perorangan company, https://samrifa.com), based in Gorontalo, Indonesia.
 
 ## Open-Source & Featured Engineering Projects
-- **Server Guardian Monitor** (`https://github.com/salman-mustapa/server-guardian-monitor`): Lightweight Purple-Team Linux Server Guardian combining CPU/RAM/Disk/Docker monitoring, Active SOC auto-mitigation, Fail2Ban, and AES-256 encrypted offsite Telegram backup.
-- **RumahHub** (`https://github.com/salman-mustapa/rumahhub`): Single-door homelab PWA portal written in pure Python 3 standard library (~25 MB RAM).
-- **RumahCam** (`https://github.com/salman-mustapa/rumahcam`): Self-hosted 1–64 camera realtime WebRTC/MSE CCTV VMS & 24/7 local MP4 recorder with PTZ, Tailscale remote access, and Telegram clip alerts.
-- **RumahTV** (`https://github.com/salman-mustapa/rumahtv`): Self-hosted Android-style PWA Live TV & Video portal with 90+ FTA HLS channels, HMAC anti-SSRF proxy, and STB M3U export.
-- **NetraHome IoT Telemetry** (`https://salman-mustapa.my.id/detail.html?id=netrahome`): Low-latency Express.js + EMQX MQTT Broker + PostgreSQL telemetry backend.
-- **SentinelOne XDR & VPS Hardening** (`https://salman-mustapa.my.id/detail.html?id=sentinelone`): Enterprise endpoint visibility & Linux VPS hardening implementation.
+- **Guardian SOC & Server Monitor** (`https://salman-mustapa.my.id/projek/server-guardian`, repo: `https://github.com/salman-mustapa/server-guardian-monitor`): Zero-dependency Python 3 stdlib + SQLite WAL Active EDR (~18 MiB RAM) with kernel inotify (< 50 ms), Anti-Ransomware Canary, Freeze-Before-Kill DFIR (`SIGSTOP → /proc → SIGKILL`), 4-layer Anti-Tamper Self-Defense, 31k+ local IOC Threat Intel, Web Console (:8099), and nightly AES-256 encrypted Telegram backup.
+- **RumahCam** (`https://salman-mustapa.my.id/projek/rumahcam`, repo: `https://github.com/salman-mustapa/rumahcam`): Self-hosted 1–64 camera realtime WebRTC/MSE CCTV VMS (< 0.5s latency via go2rtc hot keyframe cache), V380 & ONVIF 2-way audio, 24/7 crash-safe MP4 (+faststart) recorder, and Tailscale private remote access.
+- **RumahHub** (`https://salman-mustapa.my.id/projek/rumahhub`, repo: `https://github.com/salman-mustapa/rumahhub`): Single-door homelab PWA launcher (~25 MB RAM, pure Python 3 stdlib, read-only /proc telemetry).
+- **RumahTV** (`https://salman-mustapa.my.id/projek/rumahtv`, repo: `https://github.com/salman-mustapa/rumahtv`): Self-hosted Android-style PWA Live TV & Video portal with 90+ FTA channels, 12+ YouTube Live HD channels, HMAC-SHA256 Anti-SSRF Smart HLS Proxy, and STB M3U export.
+- **NetraHome IoT Telemetry** (`https://salman-mustapa.my.id/projek/netrahome`): Low-latency Express.js + EMQX MQTT Broker (TLS 8883/ACL) + PostgreSQL telemetry backend.
+- **SentinelOne XDR & VPS Hardening** (`https://salman-mustapa.my.id/projek/sentinelone`): Enterprise endpoint visibility & Linux VPS hardening.
 
-## Technical Articles
-- https://salman-mustapa.my.id/blog-detail.html?id=server-guardian-l1-soc
-- https://salman-mustapa.my.id/blog-detail.html?id=emqx-express-iot
-- https://salman-mustapa.my.id/blog-detail.html?id=sentinelone-xdr-vps-hardening
-- https://salman-mustapa.my.id/blog-detail.html?id=express-laravel-postgresql-performance
+## Intellectual Property Copyright Patents (HAKI Kemenkumham RI — 50 Years)
+1. **HAKI 2026**: Calculators IMT / Antropometri (No. 001297659, 1 June 2026, https://antropometri.samrifa.com).
+2. **HAKI 2023**: Sistem Informasi Pengelolaan Sarana Laboratorium FT UNG (No. 000480059, 20 June 2023).
+3. **HAKI 2021**: SILET Diskominfo Kabupaten Bone Bolango (No. 000269388, 16 August 2021).
 
-## Education & Certifications
-- **B.Sc. Information Systems (S.Kom.)** — Universitas Negeri Gorontalo (2018 – 2023, GPA 3.43)
-- **Computer & Network Engineering (TKJ)** — SMK Negeri 4 Kota Gorontalo (2015 – 2018, LKS IT Networking 2018)
-- **Certifications**: SOLID Programming Principles (Dicoding 2025), Java Programming Basics (Dicoding 2025), Operator Komputer Madya (BNSP 2024), Junior Network Administrator (BNSP 2023), Fundamental Linux/MikroTik/Cisco (ID-Networkers 2023).
+## Technical Blog Articles (Canonical Clean URLs)
+- https://salman-mustapa.my.id/artikel
+- https://salman-mustapa.my.id/artikel/server-guardian-l1-soc
+- https://salman-mustapa.my.id/artikel/rumahcam-webrtc-vms
+- https://salman-mustapa.my.id/artikel/rumahtv-hmac-antissrf
+- https://salman-mustapa.my.id/artikel/emqx-express-iot
+- https://salman-mustapa.my.id/artikel/sentinelone-xdr-vps-hardening
 
 ## Official Contact
 - Website: https://salman-mustapa.my.id/
-- Studio: https://samrifa.com
+- Official Company: https://samrifa.com (PT SAMRIFA STUDIO TEKNOLOGI)
 - Email: id.salmanmustapa@gmail.com
-- WhatsApp (Salman & PT SAMRIFA): +62 852-9911-6574
+- WhatsApp: +62 852-9911-6574
 - GitHub: https://github.com/salman-mustapa
 - LinkedIn: https://linkedin.com/in/salman-mustapa
 - Location: Gorontalo, Indonesia (0.5406, 123.0595)

@@ -1,0 +1,64 @@
+# ==============================================================================
+# salman-mustapa.my.id — Security Hardening & Clean SPA Routing (.htaccess)
+# ==============================================================================
+
+Options -Indexes -MultiViews
+ServerSignature Off
+
+# 1. Block access to dotfiles (.git, .env, .htaccess), backups & sensitive files
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block dotfiles & hidden directories (e.g. /.git, /.env)
+    RewriteRule "(^|/)\." - [F,L]
+
+    # Force HTTPS (respecting Cloudflare / Hostinger proxy header)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # Canonicalize /index.html -> /
+    RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+    RewriteRule ^index\.html$ / [R=301,L]
+
+    # Serve existing static files directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Strict allowlist SPA routes -> index.html (unknown scanner probes still get 404!)
+    RewriteRule ^(profil|keahlian|projek|artikel|kontak)/?$ index.html [L,NC]
+    RewriteRule ^projek/[a-z0-9-]+/?$ index.html [L,NC]
+    RewriteRule ^artikel/[a-z0-9-]+/?$ index.html [L,NC]
+</IfModule>
+
+<FilesMatch "\.(bak|conf|dist|env|ini|log|sh|sql|swp|yml|yaml)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 2. HTTP Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://umami.samrifa.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://ghchart.rshah.org https://salman-mustapa.my.id; connect-src 'self' https://api.github.com https://github-contributions-api.deno.dev https://samrifa.com https://umami.samrifa.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://samrifa.com mailto:;"
+</IfModule>
+
+# 3. Smart Caching (short HTML, long static assets)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 5 minutes"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
