@@ -236,10 +236,10 @@
         if (certEl) {
             certEl.innerHTML = `
                 <div class="surface-card p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800 pb-3">
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100">Sertifikasi Resmi</h4>
-                        <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">BNSP &middot; Dicoding &middot; IDN</span>
-                    </div>
+                        <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800 pb-3">
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100">Pelatihan &amp; Sertifikasi</h4>
+                            <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">S1 &middot; CS &middot; BNSP</span>
+                        </div>
                     <div class="space-y-3.5">
                         ${DATA.certifications.map(group => `
                             <div class="space-y-1">
@@ -537,7 +537,7 @@
                                 class="w-10 h-10 object-contain shrink-0">
                             <div>
                                 <p class="text-xs font-bold text-slate-900 dark:text-slate-100">Salman Mustapa, S.Kom.</p>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400">L1 Security Engineer &amp; Backend Engineer</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">L1 Security Engineer &middot; Linux &amp; Laravel</p>
                             </div>
                         </div>
 
@@ -784,8 +784,8 @@
             activeViewName = 'home';
             showView('view-home');
             setPageMeta(
-                'Salman Mustapa, S.Kom. — L1 Security Engineer, Backend Engineer & Founder PT SAMRIFA STUDIO TEKNOLOGI',
-                'Situs resmi Salman Mustapa, S.Kom. — L1 Security Engineer (SOC & SentinelOne XDR), Backend & IoT Engineer, serta Founder Perusahaan Resmi PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com).',
+                'Salman Mustapa, S.Kom. — L1 Security Engineer, Linux & Laravel Developer',
+                'Situs resmi Salman Mustapa, S.Kom. — L1 Security Engineer di PT Dikstra Cipta Solusi (SentinelOne & CrowdStrike Falcon), administrasi server Linux, pengembang web PHP Laravel, dan Founder PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com).',
                 cleanPath
             );
 
@@ -1157,7 +1157,7 @@
 
             const greeting = {
                 role: 'assistant',
-                content: 'Halo! Saya asisten AI di portofolio Mas Salman. Boleh ceritakan kebutuhan Anda — soal keamanan server/SOC, backend API, IoT MQTT, atau pembuatan sistem web — biar kita petakan bareng dengan santai.'
+                content: 'Halo! Saya asisten AI di portofolio Mas Salman. Boleh ceritakan kebutuhan Anda — soal keamanan server Linux, pengembangan web Laravel, jaringan MikroTik, atau proyek aplikasi — biar kita obrolin santai dulu di sini.'
             };
 
             const list = [greeting, ...chatHistory];

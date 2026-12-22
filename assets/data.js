@@ -4,55 +4,55 @@
     window.PORTFOLIO_DATA = {
         skillGroups: [
             {
-                title: 'Keamanan & L1 SOC',
+                title: 'Keamanan Endpoint & XDR',
                 icon: 'shield-alert',
                 items: [
-                    'L1 SOC Monitoring & Alert Triage',
-                    'SentinelOne XDR & Endpoint Defense',
-                    'Linux VPS Hardening & Audit',
-                    'Active EDR, DFIR & Canary Defense',
-                    'Fail2Ban, UFW & Anti-Lateral Guard'
+                    'SentinelOne (L1 Monitoring, Policy, Containment)',
+                    'CrowdStrike Falcon (L1 Monitoring & Isolasi)',
+                    'Wazuh (SIEM / XDR Open-Source)',
+                    'Host Firewall Blocking & Triage Insiden L1',
+                    'Instalasi, Upgrade & Troubleshooting Agent Server'
                 ]
             },
             {
-                title: 'Backend & Database',
+                title: 'Server & Administrasi Linux',
                 icon: 'server',
                 items: [
-                    'Express.js (Node.js)',
-                    'PHP Laravel Framework',
-                    'Python 3 (Stdlib & Automation)',
-                    'PostgreSQL, MySQL & SQLite WAL',
-                    'REST API, WebSockets & SOLID'
+                    'Linux Debian & Ubuntu (CLI / Shell)',
+                    'Pengelolaan Linux VPS & Server Lokal',
+                    'Windows Server (Setup Agent XDR)',
+                    'Nginx & Apache Reverse Proxy + SSL/TLS',
+                    'Docker Self-Hosted & Backup Server'
                 ]
             },
             {
-                title: 'IoT & Self-Hosted',
-                icon: 'cpu',
+                title: 'Pengembangan Web & Laravel',
+                icon: 'code-2',
                 items: [
-                    'EMQX MQTT Broker (TLS & ACL)',
-                    'Docker & Multi-Arch CI/CD',
-                    'WebRTC / MSE & Smart HLS Proxy',
+                    'PHP & Laravel Framework (Utama)',
+                    'MySQL & Perancangan Database Relasional',
+                    'Web Frontend (Blade, Livewire, Tailwind)',
+                    'Node.js / Express.js & EMQX MQTT (Proyek)',
+                    'Git, Code Review & Dokumentasi Teknis'
+                ]
+            },
+            {
+                title: 'Jaringan & Operasional IT',
+                icon: 'network',
+                items: [
+                    'MikroTik (Routing, PPPoE, Hotspot/RT-RW Net)',
+                    'Integrasi MikroTik API & Billing (NetMon)',
+                    'TCP/IP, DNS/DHCP & Dasar Jaringan Cisco',
                     'Tailscale Private Mesh VPN',
-                    'MikroTik & Cisco Networking'
-                ]
-            },
-            {
-                title: 'Integrasi & Operasi',
-                icon: 'git-branch',
-                items: [
-                    'API untuk Vue.js & Flutter',
-                    'WhatsApp Gateway & CRM Integration',
-                    'Nginx Reverse Proxy & SSL/TLS',
-                    'Git Feature-Branch Workflow',
-                    'Technical Documentation & SOP'
+                    'Troubleshooting Jaringan, Server & CCTV'
                 ]
             }
         ],
 
         certifications: [
-            { year: '2025', items: ['Prinsip Pemrograman SOLID — Dicoding', 'Memulai Pemrograman Java — Dicoding'] },
+            { year: '2025 – 2026', items: ['SentinelOne University — Operasional Endpoint & XDR', 'CrowdStrike University — Platform Falcon XDR', 'Prinsip Pemrograman SOLID & Dasar Java — Dicoding'] },
             { year: '2024', items: ['Operator Komputer Madya — BNSP', 'Microsoft Office 365 — Pijar Mahir'] },
-            { year: '2023', items: ['Junior Network Administrator — BNSP', 'Fundamental MikroTik, Cisco & Linux — ID-Networkers'] }
+            { year: '2023', items: ['Junior Network Administrator — BNSP', 'Fundamental Linux, MikroTik & Cisco — ID-Networkers', 'Belajar Dasar AWS Cloud — Dicoding'] }
         ],
 
         education: [
@@ -60,58 +60,52 @@
                 year: '2018 – 2023',
                 title: 'S1 Sistem Informasi (S.Kom.)',
                 institution: 'Universitas Negeri Gorontalo',
-                desc: 'IPK 3.43 — Pemegang Hak Cipta HAKI RI 2023 untuk Sistem Pengelolaan Sarana Laboratorium FT UNG.'
+                desc: 'IPK 3,43 — Ketua Divisi Networking Kelompok Studi Linux (KSL). Skripsi Sistem Sarana & Prasarana Lab FT UNG terdaftar HAKI RI 2023.'
             },
             {
                 year: '2015 – 2018',
                 title: 'Teknik Komputer & Jaringan (TKJ)',
                 institution: 'SMK Negeri 4 Kota Gorontalo',
-                desc: 'Peserta LKS IT Networking 2018. Fokus pada routing MikroTik, Cisco, dan administrasi server Linux.'
+                desc: 'Nilai Uji Kompetensi 90 — Peserta LKS 2018 Bidang Linux System Administration (Debian), routing MikroTik, dan dasar Cisco.'
             }
         ],
 
         experience: [
             {
-                year: '2025 – Sekarang',
-                title: 'L1 Security Engineer',
-                company: 'SOC & Endpoint Security Operations (SentinelOne XDR)',
-                desc: 'Memantau alert keamanan secara berkala, melakukan triage awal insiden, mengelola kebijakan endpoint SentinelOne XDR, melakukan hardening server Linux VPS, serta menyusun automasi isolasi saat muncul aktivitas mencurigakan.'
+                year: 'Agu 2025 – Sekarang',
+                title: 'Security Engineer (L1 XDR Support)',
+                company: 'PT Dikstra Cipta Solusi — Onsite Klien Sektor Perbankan',
+                desc: 'Menangani operasional harian L1 XDR secara mandiri untuk ±100 server produksi Windows dan Linux (±50 di SentinelOne dan ±50 di CrowdStrike Falcon): monitoring alert, triage awal, isolasi/containment, instalasi & upgrade agent, policy, firewall blocking, serta pelaporan rutin.'
             },
             {
-                year: '2024 – Sekarang',
-                title: 'Founder & Lead Architect',
+                year: 'Feb 2026 – Sekarang',
+                title: 'Founder & Web Developer',
                 company: 'PT SAMRIFA STUDIO TEKNOLOGI (Perusahaan Resmi — samrifa.com)',
-                desc: 'Mendirikan dan memimpin perusahaan perangkat lunak berbadan hukum PT Perorangan. Menangani arsitektur produk SaaS internal (NetMon, Catet Aja, Lapak, SakuBio), sistem web custom klien, otomasi WhatsApp, serta infrastruktur server produksi.'
+                desc: 'Mendirikan dan menjalankan perusahaan perangkat lunak berbadan hukum PT Perorangan sejak Februari 2026. Membangun aplikasi web berbasis PHP Laravel (NetMon, Catet Aja POS, Lapak, SakuBio), layanan web bisnis custom, serta pengelolaan server Linux VPS.'
             },
             {
-                year: 'Mar 2026 – Sekarang',
-                title: 'Backend & IoT Engineer',
-                company: 'NetraHome (Smart Home Telemetry)',
-                desc: 'Merancang backend Express.js untuk menerima data sensor real-time lewat EMQX MQTT Broker dengan enkripsi TLS/ACL, serta menyediakan REST API & WebSocket untuk aplikasi web Vue.js dan mobile Flutter.'
+                year: 'Mar – Nov 2026',
+                title: 'Software Developer — Backend & Frontend (Kontrak / Remote)',
+                company: 'PT Mesin Kantong Ajaib (Mantiq)',
+                desc: 'Proyek kontrak remote: membangun API backend Node.js/Express.js dengan integrasi EMQX MQTT untuk proyek smart home IoT NETRA Home (autentikasi perangkat, rute perintah, validasi peran), serta mengembangkan modul frontend aplikasi ERP internal.'
             },
             {
-                year: 'Jan – Mei 2024',
-                title: 'Backend Web Developer',
-                company: 'Alps Studio',
-                desc: 'Mengembangkan RESTful API menggunakan Laravel dan Express.js, merancang skema PostgreSQL/MySQL, serta menangani deployment ke server Linux VPS.'
+                year: 'Jan 2022 – Des 2024',
+                title: 'Network & Infrastructure Support',
+                company: 'Dinas Komunikasi & Informatika Kabupaten Bone Bolango',
+                desc: 'Menangani dukungan lapangan dan on-call lintas OPD untuk perbaikan jaringan MikroTik/TCP-IP, instalasi & perawatan server lokal Linux, pemasangan CCTV, serta membangun SILET (terdaftar HAKI Kemenkumham RI 2021).'
             },
             {
-                year: '2022 – 2024',
-                title: 'Tenaga Teknis Jaringan & Server',
-                company: 'Dinas Komunikasi & Informatika Bone Bolango',
-                desc: 'Mengelola jaringan lokal OPD, instalasi server Linux, pemantauan bandwidth, dan troubleshooting perangkat MikroTik/Cisco.'
-            },
-            {
-                year: '2022 – 2024',
-                title: 'Operator Komputer & Internal Developer',
+                year: 'Jan 2022 – Des 2024',
+                title: 'IT Support & Internal Web Developer',
                 company: 'Dinas Kesehatan Kota Gorontalo',
-                desc: 'Membangun aplikasi internal pendataan pegawai dan membantu pengelolaan basis data pelaporan kesehatan daerah.'
+                desc: 'Menangani IT Support harian (instalasi OS Windows/Linux, perbaikan perangkat, gangguan jaringan kantor) sekaligus membangun aplikasi web internal pengelolaan data pegawai dan pelaporan imunisasi.'
             },
             {
                 year: '2019 – 2023',
                 title: 'Asisten Laboratorium Komputer',
                 company: 'Teknik Informatika — Universitas Negeri Gorontalo',
-                desc: 'Mengelola server lokal laboratorium, perawatan jaringan komputer praktikum, serta pemantauan sistem CCTV.'
+                desc: 'Mengelola server lokal laboratorium, perawatan jaringan komputer praktikum, serta pemantauan sistem CCTV kampus.'
             }
         ],
 
@@ -200,60 +194,60 @@
             },
             {
                 id: 'netrahome',
-                title: 'NetraHome IoT Telemetry Platform',
-                badge: 'Production',
-                categories: ['selfhosted', 'backend'],
-                year: '2026',
+                title: 'NETRA Home IoT & ERP Internal (Proyek Kontrak)',
+                badge: 'Proyek Kontrak',
+                categories: ['backend', 'selfhosted'],
+                year: 'Mar – Nov 2026',
                 icon: 'cpu',
-                stackShort: ['Express.js', 'EMQX MQTT', 'PostgreSQL', 'WebSocket'],
-                desc: 'Backend ingesti data sensor smart home real-time menggunakan Express.js dan EMQX MQTT Broker berenkripsi TLS/ACL, terhubung ke dashboard Vue.js dan aplikasi Flutter.',
-                overview: 'NetraHome berfokus pada penerimaan dan pengolahan data sensor rumah pintar secara real-time dengan latensi di bawah 50 ms. Komunikasi antar perangkat diamankan dengan TLS/SSL (MQTTS port 8883) serta otentikasi ACL di EMQX MQTT Broker, lalu disimpan ke PostgreSQL dan didorong ke klien web maupun mobile lewat WebSocket.',
-                tech: 'Node.js, Express.js, EMQX MQTT Broker, PostgreSQL, WebSockets, Vue.js & Flutter API',
-                role: 'Backend & IoT Telemetry Engineer',
+                stackShort: ['Express.js', 'EMQX MQTT', 'ERP Frontend', 'Remote'],
+                desc: 'Proyek kontrak remote di PT Mesin Kantong Ajaib (Mantiq): membangun API backend Express.js + EMQX MQTT untuk MVP smart home IoT serta modul frontend aplikasi ERP internal.',
+                overview: 'Dikerjakan secara kontrak remote (Maret–November 2026) untuk PT Mesin Kantong Ajaib (Mantiq). Pada tahap MVP smart home NETRA Home, saya membangun layanan API backend Node.js/Express.js dengan integrasi EMQX MQTT (autentikasi perangkat, rute perintah, penyimpanan otomatisasi, dan validasi peran), kemudian melanjutkan pengembangan modul frontend ERP internal dengan dokumentasi teknis tertulis dan peer code review.',
+                tech: 'Node.js, Express.js, EMQX MQTT Broker, Web Frontend, Git & Peer Code Review',
+                role: 'Software Developer — Kontrak Remote',
                 liveUrl: '',
                 articleSlug: 'emqx-express-iot',
                 challenges: [
-                    'Ingesti Berkecepatan Tinggi: Menyetel EMQX Broker dan worker Express.js agar ribuan paket pesan sensor tercatat rapi tanpa packet loss.',
-                    'API Lintas Platform: Menyediakan REST API dan WebSocket gateway konsisten untuk dashboard Vue.js dan aplikasi Flutter.'
+                    'Komunikasi Perangkat Real-Time: Menangani autentikasi perangkat, rute perintah, dan validasi peran antara API Express.js dan EMQX MQTT.',
+                    'Kualitas Kode & Kolaborasi: Mengembangkan modul frontend ERP internal mengikuti dokumentasi teknis tertulis dan standar peer review tim.'
                 ]
             },
             {
                 id: 'sentinelone',
-                title: 'SentinelOne XDR & VPS Hardening',
+                title: 'Operasional L1 XDR: SentinelOne & CrowdStrike',
                 badge: 'Security Ops',
                 categories: ['security'],
-                year: '2025 – 2026',
+                year: 'Agu 2025 – Sekarang',
                 icon: 'shield-alert',
-                stackShort: ['SentinelOne XDR', 'L1 SOC', 'UFW', 'Linux'],
-                desc: 'Implementasi SentinelOne XDR dan prosedur hardening pada server produksi Linux VPS untuk visibilitas proses real-time, triage alert L1, serta mitigasi ancaman malware.',
-                overview: 'Penerapan perlindungan endpoint berstandar enterprise di atas infrastruktur Linux VPS. Mencakup penataan policy SentinelOne agent, pemantauan telemetri konsol SOC, pengetatan SSH & firewall UFW, serta skrip isolasi cepat ketika terdeteksi anomali.',
-                tech: 'SentinelOne XDR Agent, Linux Hardening (Ubuntu/Debian), UFW Firewall, Syslog, Bash',
-                role: 'L1 Security Engineer',
+                stackShort: ['SentinelOne', 'CrowdStrike', 'L1 XDR', 'Linux & Win'],
+                desc: 'Operasional harian L1 XDR pada ±100 server produksi Windows dan Linux di lingkungan klien perbankan (PT Dikstra Cipta Solusi): monitoring alert, triage, containment, agent & policy.',
+                overview: 'Menangani operasional harian L1 XDR secara mandiri untuk ±50 server di SentinelOne dan ±50 server di CrowdStrike Falcon. Fokus pekerjaan meliputi pemantauan alert harian, triage proses pemicu untuk membedakan skrip admin dari ancaman nyata, isolasi/containment yang hati-hati, instalasi & upgrade agent, penyesuaian policy/exclusion, host firewall blocking, serta pelaporan rutin ke tim IT/keamanan klien.',
+                tech: 'SentinelOne XDR, CrowdStrike Falcon, Wazuh, Linux Debian/Ubuntu, Windows Server, Host Firewall',
+                role: 'Security Engineer (L1 XDR Support)',
                 liveUrl: '',
                 articleSlug: 'sentinelone-xdr-vps-hardening',
                 challenges: [
-                    'Keseimbangan Keamanan & Performa: Menyetel policy agent agar proteksi berjalan penuh tanpa mengganggu throughput aplikasi backend.',
-                    'Triage & Respon Cepat: Menyusun alur pemeriksaan process tree dan isolasi jaringan agar insiden ditahan sedini mungkin.'
+                    'Operasional Dual-Platform Tanpa Gangguan Layanan: Menjaga kestabilan server produksi perbankan saat menangani policy, exclusion, maupun containment endpoint.',
+                    'Troubleshooting Agent Lintas OS: Menangani kendala instalasi, upgrade versi, dependensi kernel Linux, dan kompatibilitas aplikasi internal server.'
                 ]
             },
             {
                 id: 'samrifa',
-                title: 'PT SAMRIFA STUDIO TEKNOLOGI',
+                title: 'PT SAMRIFA STUDIO TEKNOLOGI & NetMon',
                 badge: 'Perusahaan Resmi',
                 categories: ['backend', 'security'],
-                year: '2024 – 2026',
+                year: 'Feb 2026 – Sekarang',
                 icon: 'building-2',
-                stackShort: ['Laravel', 'Multi-Device WA', 'SEO/GEO', 'Nginx'],
-                desc: 'Platform utama perusahaan resmi PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com): ekosistem produk SaaS, CRM leads, 1-pintu WhatsApp AI, dan layanan software custom.',
-                overview: 'Platform resmi PT SAMRIFA STUDIO TEKNOLOGI (PT Perorangan) yang menjadi pusat katalog produk siap pakai (NetMon, Catet Aja, Lapak, SakuBio), dokumentasi layanan custom, serta tulang punggung sistem konsultasi otomatis terintegrasi CRM Leads dan WhatsApp Gateway.',
-                tech: 'PHP Laravel, Tailwind CSS, MySQL, Nginx SSL, GoWA Gateway, SEO & GEO Optimization',
-                role: 'Founder & Lead Architect',
+                stackShort: ['PHP Laravel', 'MikroTik API', 'Linux VPS', 'Nginx SSL'],
+                desc: 'Perusahaan resmi PT Perorangan (didirikan Feb 2026) yang membangun aplikasi web Laravel siap pakai seperti NetMon (MikroTik/RT-RW Net), Catet Aja POS, SakuBio, dan layanan web bisnis.',
+                overview: 'Didirikan pada Februari 2026 sebagai wadah resmi untuk pengembangan aplikasi web berbasis PHP Laravel dan pengelolaan server Linux VPS. Mencakup NetMon (manajemen MikroTik API, PPPoE, voucher hotspot QRIS), Catet Aja (kasir POS offline-first UMKM), SakuBio, serta portal samrifa.com yang terintegrasi CRM Leads dan otomasi WhatsApp.',
+                tech: 'PHP Laravel, Tailwind CSS, MySQL, MikroTik API, Linux VPS, Nginx SSL',
+                role: 'Founder & Web Developer',
                 liveUrl: 'https://samrifa.com',
                 liveLabel: 'Kunjungi samrifa.com',
                 articleSlug: '',
                 challenges: [
-                    'Ekosistem Multi-Aplikasi Terpadu: Menghubungkan website utama, sistem CRM Leads, analitik Umami, dan gateway WhatsApp AI dalam satu arsitektur aman.',
-                    'Keamanan & Optimasi Pencarian: Dilengkapi security headers, rate-limiting, anti-bot, serta struktur SEO dan GEO lengkap.'
+                    'Aplikasi Web Produksi Berbasis Laravel: Membangun dan merawat NetMon, Catet Aja, SakuBio, dan samrifa.com di atas infrastruktur Linux VPS.',
+                    'Integrasi Operasional Nyata: Menghubungkan MikroTik RouterOS API, pembayaran QRIS, analitik, dan WhatsApp Gateway secara aman.'
                 ]
             },
             {

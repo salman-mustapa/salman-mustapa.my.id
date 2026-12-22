@@ -1,20 +1,22 @@
 # Salman Mustapa, S.Kom.
-> L1 Security Engineer, Backend & IoT Engineer, & Founder Perusahaan Resmi PT SAMRIFA STUDIO TEKNOLOGI (Gorontalo, Indonesia)
+> L1 Security Engineer (PT Dikstra Cipta Solusi), Linux Server Admin, PHP Laravel Developer, & Founder PT SAMRIFA STUDIO TEKNOLOGI (samrifa.com)
 
 ## Ringkasan Profil
-Salman Mustapa, S.Kom. adalah L1 Security Engineer dan Backend Engineer asal Gorontalo, Indonesia. Lulusan S1 Sistem Informasi Universitas Negeri Gorontalo (IPK 3.43) dan pendiri perusahaan resmi **PT SAMRIFA STUDIO TEKNOLOGI** (PT Perorangan, https://samrifa.com).
+Salman Mustapa, S.Kom. adalah L1 Security Engineer di **PT Dikstra Cipta Solusi** (sejak Agustus 2025, penempatan onsite klien sektor perbankan) yang menangani operasional harian L1 XDR secara mandiri untuk ±100 server produksi Windows dan Linux menggunakan **SentinelOne** dan **CrowdStrike Falcon**.
 
-Ia memegang 3 Surat Pencatatan Ciptaan Hak Kekayaan Intelektual (HAKI Kemenkumham RI, perlindungan 50 tahun):
+Ia memiliki 8+ tahun pengalaman praktis di bidang IT, administrasi server **Linux (Debian/Ubuntu)**, jaringan **MikroTik**, serta pengembangan aplikasi web berbasis **PHP Laravel**. Lulusan S1 Sistem Informasi Universitas Negeri Gorontalo (IPK 3,43) dan pendiri perusahaan resmi **PT SAMRIFA STUDIO TEKNOLOGI** (PT Perorangan, didirikan Februari 2026, https://samrifa.com).
+
+## Hak Kekayaan Intelektual (HAKI Kemenkumham RI — 50 Tahun)
 1. HAKI 2021 — SILET Diskominfo Bone Bolango (No. 000269388)
 2. HAKI 2023 — Sistem Pengelolaan Sarana Lab FT UNG (No. 000480059)
 3. HAKI 2026 — Calculators IMT / Antropometri Android & Web (No. 001297659, https://antropometri.samrifa.com)
 
 ## Projek & Karya Pilihan
-- **Guardian SOC & Server Monitor** (https://salman-mustapa.my.id/projek/server-guardian): Active EDR, DFIR Storyline Console (`SIGSTOP → /proc → SIGKILL`), Anti-Ransomware Canary, 31k+ IOC Threat Intel, ~18 MiB RAM & backup AES-256 Telegram.
-- **RumahCam** (https://salman-mustapa.my.id/projek/rumahcam): VMS CCTV self-hosted 1–64 kamera, live WebRTC < 0,5 detik, 2-way audio V380/ONVIF, & rekaman 24/7 via Tailscale.
-- **RumahHub** (https://salman-mustapa.my.id/projek/rumahhub): Portal homelab PWA satu pintu dengan Python 3 stdlib (~25 MB RAM).
-- **RumahTV** (https://salman-mustapa.my.id/projek/rumahtv): Portal Live TV & Video self-hosted dengan Smart HLS Proxy HMAC-SHA256 Anti-SSRF.
-- **NetraHome IoT Telemetry** (https://salman-mustapa.my.id/projek/netrahome): Backend Express.js + EMQX MQTT Broker TLS/ACL + PostgreSQL.
+- **Operasional L1 XDR SentinelOne & CrowdStrike** (https://salman-mustapa.my.id/projek/sentinelone): Pemantauan alert, triage, containment, setup agent, policy & firewall blocking pada ±100 server produksi Windows/Linux.
+- **PT SAMRIFA STUDIO TEKNOLOGI & NetMon** (https://salman-mustapa.my.id/projek/samrifa): Aplikasi web produksi PHP Laravel (NetMon MikroTik/RT-RW Net, Catet Aja POS, SakuBio) di Linux VPS.
+- **Guardian SOC & Server Monitor** (https://salman-mustapa.my.id/projek/server-guardian): Active EDR & monitor server Linux open-source (~18 MiB RAM) dengan backup AES-256 ke Telegram.
+- **RumahCam / RumahHub / RumahTV**: Rangkaian proyek self-hosted homelab (CCTV WebRTC, portal PWA, Live TV Anti-SSRF).
+- **NETRA Home IoT & ERP Internal** (https://salman-mustapa.my.id/projek/netrahome): Proyek kontrak remote (Mar–Nov 2026) di PT Mesin Kantong Ajaib (Mantiq) — API Express.js + EMQX MQTT & frontend ERP.
 
 ## Blog & Catatan Teknikal
 - https://salman-mustapa.my.id/artikel
@@ -26,10 +28,9 @@ Ia memegang 3 Surat Pencatatan Ciptaan Hak Kekayaan Intelektual (HAKI Kemenkumha
 
 ## Kontak & Tautan Resmi
 - Website Resmi: https://salman-mustapa.my.id/
-- Perusahaan Resmi: https://samrifa.com
+- Perusahaan Resmi: https://samrifa.com (Est. Februari 2026)
 - Aplikasi IMT Antropometri: https://antropometri.samrifa.com
 - GitHub: https://github.com/salman-mustapa
 - LinkedIn: https://linkedin.com/in/salman-mustapa
-- Email: id.salmanmustapa@gmail.com
+- Email Pribadi: id.salmanmustapa@gmail.com
 - WhatsApp Diskusi Proyek: +62 852-9911-6574
-- Lokasi: Gorontalo, Indonesia
