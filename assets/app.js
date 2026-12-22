@@ -290,27 +290,41 @@
         grid.innerHTML = list.map((p, idx) => {
             const href = '/projek/' + sanitizeSlug(p.id);
             const liveHref = safeUrl(p.liveUrl);
+            const thumbSrc = safeUrl(p.image);
             return `
-                <article class="surface-card surface-card-interactive project-card-enter overflow-hidden flex flex-col justify-between" style="animation-delay: ${Math.min(idx * 50, 260)}ms">
+                <article class="surface-card surface-card-interactive project-card-enter overflow-hidden flex flex-col justify-between group" style="animation-delay: ${Math.min(idx * 50, 260)}ms">
                     <div>
-                        <div class="cover-grid-bg relative px-5 pt-4 pb-4 bg-slate-50 dark:bg-[#0d1118] border-b border-slate-200/70 dark:border-slate-800">
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                                    ${escapeHtml(p.badge)}
-                                </span>
-                                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(p.year)}</span>
+                        ${thumbSrc ? `
+                            <a href="${href}" data-spa-route="${href}" class="block relative aspect-[16/9] overflow-hidden bg-[#0c1018] border-b border-slate-200/70 dark:border-slate-800">
+                                <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(p.title)}" loading="lazy"
+                                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+                                <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-[#090b0f]/85 text-emerald-400 border border-emerald-500/35 backdrop-blur-xs">
+                                        ${escapeHtml(p.badge)}
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-[#090b0f]/80 text-slate-300 border border-white/10 backdrop-blur-xs">${escapeHtml(p.year)}</span>
+                                </div>
+                            </a>
+                        ` : `
+                            <div class="cover-grid-bg relative px-5 pt-4 pb-4 bg-slate-50 dark:bg-[#0d1118] border-b border-slate-200/70 dark:border-slate-800">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                                        ${escapeHtml(p.badge)}
+                                    </span>
+                                    <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(p.year)}</span>
+                                </div>
                             </div>
-                            <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-md bg-white dark:bg-[#11151d] border border-slate-200 dark:border-slate-700 text-emerald-500 flex items-center justify-center shrink-0">
+                        `}
+
+                        <div class="p-5 space-y-3">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-md bg-slate-100 dark:bg-[#0d1118] border border-slate-200 dark:border-slate-700 text-emerald-500 flex items-center justify-center shrink-0">
                                     <i data-lucide="${escapeHtml(p.icon)}" class="w-4 h-4"></i>
                                 </div>
                                 <h3 class="font-bold text-[15px] leading-snug text-slate-900 dark:text-slate-100">
                                     <a href="${href}" data-spa-route="${href}" class="hover:text-emerald-400 transition-colors">${escapeHtml(p.title)}</a>
                                 </h3>
                             </div>
-                        </div>
-
-                        <div class="p-5 space-y-3.5">
                             <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
                                 ${escapeHtml(p.desc)}
                             </p>
@@ -327,7 +341,7 @@
                     <div class="px-5 py-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-3">
                         <a href="${href}" data-spa-route="${href}"
                             class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1">
-                            <span>Lihat detail</span>
+                            <span>Lihat detail lengkap</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </a>
                         ${liveHref ? `
@@ -648,6 +662,12 @@
 
         const liveHref = safeUrl(p.liveUrl);
         const artHref = p.articleSlug ? '/artikel/' + sanitizeSlug(p.articleSlug) : '';
+        const heroImg = safeUrl(p.image);
+        const overviewParagraphs = String(p.overview || p.desc || '')
+            .split(/\n\n+/)
+            .map(s => s.trim())
+            .filter(Boolean);
+        const otherProjects = DATA.projects.filter(item => item.id !== p.id).slice(0, 3);
 
         root.innerHTML = `
             <div class="space-y-8">
@@ -663,6 +683,8 @@
                     <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
                         <span class="px-2.5 py-0.5 rounded bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 font-semibold">${escapeHtml(p.badge)}</span>
                         <span class="text-slate-500 dark:text-slate-400">${escapeHtml(p.year)}</span>
+                        <span class="text-slate-400">&middot;</span>
+                        <span class="text-slate-500 dark:text-slate-400">${escapeHtml(p.role)}</span>
                     </div>
 
                     <div class="flex items-start gap-4">
@@ -680,20 +702,65 @@
                     </div>
                 </section>
 
+                ${heroImg ? `
+                    <figure class="surface-card overflow-hidden">
+                        <div class="bg-[#0c1018] aspect-[16/9] max-h-[520px] w-full flex items-center justify-center overflow-hidden">
+                            <img src="${escapeHtml(heroImg)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover">
+                        </div>
+                        ${p.imageCaption ? `<figcaption class="px-5 py-3 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/80 dark:border-slate-800">${escapeHtml(p.imageCaption)}</figcaption>` : ''}
+                    </figure>
+                ` : ''}
+
                 <div class="grid lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-8 space-y-8">
-                        <section class="surface-card p-6 sm:p-8 space-y-3">
+                        <section class="surface-card p-6 sm:p-8 space-y-3.5">
                             <h2 class="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
                                 <i data-lucide="file-text" class="w-4 h-4"></i>
-                                <span>Ringkasan &amp; Arsitektur</span>
+                                <span>Ringkasan &amp; Latar Belakang</span>
                             </h2>
-                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 prose-justify">${escapeHtml(p.overview || p.desc)}</p>
+                            <div class="space-y-3.5 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300">
+                                ${overviewParagraphs.map(para => `<p class="prose-justify">${escapeHtml(para)}</p>`).join('')}
+                            </div>
                         </section>
 
-                        <section class="space-y-3">
+                        ${Array.isArray(p.architecture) && p.architecture.length ? `
+                            <section class="space-y-3.5">
+                                <h2 class="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
+                                    <i data-lucide="git-merge" class="w-4 h-4"></i>
+                                    <span>Alur Arsitektur Sistem</span>
+                                </h2>
+                                <div class="grid sm:grid-cols-2 gap-3.5">
+                                    ${p.architecture.map(node => `
+                                        <div class="surface-card p-4 space-y-1.5 border-l-2 border-l-emerald-500/70">
+                                            <p class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(node.step)}</p>
+                                            <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(node.detail)}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </section>
+                        ` : ''}
+
+                        ${Array.isArray(p.features) && p.features.length ? `
+                            <section class="space-y-3.5">
+                                <h2 class="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
+                                    <i data-lucide="layers" class="w-4 h-4"></i>
+                                    <span>Fitur &amp; Kapabilitas Lengkap</span>
+                                </h2>
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    ${p.features.map(feat => `
+                                        <div class="surface-card p-5 space-y-2">
+                                            <h3 class="font-bold text-sm text-slate-900 dark:text-slate-100 leading-snug">${escapeHtml(feat.title)}</h3>
+                                            <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(feat.detail)}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </section>
+                        ` : ''}
+
+                        <section class="space-y-3.5">
                             <h2 class="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
                                 <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                                <span>Poin Teknis &amp; Penyelesaian Masalah</span>
+                                <span>Tantangan Teknis &amp; Solusi</span>
                             </h2>
                             <ul class="space-y-3 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300">
                                 ${(p.challenges || []).map(ch => `
@@ -704,47 +771,120 @@
                                 `).join('')}
                             </ul>
                         </section>
+
+                        ${p.quickStart ? `
+                            <section class="space-y-3">
+                                <h2 class="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
+                                    <i data-lucide="terminal" class="w-4 h-4"></i>
+                                    <span>Referensi Instalasi Cepat (Docker / Linux)</span>
+                                </h2>
+                                <div class="code-block-wrap">
+                                    <div class="code-block-header">
+                                        <span>bash · quick-start</span>
+                                        <button type="button" class="btn-copy-code px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-slate-200 cursor-pointer">Salin</button>
+                                    </div>
+                                    <pre><code>${escapeHtml(p.quickStart)}</code></pre>
+                                </div>
+                            </section>
+                        ` : ''}
                     </div>
 
-                    <aside class="lg:col-span-4 surface-card p-6 space-y-5">
-                        <div>
-                            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Teknologi Utama</p>
-                            <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1">${escapeHtml(p.tech)}</p>
-                        </div>
-                        <div>
-                            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Peran</p>
-                            <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1">${escapeHtml(p.role)}</p>
+                    <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+                        <div class="surface-card p-6 space-y-5">
+                            ${Array.isArray(p.specs) && p.specs.length ? `
+                                <div class="space-y-3">
+                                    <p class="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">Spesifikasi Teknis</p>
+                                    <dl class="divide-y divide-slate-200/70 dark:divide-slate-800 text-xs">
+                                        ${p.specs.map(spec => `
+                                            <div class="py-2.5 first:pt-0 last:pb-0">
+                                                <dt class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(spec.label)}</dt>
+                                                <dd class="font-semibold text-slate-900 dark:text-slate-100 mt-0.5 leading-snug">${escapeHtml(spec.value)}</dd>
+                                            </div>
+                                        `).join('')}
+                                    </dl>
+                                </div>
+                            ` : `
+                                <div>
+                                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Teknologi Utama</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1">${escapeHtml(p.tech)}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Peran</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1">${escapeHtml(p.role)}</p>
+                                </div>
+                            `}
+
+                            ${Array.isArray(p.references) && p.references.length ? `
+                                <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-2">
+                                    <p class="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">Referensi &amp; Dokumentasi</p>
+                                    <ul class="space-y-2 text-xs">
+                                        ${p.references.map(ref => {
+                                            const rUrl = safeUrl(ref.url);
+                                            if (!rUrl) return '';
+                                            return ref.internal
+                                                ? `<li><a href="${escapeHtml(rUrl)}" data-spa-route="${escapeHtml(rUrl)}" class="text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i><span>${escapeHtml(ref.label)}</span></a></li>`
+                                                : `<li><a href="${escapeHtml(rUrl)}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1.5"><i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i><span>${escapeHtml(ref.label)}</span></a></li>`;
+                                        }).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+
+                            <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                                ${liveHref ? `
+                                    <a href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer"
+                                        class="btn-primary-cta w-full py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2">
+                                        <span>${escapeHtml(p.liveLabel || 'Buka Tautan')}</span>
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                ` : ''}
+                                ${artHref ? `
+                                    <a href="${artHref}" data-spa-route="${artHref}"
+                                        class="btn-secondary-cta w-full py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2">
+                                        <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-500"></i>
+                                        <span>Baca Artikel Bedah Arsitektur</span>
+                                    </a>
+                                ` : ''}
+                                <button type="button" data-open-wa-modal data-wa-context="${escapeHtml('Projek: ' + p.title)}"
+                                    class="btn-secondary-cta w-full py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2 cursor-pointer">
+                                    <span class="text-[#25D366] inline-flex">${WA_ICON_SVG}</span>
+                                    <span>Diskusikan Proyek Serupa (WA)</span>
+                                </button>
+                                <a href="/projek" data-spa-route="/projek"
+                                    class="block text-center text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-emerald-400 pt-1">
+                                    &larr; Kembali ke semua projek
+                                </a>
+                            </div>
                         </div>
 
-                        <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
-                            ${liveHref ? `
-                                <a href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer"
-                                    class="btn-primary-cta w-full py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2">
-                                    <span>${escapeHtml(p.liveLabel || 'Buka Tautan')}</span>
-                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                                </a>
-                            ` : ''}
-                            ${artHref ? `
-                                <a href="${artHref}" data-spa-route="${artHref}"
-                                    class="btn-secondary-cta w-full py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2">
-                                    <i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-500"></i>
-                                    <span>Baca Artikel Bedah Arsitektur</span>
-                                </a>
-                            ` : ''}
-                            <button type="button" data-open-wa-modal data-wa-context="${escapeHtml('Projek: ' + p.title)}"
-                                class="btn-secondary-cta w-full py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2 cursor-pointer">
-                                <span class="text-[#25D366] inline-flex">${WA_ICON_SVG}</span>
-                                <span>Diskusikan Proyek Serupa (WA)</span>
-                            </button>
-                            <a href="/projek" data-spa-route="/projek"
-                                class="block text-center text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-emerald-400 pt-1">
-                                &larr; Kembali ke semua projek
-                            </a>
+                        <div class="surface-card p-5 space-y-3">
+                            <p class="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">Projek Lainnya</p>
+                            <div class="space-y-2.5">
+                                ${otherProjects.map(op => {
+                                    const oHref = '/projek/' + sanitizeSlug(op.id);
+                                    return `
+                                        <a href="${oHref}" data-spa-route="${oHref}" class="block p-3 rounded-md bg-slate-50 dark:bg-[#0d1118] border border-slate-200/70 dark:border-slate-800 hover:border-emerald-500/40 transition-colors space-y-1">
+                                            <span class="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">${escapeHtml(op.badge)} &middot; ${escapeHtml(op.year)}</span>
+                                            <p class="text-xs font-bold text-slate-900 dark:text-slate-100 leading-snug">${escapeHtml(op.title)}</p>
+                                        </a>
+                                    `;
+                                }).join('')}
+                            </div>
                         </div>
                     </aside>
                 </div>
             </div>
         `;
+
+        root.querySelectorAll('.btn-copy-code').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const pre = btn.closest('.code-block-wrap')?.querySelector('pre');
+                if (!pre || !navigator.clipboard) return;
+                navigator.clipboard.writeText(pre.textContent || '').then(() => {
+                    btn.textContent = 'Tersalin ✓';
+                    setTimeout(() => { btn.textContent = 'Salin'; }, 1800);
+                }).catch(() => {});
+            });
+        });
 
         if (window.lucide) window.lucide.createIcons();
     }

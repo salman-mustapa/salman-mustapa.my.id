@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="35%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0c1018" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#0c1018"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+
+  <!-- Desktop / Smart TV Player -->
+  <rect x="96" y="86" width="760" height="548" rx="14" fill="#111622" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5"/>
+  <rect x="96" y="86" width="760" height="52" rx="14" fill="#151c2a"/>
+  <rect x="96" y="124" width="760" height="14" fill="#151c2a"/>
+  <circle cx="126" cy="112" r="5.5" fill="#10b981"/>
+  <text x="144" y="117" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="15" font-weight="700">RumahTV Hybrid Player</text>
+  <rect x="652" y="99" width="184" height="26" rx="6" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.45"/>
+  <text x="668" y="116" fill="#34d399" font-family="monospace" font-size="11" font-weight="700">HMAC-SHA256 ANTI-SSRF</text>
+
+  <!-- 16:9 Broadcast Screen -->
+  <rect x="122" y="158" width="708" height="332" rx="10" fill="#0b1220" stroke="#10b981" stroke-opacity="0.4"/>
+  <rect x="142" y="176" width="94" height="24" rx="5" fill="#dc2626"/>
+  <circle cx="156" cy="188" r="4" fill="#ffffff"/>
+  <text x="167" y="192" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">LIVE 1080p</text>
+  <rect x="676" y="176" width="134" height="24" rx="5" fill="#0c1018" fill-opacity="0.8" stroke="#334155"/>
+  <text x="690" y="192" fill="#34d399" font-family="monospace" font-size="11">HLS + YT HYBRID</text>
+
+  <!-- Stylized broadcast waves -->
+  <circle cx="476" cy="322" r="64" stroke="#10b981" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="476" cy="322" r="42" stroke="#10b981" stroke-opacity="0.55" stroke-width="2"/>
+  <polygon points="466,304 498,322 466,340" fill="#10b981"/>
+  <text x="356" y="426" fill="#94a3b8" font-family="monospace" font-size="12">90+ FTA VERIFIED · 12+ YOUTUBE LIVE 24H</text>
+
+  <!-- Channel Strip -->
+  <g font-family="monospace" font-size="11">
+    <rect x="122" y="510" width="166" height="98" rx="8" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.55"/>
+    <text x="138" y="538" fill="#34d399" font-weight="700">CH 01 · HD</text>
+    <text x="138" y="564" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">KOMPASTV</text>
+    <text x="138" y="588" fill="#94a3b8">YouTube 1080p</text>
+
+    <rect x="302" y="510" width="166" height="98" rx="8" fill="#0d121d" stroke="#334155"/>
+    <text x="318" y="538" fill="#38bdf8" font-weight="700">CH 02 · HD</text>
+    <text x="318" y="564" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">CNN Indonesia</text>
+    <text x="318" y="588" fill="#94a3b8">Live 24 Jam</text>
+
+    <rect x="482" y="510" width="166" height="98" rx="8" fill="#0d121d" stroke="#334155"/>
+    <text x="498" y="538" fill="#34d399" font-weight="700">CH 03 · FTA</text>
+    <text x="498" y="564" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Metro TV</text>
+    <text x="498" y="588" fill="#94a3b8">HLS Proxy Safe</text>
+
+    <rect x="662" y="510" width="168" height="98" rx="8" fill="#0d121d" stroke="#334155"/>
+    <text x="678" y="538" fill="#fbbf24" font-weight="700">STB EXPORT</text>
+    <text x="678" y="564" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">/playlist.m3u</text>
+    <text x="678" y="588" fill="#94a3b8">TiviMate / VLC</text>
+  </g>
+
+  <!-- Right Mobile PWA Mockup -->
+  <rect x="900" y="86" width="284" height="548" rx="28" fill="#111622" stroke="#334155" stroke-width="2"/>
+  <rect x="920" y="120" width="244" height="140" rx="10" fill="#0b1220" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="936" y="146" fill="#34d399" font-family="monospace" font-size="11" font-weight="700">STICKY 16:9 PWA</text>
+  <polygon points="1032,174 1060,190 1032,206" fill="#10b981"/>
+  <text x="936" y="242" fill="#94a3b8" font-family="monospace" font-size="10">0% CPU on YouTube Embed</text>
+
+  <g font-family="monospace" font-size="11">
+    <rect x="920" y="280" width="244" height="56" rx="8" fill="#151d2e" stroke="#334155"/>
+    <text x="936" y="304" fill="#f1f5f9" font-weight="700">2-Stage Segment Probe</text>
+    <text x="936" y="322" fill="#94a3b8" font-size="10">Verify .ts/.m4s stream bytes</text>
+
+    <rect x="920" y="348" width="244" height="56" rx="8" fill="#151d2e" stroke="#334155"/>
+    <text x="936" y="372" fill="#34d399" font-weight="700">Anti-SSRF Hop Guard</text>
+    <text x="936" y="390" fill="#94a3b8" font-size="10">Blocks private/loopback IPs</text>
+
+    <rect x="920" y="416" width="244" height="56" rx="8" fill="#151d2e" stroke="#334155"/>
+    <text x="936" y="440" fill="#f1f5f9" font-weight="700">YouTube Search Live</text>
+    <text x="936" y="458" fill="#94a3b8" font-size="10">Zero API Key · 1-Click Save</text>
+
+    <rect x="920" y="484" width="244" height="56" rx="8" fill="#151d2e" stroke="#334155"/>
+    <text x="936" y="508" fill="#f1f5f9" font-weight="700">Remote Keyboard Nav</text>
+    <text x="936" y="526" fill="#94a3b8" font-size="10">CH- / CH+ / Mute / Fullscreen</text>
+  </g>
+  <!-- Bottom 4-Tab Mobile Dock -->
+  <rect x="920" y="566" width="244" height="44" rx="10" fill="#0d121d" stroke="#334155"/>
+  <text x="936" y="592" fill="#34d399" font-family="monospace" font-size="10" font-weight="700">TV</text>
+  <text x="984" y="592" fill="#94a3b8" font-family="monospace" font-size="10">CARI</text>
+  <text x="1044" y="592" fill="#94a3b8" font-family="monospace" font-size="10">FAV</text>
+  <text x="1096" y="592" fill="#94a3b8" font-family="monospace" font-size="10">M3U</text>
+</svg>

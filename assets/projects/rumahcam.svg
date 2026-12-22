@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0c1018" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="camFeed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0b131e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#0c1018"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+
+  <!-- Main VMS Window -->
+  <rect x="112" y="76" width="1056" height="568" rx="14" fill="#111622" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5"/>
+  <!-- Window Header -->
+  <rect x="112" y="76" width="1056" height="54" rx="14" fill="#151c2a"/>
+  <rect x="112" y="116" width="1056" height="14" fill="#151c2a"/>
+  <line x1="112" y1="130" x2="1168" y2="130" stroke="#334155" stroke-opacity="0.5"/>
+  <circle cx="144" cy="103" r="6" fill="#10b981"/>
+  <text x="164" y="108" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700">RumahCam VMS</text>
+  <rect x="308" y="90" width="122" height="26" rx="6" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-opacity="0.4"/>
+  <circle cx="324" cy="103" r="4" fill="#10b981"/>
+  <text x="336" y="107" fill="#34d399" font-family="monospace" font-size="12" font-weight="600">WebRTC &lt;0.5s</text>
+
+  <rect x="850" y="90" width="136" height="26" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="866" y="107" fill="#94a3b8" font-family="monospace" font-size="12">WALL: 2x2 / 64</text>
+  <rect x="998" y="90" width="144" height="26" rx="6" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.35"/>
+  <text x="1016" y="107" fill="#34d399" font-family="monospace" font-size="12">TAILSCALE TLS</text>
+
+  <!-- 2x2 Camera Wall (Left) -->
+  <!-- Cam 1 -->
+  <rect x="140" y="154" width="350" height="214" rx="10" fill="url(#camFeed)" stroke="#10b981" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="156" y="168" width="96" height="22" rx="4" fill="#0c1018" fill-opacity="0.85"/>
+  <circle cx="168" cy="179" r="3.5" fill="#10b981"/>
+  <text x="178" y="183" fill="#e2e8f0" font-family="monospace" font-size="11">CAM-01 TERAS</text>
+  <rect x="404" y="168" width="72" height="22" rx="4" fill="#0c1018" fill-opacity="0.85"/>
+  <text x="415" y="183" fill="#34d399" font-family="monospace" font-size="11">V380 2WAY</text>
+  <!-- Architectural scene wireframe -->
+  <path d="M164 334 L268 260 L374 260 L466 334" stroke="#10b981" stroke-opacity="0.25" stroke-width="1.5"/>
+  <rect x="276" y="220" width="90" height="62" rx="4" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="294" y="256" fill="#34d399" font-family="monospace" font-size="12">ZOOM 6.0x</text>
+  <rect x="156" y="332" width="318" height="22" rx="4" fill="#0c1018" fill-opacity="0.75"/>
+  <text x="166" y="347" fill="#94a3b8" font-family="monospace" font-size="10">REC 24/7 MP4 +faststart · -c:v copy · 1080p</text>
+
+  <!-- Cam 2 -->
+  <rect x="508" y="154" width="350" height="214" rx="10" fill="url(#camFeed)" stroke="#334155" stroke-opacity="0.7"/>
+  <rect x="524" y="168" width="110" height="22" rx="4" fill="#0c1018" fill-opacity="0.85"/>
+  <circle cx="536" cy="179" r="3.5" fill="#10b981"/>
+  <text x="546" y="183" fill="#e2e8f0" font-family="monospace" font-size="11">CAM-02 GARASI</text>
+  <rect x="784" y="168" width="58" height="22" rx="4" fill="#0c1018" fill-opacity="0.85"/>
+  <text x="794" y="183" fill="#38bdf8" font-family="monospace" font-size="11">ONVIF</text>
+  <circle cx="683" cy="264" r="34" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.5"/>
+  <circle cx="683" cy="264" r="16" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.5"/>
+  <line x1="635" y1="264" x2="731" y2="264" stroke="#94a3b8" stroke-opacity="0.25"/>
+  <line x1="683" y1="216" x2="683" y2="312" stroke="#94a3b8" stroke-opacity="0.25"/>
+  <rect x="524" y="332" width="318" height="22" rx="4" fill="#0c1018" fill-opacity="0.75"/>
+  <text x="534" y="347" fill="#94a3b8" font-family="monospace" font-size="10">go2rtc Hot Keyframe Cache · 0.34s latency</text>
+
+  <!-- Cam 3 -->
+  <rect x="140" y="384" width="350" height="214" rx="10" fill="url(#camFeed)" stroke="#334155" stroke-opacity="0.7"/>
+  <rect x="156" y="398" width="114" height="22" rx="4" fill="#0c1018" fill-opacity="0.85"/>
+  <circle cx="168" cy="409" r="3.5" fill="#10b981"/>
+  <text x="178" y="413" fill="#e2e8f0" font-family="monospace" font-size="11">CAM-03 GERBANG</text>
+  <path d="M180 510 Q240 462 315 496 T450 480" stroke="#10b981" stroke-opacity="0.55" stroke-width="2" fill="none"/>
+  <rect x="156" y="562" width="318" height="22" rx="4" fill="#0c1018" fill-opacity="0.75"/>
+  <text x="166" y="577" fill="#94a3b8" font-family="monospace" font-size="10">RTSP :554 · Auto-Discovery LAN Active</text>
+
+  <!-- Cam 4 -->
+  <rect x="508" y="384" width="350" height="214" rx="10" fill="url(#camFeed)" stroke="#334155" stroke-opacity="0.7"/>
+  <rect x="524" y="398" width="118" height="22" rx="4" fill="#0c1018" fill-opacity="0.85"/>
+  <circle cx="536" cy="409" r="3.5" fill="#10b981"/>
+  <text x="546" y="413" fill="#e2e8f0" font-family="monospace" font-size="11">CAM-04 SAMPING</text>
+  <!-- Audio 2-way waveform -->
+  <g stroke="#10b981" stroke-width="3" stroke-linecap="round">
+    <line x1="600" y1="494" x2="600" y2="508"/>
+    <line x1="614" y1="482" x2="614" y2="520"/>
+    <line x1="628" y1="470" x2="628" y2="532"/>
+    <line x1="642" y1="488" x2="642" y2="514"/>
+    <line x1="656" y1="464" x2="656" y2="538"/>
+    <line x1="670" y1="478" x2="670" y2="524"/>
+    <line x1="684" y1="472" x2="684" y2="530"/>
+    <line x1="698" y1="486" x2="698" y2="516"/>
+    <line x1="712" y1="476" x2="712" y2="526"/>
+    <line x1="726" y1="490" x2="726" y2="512"/>
+    <line x1="740" y1="484" x2="740" y2="518"/>
+    <line x1="754" y1="494" x2="754" y2="508"/>
+  </g>
+  <rect x="524" y="562" width="318" height="22" rx="4" fill="#0c1018" fill-opacity="0.75"/>
+  <text x="534" y="577" fill="#34d399" font-family="monospace" font-size="10">IMA-ADPCM 27.1dB · AES-128 Talkback</text>
+
+  <!-- Right Control & Architecture Panel -->
+  <rect x="880" y="154" width="262" height="444" rx="10" fill="#0d121d" stroke="#334155" stroke-opacity="0.7"/>
+  <text x="902" y="186" fill="#34d399" font-family="monospace" font-size="11" font-weight="700">PIPELINE ARSITEKTUR</text>
+  <rect x="902" y="202" width="218" height="44" rx="8" fill="#151d2e" stroke="#334155"/>
+  <text x="916" y="220" fill="#f1f5f9" font-family="monospace" font-size="12" font-weight="700">V380 / RTSP / ONVIF</text>
+  <text x="916" y="236" fill="#94a3b8" font-family="monospace" font-size="10">1x Stream per Camera</text>
+
+  <path d="M1011 246 L1011 268" stroke="#10b981" stroke-width="2"/>
+  <rect x="902" y="270" width="218" height="44" rx="8" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="916" y="288" fill="#34d399" font-family="monospace" font-size="12" font-weight="700">go2rtc Hot Cache</text>
+  <text x="916" y="304" fill="#cbd5e1" font-family="monospace" font-size="10">WebRTC → MSE → HLS</text>
+
+  <path d="M1011 314 L1011 336" stroke="#10b981" stroke-width="2"/>
+  <rect x="902" y="338" width="218" height="44" rx="8" fill="#151d2e" stroke="#334155"/>
+  <text x="916" y="356" fill="#f1f5f9" font-family="monospace" font-size="12" font-weight="700">FFmpeg 24/7 Recorder</text>
+  <text x="916" y="372" fill="#94a3b8" font-family="monospace" font-size="10">15m MP4 +faststart · 50GB</text>
+
+  <line x1="902" y1="406" x2="1120" y2="406" stroke="#334155" stroke-opacity="0.5"/>
+  <text x="902" y="432" fill="#94a3b8" font-family="monospace" font-size="11" font-weight="700">KONTROL FULLSCREEN FAB</text>
+  <g font-family="monospace" font-size="11">
+    <rect x="902" y="446" width="104" height="32" rx="6" fill="#151d2e" stroke="#334155"/>
+    <text x="920" y="466" fill="#e2e8f0">PTZ D-Pad</text>
+    <rect x="1016" y="446" width="104" height="32" rx="6" fill="#151d2e" stroke="#334155"/>
+    <text x="1032" y="466" fill="#e2e8f0">Mic 2-Arah</text>
+    <rect x="902" y="488" width="104" height="32" rx="6" fill="#151d2e" stroke="#334155"/>
+    <text x="920" y="508" fill="#e2e8f0">Sirene 10d</text>
+    <rect x="1016" y="488" width="104" height="32" rx="6" fill="#151d2e" stroke="#334155"/>
+    <text x="1032" y="508" fill="#e2e8f0">ONVIF Pass</text>
+  </g>
+  <rect x="902" y="534" width="218" height="44" rx="8" fill="#10b981" fill-opacity="0.1" stroke="#10b981" stroke-opacity="0.35"/>
+  <text x="916" y="553" fill="#34d399" font-family="monospace" font-size="11" font-weight="700">HTTPS :8443 + PIN ADMIN</text>
+  <text x="916" y="569" fill="#94a3b8" font-family="monospace" font-size="10">Zero Port Forwarding</text>
+</svg>

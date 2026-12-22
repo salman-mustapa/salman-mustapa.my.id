@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0c1018" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#0c1018"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+
+  <text x="120" y="114" fill="#34d399" font-family="monospace" font-size="13" font-weight="700">PROYEK KONTRAK REMOTE · MAR – NOV 2026</text>
+  <text x="120" y="152" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="28" font-weight="800">NETRA Home IoT Backend &amp; ERP Internal</text>
+
+  <!-- Architecture Flow -->
+  <rect x="120" y="218" width="230" height="200" rx="12" fill="#111622" stroke="#334155" stroke-width="1.5"/>
+  <text x="144" y="256" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="700">01 · DEVICES</text>
+  <text x="144" y="286" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Smart Home IoT</text>
+  <text x="144" y="316" fill="#94a3b8" font-family="monospace" font-size="12">• Sensor Telemetry</text>
+  <text x="144" y="340" fill="#94a3b8" font-family="monospace" font-size="12">• Relay Commands</text>
+  <text x="144" y="364" fill="#94a3b8" font-family="monospace" font-size="12">• Device Auth Token</text>
+  <text x="144" y="392" fill="#34d399" font-family="monospace" font-size="11">MQTTS TLS :8883</text>
+
+  <path d="M350 318 L414 318" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <polygon points="410,310 424,318 410,326" fill="#10b981"/>
+
+  <rect x="426" y="218" width="250" height="200" rx="12" fill="#10b981" fill-opacity="0.1" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="450" y="256" fill="#34d399" font-family="monospace" font-size="12" font-weight="700">02 · BROKER</text>
+  <text x="450" y="286" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="18" font-weight="700">EMQX MQTT Broker</text>
+  <text x="450" y="316" fill="#cbd5e1" font-family="monospace" font-size="12">• Per-Device ACL Rules</text>
+  <text x="450" y="340" fill="#cbd5e1" font-family="monospace" font-size="12">• Topic Isolation</text>
+  <text x="450" y="364" fill="#cbd5e1" font-family="monospace" font-size="12">• Command Routing</text>
+  <text x="450" y="392" fill="#34d399" font-family="monospace" font-size="11">REAL-TIME PUB/SUB</text>
+
+  <path d="M676 318 L740 318" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <polygon points="736,310 750,318 736,326" fill="#10b981"/>
+
+  <rect x="752" y="218" width="408" height="200" rx="12" fill="#111622" stroke="#334155" stroke-width="1.5"/>
+  <text x="776" y="256" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="700">03 · API &amp; ERP FRONTEND</text>
+  <text x="776" y="286" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Node.js / Express.js &amp; Web UI</text>
+  <text x="776" y="316" fill="#94a3b8" font-family="monospace" font-size="12">• REST API &amp; Role-Based Access Validation</text>
+  <text x="776" y="340" fill="#94a3b8" font-family="monospace" font-size="12">• Automation Storage &amp; Event Handlers</text>
+  <text x="776" y="364" fill="#94a3b8" font-family="monospace" font-size="12">• Internal ERP Frontend Modules</text>
+  <text x="776" y="392" fill="#34d399" font-family="monospace" font-size="11">PEER CODE REVIEW · WRITTEN TECH DOCS</text>
+
+  <!-- Bottom Metrics Strip -->
+  <rect x="120" y="468" width="1040" height="120" rx="12" fill="#111622" stroke="#334155" stroke-opacity="0.7"/>
+  <text x="152" y="514" fill="#94a3b8" font-family="monospace" font-size="12">KLIEN</text>
+  <text x="152" y="548" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="18" font-weight="700">PT Mesin Kantong Ajaib (Mantiq)</text>
+
+  <line x1="530" y1="490" x2="530" y2="566" stroke="#334155" stroke-opacity="0.6"/>
+  <text x="562" y="514" fill="#94a3b8" font-family="monospace" font-size="12">LINGKUP</text>
+  <text x="562" y="548" fill="#34d399" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Backend IoT MVP &amp; ERP UI</text>
+
+  <line x1="880" y1="490" x2="880" y2="566" stroke="#334155" stroke-opacity="0.6"/>
+  <text x="912" y="514" fill="#94a3b8" font-family="monospace" font-size="12">DURASI</text>
+  <text x="912" y="548" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Mar – Nov 2026</text>
+</svg>
