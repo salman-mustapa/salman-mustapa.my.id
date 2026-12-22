@@ -1041,7 +1041,7 @@
     }
 
     // =========================================================================
-    // Validated WhatsApp + DB + Leads CRM Inquiry Form
+    // Inquiry Form Handler
     // =========================================================================
     function initInquiryForm() {
         const form = document.getElementById('portfolio-inquiry-form');
@@ -1156,7 +1156,7 @@
             }
 
             if (submitBtn) submitBtn.disabled = true;
-            if (submitLabel) submitLabel.textContent = 'Menyimpan & mengirim WA...';
+            if (submitLabel) submitLabel.textContent = 'Mengirim...';
 
             try {
                 const res = await fetch(PORTFOLIO_API_ENDPOINT, {
@@ -1178,20 +1178,20 @@
 
                 if (data.whatsapp_sent) {
                     showFeedback('success', `
-                        <p class="font-semibold">Tersimpan di database! Pesan AI dari SAMRIFA (+62 852-9911-6574) sudah dikirim ke WhatsApp +${escapeHtml(phoneCheck.normalized)}.</p>
-                        <p class="text-xs mt-1 opacity-90">Cek WhatsApp Anda untuk lanjut obrolan proyek, atau buka langsung lewat tombol di bawah:</p>
+                        <p class="font-semibold">Pesan diterima! Balasan telah dikirim ke WhatsApp +${escapeHtml(phoneCheck.normalized)}.</p>
+                        <p class="text-xs mt-1 opacity-90">Silakan cek WhatsApp Anda, atau klik tombol di bawah untuk langsung melanjutkan chat:</p>
                         <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-2 rounded-md bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb857]">
-                           Buka Chat WhatsApp SAMRIFA &rarr;
+                           Buka WhatsApp &rarr;
                         </a>
                     `);
                 } else {
                     showFeedback('warning', `
-                        <p class="font-semibold">Pengajuan proyek Anda sudah tersimpan rapi di database SAMRIFA Group.</p>
-                        <p class="text-xs mt-1 opacity-90">Klik tombol di bawah untuk langsung lanjut chat di WhatsApp SAMRIFA (+62 852-9911-6574) agar AI langsung merespons:</p>
+                        <p class="font-semibold">Pesan Anda sudah diterima.</p>
+                        <p class="text-xs mt-1 opacity-90">Klik tombol di bawah untuk melanjutkan diskusi lewat WhatsApp:</p>
                         <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-2 rounded-md bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb857]">
-                           Lanjut ke WhatsApp SAMRIFA &rarr;
+                           Lanjut ke WhatsApp &rarr;
                         </a>
                     `);
                 }
@@ -1205,15 +1205,15 @@
             } catch (_) {
                 const waUrl = buildSamrifaWaUrl(payload);
                 showFeedback('warning', `
-                    <p class="font-semibold">Koneksi sedang sibuk, langsung lanjut lewat WhatsApp SAMRIFA (+62 852-9911-6574) saja ya:</p>
+                    <p class="font-semibold">Koneksi sedang sibuk, silakan lanjut langsung lewat WhatsApp:</p>
                     <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center gap-1.5 mt-2 px-3.5 py-2 rounded-md bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb857]">
-                       Buka WhatsApp SAMRIFA &rarr;
+                       Buka WhatsApp &rarr;
                     </a>
                 `);
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
-                if (submitLabel) submitLabel.textContent = 'Kirim Pengajuan Proyek';
+                if (submitLabel) submitLabel.textContent = 'Kirim Pesan';
             }
         });
 
@@ -1306,7 +1306,7 @@
 
             const greeting = {
                 role: 'assistant',
-                content: 'Halo! Saya asisten AI di portofolio Mas Salman (terhubung ke SAMRIFA Group). Boleh ceritakan kebutuhan proyek Anda — web full-stack Laravel, server Linux, jaringan MikroTik/Cisco, atau keamanan endpoint — nanti kalau sudah siap bisa langsung simpan nomor WA supaya balasan otomatis masuk dari nomor SAMRIFA (...6574).'
+                content: 'Halo! Ada yang bisa dibantu? Silakan ceritakan pertanyaan atau kebutuhan Anda di sini.'
             };
 
             const list = [greeting, ...chatHistory];
@@ -1344,8 +1344,8 @@
             }
             if (subtitleEl) {
                 subtitleEl.textContent = isAi
-                    ? 'Live Chat AI · Terhubung ke SAMRIFA'
-                    : 'AI & Tim SAMRIFA Siap Merespons';
+                    ? 'Online'
+                    : 'Siap membantu diskusi Anda';
             }
             if (isAi) {
                 renderChatMessages();
@@ -1414,7 +1414,7 @@
             } catch (_) {
                 chatHistory.push({
                     role: 'assistant',
-                    content: 'Koneksi chat sedang agak sibuk sebentar. Anda bisa klik ikon WhatsApp hijau di atas untuk direct ke WA pribadi Mas Salman (+62 821-5448-8769) atau kirim lewat form Pengajuan Proyek SAMRIFA ya.'
+                    content: 'Koneksi sedang sibuk sebentar. Anda bisa klik ikon WhatsApp hijau di kanan atas untuk langsung lanjut via WhatsApp ya.'
                 });
                 saveHistory();
             } finally {
@@ -1480,7 +1480,7 @@
             chatInput.style.height = Math.min(chatInput.scrollHeight, 96) + 'px';
         });
 
-        // Optional Save & Sync Conversation to WhatsApp + Leads CRM
+        // Optional WhatsApp handoff form
         syncToggleBtn?.addEventListener('click', () => {
             syncForm?.classList.toggle('hidden');
             if (syncForm && !syncForm.classList.contains('hidden')) {
@@ -1511,7 +1511,7 @@
                 .slice(0, 1200) || ('Ingin diskusi proyek dari ' + (currentContext || 'Live Chat Portofolio'));
 
             if (syncSubmit) syncSubmit.disabled = true;
-            if (syncStatus) syncStatus.textContent = 'Menyimpan & mengirim ke WhatsApp...';
+            if (syncStatus) syncStatus.textContent = 'Mengirim...';
 
             try {
                 const res = await fetch(PORTFOLIO_API_ENDPOINT, {
@@ -1531,8 +1531,8 @@
                 if (res.ok && data.ok) {
                     if (syncStatus) {
                         syncStatus.textContent = data.whatsapp_sent
-                            ? '✓ Tersimpan di DB & pesan AI (...6574) terkirim ke WA +' + phoneCheck.normalized + '!'
-                            : '✓ Tersimpan di DB & Leads! Klik ikon WA di atas untuk lanjut.';
+                            ? '✓ Terkirim ke WhatsApp +' + phoneCheck.normalized + '!'
+                            : '✓ Diterima! Klik ikon WhatsApp di atas untuk lanjut.';
                     }
                     syncForm.reset();
                 } else {
