@@ -1,37 +1,40 @@
-# Salman Mustapa, S.Kom. — Portfolio
+# Salman Mustapa, S.Kom. — Personal Portfolio
 
-[![GitHub Profile](https://img.shields.io/badge/GitHub-salman--mustapa-10b981?style=flat&logo=github)](https://github.com/salman-mustapa)
-[![Website](https://img.shields.io/badge/Website-salman--mustapa.my.id-059669?style=flat)](https://salman-mustapa.my.id)
+[![GitHub Profile](https://img.shields.io/badge/GitHub-salman--mustapa-059669?style=flat&logo=github)](https://github.com/salman-mustapa)
+[![Website](https://img.shields.io/badge/Website-salman--mustapa.my.id-0284c7?style=flat)](https://salman-mustapa.my.id)
 
-Situs portofolio resmi **Salman Mustapa, S.Kom.** — **L1 Security Engineer**, **Backend & IoT Engineer**, serta Founder **PT SAMRIFA STUDIO TEKNOLOGI** ([samrifa.com](https://samrifa.com)) di Gorontalo, Indonesia.
+Situs portofolio resmi **Salman Mustapa, S.Kom.** — **L1 Security Engineer** di PT Dikstra Cipta Solusi (2025–sekarang, operasional XDR **SentinelOne & CrowdStrike**), praktisi **Linux, MikroTik & Cisco Networking**, pengembang **Full-Stack Laravel**, pemegang **3 Hak Cipta HAKI RI**, sekaligus Founder **SAMRIFA** ([samrifa.com](https://samrifa.com), berdiri Februari 2026).
+
+---
 
 ## Ringkasan Fitur
 
-- **Profil, Karir, HAKI RI & Karya Pilihan**: Menampilkan peran L1 Security Engineer, 3 Hak Cipta HAKI Kemenkumham RI, serta proyek publik (*Server Guardian Monitor*, *RumahHub*, *RumahCam*, *RumahTV*, *NetraHome*, *SentinelOne XDR*, dll.).
-- **Formulir Proyek Terintegrasi Database, Leads CRM & WhatsApp AI**: Permintaan proyek dari `#kontak` otomatis tersimpan ke database, masuk ke `leads.samrifa.com`, dan memicu balasan WhatsApp otomatis melalui nomor WhatsApp resmi PT SAMRIFA STUDIO TEKNOLOGI yang terhubung dengan AI 9Router hingga deal.
-- **SEO, GEO & AI Discovery**: Dilengkapi Schema.org JSON-LD `@graph`, Open Graph, `sitemap.xml`, `robots.txt`, `llms.txt`, dan `llms-full.txt`.
-- **Responsif & Zoom-Safe**: Navbar ringkas 5 menu, tipografi fluid (`clamp`), smooth scrolling, scroll reveal (`prefers-reduced-motion` aware), dan mode terang/gelap.
+- **Profil Profesional & Karier**: Menampilkan pengalaman L1 Security Engineer (SOC / XDR), latar belakang Linux & jaringan, 3 sertifikat HAKI Kemenkumham RI, serta katalog 32+ repositori publik pilihan (*Server Guardian Monitor*, *RumahCam*, *RumahHub*, *RumahTV*, *NetMon*, *Lapak POS*, dll.).
+- **Halaman Detail Proyek & Artikel Teknikal**: Penjelasan arsitektur mendalam untuk setiap proyek unggulan serta artikel blog teknikal native di domain `salman-mustapa.my.id` dengan navigasi SPA-style yang bersih tanpa fragment `/index.html#`.
+- **Dual Jalur Kontak WhatsApp**:
+  - **Diskusi Pribadi Langsung**: Redirect langsung ke WhatsApp pribadi untuk kolaborasi atau diskusi santai.
+  - **Ajukan Proyek (Integrasi Database + AI SAMRIFA)**: Formulir modal chat menyimpan permintaan ke database, meneruskan ke Leads CRM, dan memicu balasan WhatsApp otomatis melalui gateway AI SAMRIFA.
+- **Desain Zoom-Safe, Responsif & SEO/GEO/AI Discovery**: Layout desktop konsisten saat zoom-out, animasi scroll reveal halus (`prefers-reduced-motion` aware), Schema.org JSON-LD `@graph`, Open Graph, `sitemap.xml`, `robots.txt`, `llms.txt`, dan `llms-full.txt`.
 
 ## Struktur File
 
 ```text
 ├── assets/
-│   ├── app.js          # Data portofolio, filter projek, GitHub API & form integrasi WA/CRM
-│   ├── main.css        # Sistem desain, transisi, scroll progress & responsive helpers
-│   └── icon_512.webp   # Aset profil & favicon
-├── index.html          # Halaman utama portofolio
-├── detail.html         # Halaman detail projek dinamis
-├── blog-detail.html    # Halaman catatan & artikel teknikal
-├── llms.txt            # Ringkasan profil untuk AI search / agentic discovery
-├── llms-full.txt       # Konteks lengkap profil untuk AI search
-├── robots.txt          # Pengaturan crawler & sitemap
-└── sitemap.xml         # Peta situs dinamis
+│   ├── app.js          # Data profil, detail proyek, artikel teknikal & integrasi form WA/CRM
+│   ├── main.css        # Sistem desain, tipografi fluid, animasi reveal & responsif
+│   └── ...             # Gambar ilustrasi proyek & aset profil
+├── index.html          # Beranda portofolio
+├── detail.html         # Halaman detail proyek dinamis
+├── blog-detail.html    # Halaman artikel teknikal
+├── llms.txt            # Ringkasan profil untuk AI search discovery
+├── llms-full.txt       # Dokumentasi lengkap profil untuk AI crawlers
+├── sitemap.xml         # Peta situs SEO
+└── robots.txt          # Kebijakan crawling mesin pencari
 ```
 
-## Kontak
+## Deployment (Hostinger)
 
-- Website: [salman-mustapa.my.id](https://salman-mustapa.my.id)
-- Studio: [samrifa.com](https://samrifa.com)
-- GitHub: [github.com/salman-mustapa](https://github.com/salman-mustapa)
-- LinkedIn: [linkedin.com/in/salman-mustapa](https://linkedin.com/in/salman-mustapa)
-- Email: [id.salmanmustapa@gmail.com](mailto:id.salmanmustapa@gmail.com)
+```bash
+git push origin main
+ssh hostinger "~/bin/deploy-app.sh portfolio"
+```
